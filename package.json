@@ -29,6 +29,7 @@
     "smoke": "tsx scripts/smoke.ts",
     "e2e": "npm run build && tsx scripts/e2e-full.ts",
     "pack-test": "node scripts/pack-test.mjs",
+    "clone-test": "bash scripts/clone-test.sh",
     "verify": "node scripts/integrity-check.mjs && npm run typecheck && npm run build && npm run test && npm run smoke"
   },
   "dependencies": {
