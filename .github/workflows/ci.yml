@@ -10,7 +10,7 @@ on:
 
 jobs:
   verify:
-    name: Verify gate (typecheck + build + tests + smoke)
+    name: Verify gate (repo integrity + typecheck + build + tests + smoke)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,10 +19,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run build
-      - run: npm run smoke
+      - run: npm run verify # integrity gate + typecheck + build + tests + smoke
 
   live-nightly:
     name: Nightly live adapter smoke (advisory)

@@ -208,6 +208,17 @@ Commands are reproducible with `curl`; artifacts saved under `research/`.
 | R6 | **Totals** | typecheck ✓ · **230/230 tests** (221 fixture/integration + 9 live) ✓ · smoke ✓ · **e2e 115 checks 0 FAIL** ✓ | committed |
 | R7 | **Convergence** | Runtime product defects: **zero** this round (R1=3, R2=1, R3=5, R4=0). Repo-integrity defect: **1** (gitignore excluded a source file — R5; caught only by the clone test; permanent gate added). Runtime audit converged; clone-side testing proved its worth | converged + gated |
 
+## S. Sixth audit round — bin-shim proof, daemon soak, CI alignment (2026-12-20)
+
+| # | Item | Detail | Result |
+|---|------|--------|--------|
+| S1 | **Bin-shim proof (the `npx cardano-defi-mcp` path)** | Shebangs present in built dist/index.js + dist/daemon.js; npm pack → isolated install → `node_modules/.bin/cardano-defi-mcp` symlink → `--version` (0.1.0), `--help` (usage), and a full MCP handshake **through the bin**: initialize OK, 26 tools, get_policy OK. (Prior pack-tests ran `node dist/index.js` directly — the bin entry is now proven too.) | PASS |
+| S2 | **Resident daemon soak (70 s @ 15 s interval, armed trigger)** | 5 ticks recorded (app_start, daemon_start, daemon_tick ×5, daemon_stop); trigger samples recorded per tick (5 samples, crosses=false on unreachable threshold — correct); **zero crashes** (fatal/uncaught scan clean); **exit 0 on SIGTERM**; audit hash-chain independently recomputed and intact (8 lines). Note: first attempt had a harness bug (CARDANO_DEFI_MCP_DIR not exported → ran against the home dir); redone correctly. Side effect: 3 legitimate audit entries in `~/.cardano-defi-mcp/audit.jsonl` — kept, audit logs are never tampered with. | PASS |
+| S3 | **CI alignment** | `.github/workflows/ci.yml` verify job now runs `npm run verify` (integrity gate + typecheck + build + tests + smoke) — CI matches the local gate exactly; nightly live job unchanged (advisory). | updated |
+| S4 | **Roadmap status** | docs/05 gains a phase-status line (P0✓ P1✓ P2✓-to-boundary P3✓-to-boundary P4 partial P5 partial P6 pending) with evidence pointers. | updated |
+| S5 | **Final five-gate gauntlet** | verify ✓ (integrity OK + 221 tests + 9 skipped + smoke) · live **230/230** ✓ · e2e **115 checks · 0 FAIL** ✓ · pack-test **PASS** ✓ · clone-test **PASS** ✓ | all green |
+| S6 | **Convergence ledger** | Product defects by round: R1=3 · R2=1 · R3=5 · R4=0 · R5=0 runtime (+1 repo-integrity, gated) · **R6=0** (the two probe hiccups this round were test-harness bugs, not product). Six rounds; every dimension now has a permanent gate: verify (integrity+types+tests+smoke), e2e (115), live (9), pack-test, clone-test, soak. | converged |
+
 ## Saved artifacts index
 
 ```

@@ -6,6 +6,8 @@
 > OQ references → [07-open-questions.md](07-open-questions.md).
 > **Process contract:** integrations are processed one at a time per [09-integration-roster.md](09-integration-roster.md)
 > (V0–V8 verification gates + evidence in research/LOG.md). Nothing is built on a project that hasn't passed its gates.
+>
+> **Status (2026-12-20):** Phase 0 ✓ · Phase 1 ✓ (all read tools live-verified) · Phase 2 ✓ up to the API boundary (funded-wallet submit E2E pending) · Phase 3 ✓ builders coded+tested (preview E2E pending) · Phase 4 partial (DexHunter/FluidTokens pending keys) · Phase 5 partial (engine unit-tested + daemon soak-verified; funded-fire E2E pending) · Phase 6 pending (publish). Evidence: research/LOG.md §M–§R + bin-shim/soak results in §S.
 
 ## Phase 0 — Foundations (S)
 
