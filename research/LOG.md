@@ -196,6 +196,18 @@ Commands are reproducible with `curl`; artifacts saved under `research/`.
 | Q5 | **Convergence signal** | Round-4 product-defect count: **zero** (rounds: R1=3 bugs, R2=1, R3=5 validation gaps, R4=0 product bugs — only the pack script itself). E2E run twice consecutively: identical 114-check result, 0 FAIL | audit converged |
 | Q6 | **Final gate totals** | typecheck ✓ · build ✓ · **209/209 tests** (200 fixture/integration + 9 live) ✓ · smoke ✓ (26 tools) · **e2e 114 checks × 2 runs, 0 FAIL** ✓ · pack-test ✓ | committed |
 
+## R. Fifth audit round — engine/portfolio unit coverage, fresh-clone standalone proof (2026-12-20)
+
+| # | Item | Detail | Result |
+|---|------|--------|--------|
+| R1 | **TriggerEngine unit suite (13 tests)** | First isolated coverage of the engine: tick loop, multi-source guards (disagreement, minPriceSources), wick guard (2 consecutive crossings), direction below, expiry flip, build-failure containment (job → `error` + typed lastError + audit `trigger_error`, no pending action), invalid-sender fail-closed, policy-cap denial at fire, lend_supply fire (success / no-UTxOs / builder failure), price-sources-down containment | **13/13 green first run — zero engine bugs found** |
+| R2 | **portfolioSummary unit suite (8 tests)** | BigInt-exact ADA display (round-3 regression proven at unit level: `12345678901234567890` lovelace → exact `12345678901234.56789`, float path provably differs), fail-closed address rejection before any fetch, honest notes on chain/price/surf failures, position passthrough | **8/8 green** |
+| R3 | **E2E defaultSender wiring check** (+1 → 115) | build_swap_tx without sender uses `config.defaultSender` (reaches API → typed UPSTREAM_ERROR, not VALIDATION) | green |
+| R4 | **Fixture parity** | 53 fixtures on disk = 53 in git; none ignored/untracked | confirmed |
+| R5 | **Fresh-clone standalone proof** | git clone (committed state) → npm ci → verify → e2e. First attempt surfaced an unexplained thin install (71 pkgs) — under diagnosis with unfiltered output; re-run against the round-5 commit | see follow-up |
+| R6 | **Totals** | typecheck ✓ · **230/230 tests** (221 fixture/integration + 9 live) ✓ · smoke ✓ · **e2e 115 checks 0 FAIL** ✓ | committed |
+| R7 | **Convergence** | Product defects found this round: **zero** (R1=3, R2=1, R3=5, R4=0, R5=0). Two consecutive audit rounds with no product bugs | converged |
+
 ## Saved artifacts index
 
 ```

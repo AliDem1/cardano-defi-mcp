@@ -79,10 +79,10 @@ Trigger daemon: `node dist/index.js --daemon` (or `npm run daemon`).
 | Command | What it proves |
 |---------|----------------|
 | `npm run verify` | typecheck + build + tests + MCP stdio smoke — **the gate** |
-| `npm test` | 200 unit/contract/integration tests (fixture-driven + official MCP client SDK) |
-| `RUN_LIVE_TESTS=1 npm test` | + 9 polite live adapter smoke tests (read-only, one call each) — **209 total** |
+| `npm test` | 221 unit/contract/integration tests (fixtures, trigger engine, portfolio, official MCP client SDK) |
+| `RUN_LIVE_TESTS=1 npm test` | + 9 polite live adapter smoke tests (read-only, one call each) — **230 total** |
 | `npm run smoke` | MCP stdio E2E: handshake, 26 tools, annotations, config reflection, error shapes |
-| `npm run e2e` | **Full-feature audit (114 checks, deterministic):** every tool through real MCP stdio + daemon ticks (single + resident) + multi-process freshness + policy/network guards + audit-chain verification |
+| `npm run e2e` | **Full-feature audit (115 checks, deterministic):** every tool through real MCP stdio + daemon ticks (single + resident) + multi-process freshness + policy/network guards + audit-chain verification |
 | `npm run pack-test` | **Publishable-artifact proof:** `npm pack` → isolated install with fresh deps → installed server boots + handshakes (26 tools) |
 | `npm run fixtures:record` | re-record fixtures from live APIs (drift check) |
 

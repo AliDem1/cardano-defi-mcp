@@ -624,6 +624,15 @@ async function main(): Promise<void> {
     check('create_trigger FIRE trigger (threshold 0.01, price ~0.13)', r.ok && fireJobId !== '', `job=${fireJobId.slice(0, 8)}`);
   }
 
+  // --- defaultSender config wiring: build without explicit sender uses config.defaultSender
+  {
+    const dirDS = mkDir({ mode: 'gated-writes', defaultSender: ADDR_MAIN });
+    const ds = await Rpc.start(dirDS);
+    r = await tool(ds, 'build_swap_tx', { tokenIn: 'ADA', tokenOut: MIN_TOKEN, amount: '10' });
+    expectErr('build_swap_tx without sender → config.defaultSender used (reaches API, not VALIDATION)', r, 'UPSTREAM_ERROR');
+    await ds.close();
+  }
+
   // --- policy proposals (never auto-applied)
   r = await tool(g, 'propose_policy_change', { proposal: { mode: 'read-only' }, reason: 'e2e test proposal' });
   {
