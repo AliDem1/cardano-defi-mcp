@@ -753,6 +753,21 @@ async function main(): Promise<void> {
     !r.ok && ['VALIDATION', 'UPSTREAM_ERROR', 'POLICY_DENIED'].includes(String(r.code)), `code=${r.code}`);
   await p.close();
 
+  // preview config: boots, liqwid reads hit the preview endpoint, swap builds stay mainnet-only
+  const dirPrev = mkDir({ network: 'preview' });
+  const pv = await Rpc.start(dirPrev);
+  r = await tool(pv, 'get_policy');
+  check('preview config reflected', r.ok && asObj(r.data).network === 'preview');
+  r = await tool(pv, 'build_swap_tx', { sender: ADDR_TEST, tokenIn: 'ADA', tokenOut: MIN_TOKEN, amount: '10' });
+  expectErr('build_swap_tx on preview → UNSUPPORTED_NETWORK', r, 'UNSUPPORTED_NETWORK');
+  r = await tool(pv, 'lending_rates');
+  {
+    const rates = asArray(asObj(r.data).rates) as Record<string, unknown>[];
+    check('lending_rates works on preview (liqwid preview endpoint live)', r.ok && rates.some((q) => q.protocol === 'liqwid'),
+      `${rates.length} rates`);
+  }
+  await pv.close();
+
   // ═════════════════════════════ PHASE 5 — impact gate
   phase('P5 price-impact gate');
   const dirImpact = mkDir({ mode: 'gated-writes', policy: { writeRules: { maxPriceImpactPct: 0.01 } } });

@@ -185,6 +185,17 @@ Commands are reproducible with `curl`; artifacts saved under `research/`.
 | P7 | **Docs accuracy** | docs/03 §6: `adapters:{deny}` semantics clarified (v1 gates WRITES; reads stay available; per-adapter read gating = backlog) | updated |
 | P8 | **Final gate** | typecheck ✓ · build ✓ · 204/204 tests ✓ · smoke ✓ (26 tools) · e2e 111 checks 0 FAIL ✓ | committed |
 
+## Q. Fourth audit round — client-SDK proof, packaging proof, convergence (2026-12-19)
+
+| # | Item | Detail | Result |
+|---|------|--------|--------|
+| Q1 | **Official MCP client-SDK integration test** | `test/integration/client-sdk.test.ts` — the same client library family Claude/Cursor use (`@modelcontextprotocol/client` v2.6.0 + `StdioClientTransport`) handshakes with the built server: 26-tool catalog, get_policy, explain golden tx, isError-resilience (protocol stays healthy after tool errors), read-only policy denial through a real client | **5/5 green** |
+| Q2 | **Packaging proof** | `scripts/pack-test.mjs` (`npm run pack-test`): `npm pack` contents audit (dist server+daemon, README, LICENSE) → tarball → **isolated `npm install` with fresh deps** → installed bin boots → MCP handshake → 26 tools → get_policy. Found & fixed my own script bug: npm writes the pack listing to **stderr**; `execFileSync` returns stdout only → switched to `spawnSync` with merged streams | **PACK-TEST PASS** — the publishable artifact works standalone |
+| Q3 | **E2E preview-config phase** (+3 → 114 checks) | preview config boots; `build_swap_tx` → UNSUPPORTED_NETWORK (guard); `lending_rates` live against Liqwid **preview** (135 rates) | green |
+| Q4 | **Real-mainnet-tx probe (cardano.delivery)** | Captured `create_webhook` schema (conditions are structured `{type: recipient\|policyId\|poolId\|jsonPath, operator, value}` — feeds the future trigger adapter); created unconditional ephemeral transaction webhook (inbox mode); polled 150s → **no events arrived → inconclusive** for real-CBOR explainer verification (remains gated on a Blockfrost key `/tx/{hash}/cbor` or funded-wallet builds). Webhook deactivated (budget hygiene) | schema recorded; real-CBOR test = pending item |
+| Q5 | **Convergence signal** | Round-4 product-defect count: **zero** (rounds: R1=3 bugs, R2=1, R3=5 validation gaps, R4=0 product bugs — only the pack script itself). E2E run twice consecutively: identical 114-check result, 0 FAIL | audit converged |
+| Q6 | **Final gate totals** | typecheck ✓ · build ✓ · **209/209 tests** (200 fixture/integration + 9 live) ✓ · smoke ✓ (26 tools) · **e2e 114 checks × 2 runs, 0 FAIL** ✓ · pack-test ✓ | committed |
+
 ## Saved artifacts index
 
 ```
