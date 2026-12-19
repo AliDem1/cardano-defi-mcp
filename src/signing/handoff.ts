@@ -3,7 +3,7 @@
  * Builds are recorded so submit_signed_tx can: re-check expiry, re-check policy
  * context, route submission to the right adapter endpoint, and audit the cycle.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { TypedError } from '../util/errors.js';
@@ -25,6 +25,7 @@ const MAX_RECORDS = 100;
 export class BuildStore {
   private records = new Map<string, BuildRecord>();
   private loaded = false;
+  private lastMtimeMs = -1;
 
   constructor(private dir: string) {}
 
@@ -32,9 +33,22 @@ export class BuildStore {
     return join(this.dir, 'builds.json');
   }
 
+  private statMtime(): number {
+    try {
+      return statSync(this.path).mtimeMs;
+    } catch {
+      return -1;
+    }
+  }
+
+  /** Reload from disk when the file changed since our last read (server + daemon can both save builds). */
+  private maybeReload(): void {
+    if (!this.loaded || this.statMtime() !== this.lastMtimeMs) this.load();
+  }
+
   private load(): void {
-    if (this.loaded) return;
     this.loaded = true;
+    this.records.clear(); // reload = authoritative replace (multi-process safety)
     try {
       if (existsSync(this.path)) {
         const arr = JSON.parse(readFileSync(this.path, 'utf8')) as BuildRecord[];
@@ -43,16 +57,21 @@ export class BuildStore {
     } catch {
       /* corrupt store → start fresh; audit log remains the source of truth */
     }
+    this.lastMtimeMs = this.statMtime();
   }
 
   private persist(): void {
     if (!existsSync(this.dir)) mkdirSync(this.dir, { recursive: true });
     const arr = [...this.records.values()].slice(-MAX_RECORDS);
-    writeFileSync(this.path, JSON.stringify(arr, null, 1));
+    // Atomic write (temp + rename): concurrent readers never observe a partial file.
+    const tmp = `${this.path}.tmp-${process.pid}`;
+    writeFileSync(tmp, JSON.stringify(arr, null, 1));
+    renameSync(tmp, this.path);
+    this.lastMtimeMs = this.statMtime();
   }
 
   save(built: BuiltTx, extra: Omit<Partial<BuildRecord>, 'id'> & { network: Network; expiresAt: string }): BuildRecord {
-    this.load();
+    this.maybeReload();
     const rec: BuildRecord = { ...built, ...extra } as BuildRecord;
     this.records.set(rec.id, rec);
     if (this.records.size > MAX_RECORDS) {
@@ -64,23 +83,23 @@ export class BuildStore {
   }
 
   get(id: string): BuildRecord | undefined {
-    this.load();
+    this.maybeReload();
     return this.records.get(id);
   }
 
   findByCbor(cbor: string): BuildRecord | undefined {
-    this.load();
+    this.maybeReload();
     for (const r of this.records.values()) if (r.cbor === cbor) return r;
     return undefined;
   }
 
   list(): BuildRecord[] {
-    this.load();
+    this.maybeReload();
     return [...this.records.values()];
   }
 
   markSubmitted(id: string, txHash: string): void {
-    this.load();
+    this.maybeReload();
     const rec = this.records.get(id);
     if (rec) {
       (rec as BuildRecord & { submittedAt?: string; txHash?: string }).submittedAt = nowIso();

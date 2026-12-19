@@ -2,8 +2,12 @@
  * Trigger job store + pending-action queue (JSON file, KISS for v1).
  * Jobs hold the *intent*, never pre-built txs (balances/prices move — built at fire time,
  * docs/03 §8.3). Pending actions hold built unsigned CBOR awaiting human approval.
+ *
+ * Multi-process (server + daemon share one dir): reads reload when the file mtime
+ * changes; writes are atomic (temp+rename) and last-writer-wins. True file locking
+ * is a Phase-5 item (docs/04).
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 
@@ -69,6 +73,7 @@ const MAX_SAMPLES = 10;
 export class TriggerStore {
   private data: StoreShape = { jobs: [], actions: [], history: [] };
   private loaded = false;
+  private lastMtimeMs = -1;
 
   constructor(private dir: string) {}
 
@@ -76,8 +81,20 @@ export class TriggerStore {
     return join(this.dir, 'triggers.json');
   }
 
+  private statMtime(): number {
+    try {
+      return statSync(this.path).mtimeMs;
+    } catch {
+      return -1;
+    }
+  }
+
+  /** Reload from disk when the file changed since our last read (server + daemon share one dir). */
+  private maybeReload(): void {
+    if (!this.loaded || this.statMtime() !== this.lastMtimeMs) this.load();
+  }
+
   private load(): void {
-    if (this.loaded) return;
     this.loaded = true;
     try {
       if (existsSync(this.path)) {
@@ -91,16 +108,21 @@ export class TriggerStore {
     } catch {
       /* corrupt → fresh; audit log remains source of truth */
     }
+    this.lastMtimeMs = this.statMtime();
   }
 
   private persist(): void {
     if (!existsSync(this.dir)) mkdirSync(this.dir, { recursive: true });
     if (this.data.history.length > MAX_HISTORY) this.data.history = this.data.history.slice(-MAX_HISTORY);
-    writeFileSync(this.path, JSON.stringify(this.data, null, 1));
+    // Atomic write (temp + rename): concurrent readers never observe a partial file.
+    const tmp = `${this.path}.tmp-${process.pid}`;
+    writeFileSync(tmp, JSON.stringify(this.data, null, 1));
+    renameSync(tmp, this.path);
+    this.lastMtimeMs = this.statMtime();
   }
 
   createJob(input: Omit<TriggerJob, 'id' | 'createdAt' | 'status' | 'samples'>): TriggerJob {
-    this.load();
+    this.maybeReload();
     const job: TriggerJob = {
       ...input,
       id: randomUUID(),
@@ -115,18 +137,18 @@ export class TriggerStore {
   }
 
   listJobs(status?: TriggerJob['status']): TriggerJob[] {
-    this.load();
+    this.maybeReload();
     const jobs = status ? this.data.jobs.filter((j) => j.status === status) : [...this.data.jobs];
     return jobs.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   }
 
   getJob(id: string): TriggerJob | undefined {
-    this.load();
+    this.maybeReload();
     return this.data.jobs.find((j) => j.id === id);
   }
 
   updateJob(id: string, patch: Partial<TriggerJob>): TriggerJob | undefined {
-    this.load();
+    this.maybeReload();
     const job = this.data.jobs.find((j) => j.id === id);
     if (!job) return undefined;
     Object.assign(job, patch);
@@ -136,7 +158,7 @@ export class TriggerStore {
   }
 
   createPendingAction(input: Omit<PendingAction, 'id' | 'createdAt' | 'status'>): PendingAction {
-    this.load();
+    this.maybeReload();
     const action: PendingAction = {
       ...input,
       id: randomUUID(),
@@ -150,23 +172,23 @@ export class TriggerStore {
   }
 
   listPendingActions(status?: PendingAction['status']): PendingAction[] {
-    this.load();
+    this.maybeReload();
     const acts = status ? this.data.actions.filter((a) => a.status === status) : [...this.data.actions];
     return acts.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   }
 
   getPendingAction(id: string): PendingAction | undefined {
-    this.load();
+    this.maybeReload();
     return this.data.actions.find((a) => a.id === id);
   }
 
   findPendingActionByCbor(cbor: string): PendingAction | undefined {
-    this.load();
+    this.maybeReload();
     return this.data.actions.find((a) => a.cbor === cbor && a.status === 'awaiting_approval');
   }
 
   updatePendingAction(id: string, patch: Partial<PendingAction>): PendingAction | undefined {
-    this.load();
+    this.maybeReload();
     const action = this.data.actions.find((a) => a.id === id);
     if (!action) return undefined;
     Object.assign(action, patch);
@@ -176,7 +198,7 @@ export class TriggerStore {
 
   /** Flip armed jobs / awaiting actions past their expiry. Returns counts changed. */
   expireStale(now = new Date()): { jobs: number; actions: number } {
-    this.load();
+    this.maybeReload();
     let jobs = 0;
     let actions = 0;
     for (const j of this.data.jobs) {
@@ -196,13 +218,13 @@ export class TriggerStore {
   }
 
   pushHistory(event: string, data: Record<string, unknown>): void {
-    this.load();
+    this.maybeReload();
     this.data.history.push({ asOf: new Date().toISOString(), event, data });
     this.persist();
   }
 
   history(limit = 50): StoreShape['history'] {
-    this.load();
+    this.maybeReload();
     return this.data.history.slice(-limit);
   }
 }

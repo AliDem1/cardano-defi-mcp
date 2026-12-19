@@ -2,7 +2,7 @@
  "source": "live",
  "method": "GET",
  "url": "/tvl/minswap",
- "recordedAt": "2026-12-19T17:53:43.647Z",
- "response": 10369896.449190874,
+ "recordedAt": "2026-12-19T19:03:27.043Z",
+ "response": 10287722.159582838,
  "status": "ok"
 }

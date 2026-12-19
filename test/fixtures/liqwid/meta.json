@@ -3,11 +3,11 @@
  "method": "POST",
  "url": "graphql",
  "request": "{ meta { apiVersion network } }",
- "recordedAt": "2026-12-19T17:53:19.326Z",
+ "recordedAt": "2026-12-19T19:02:37.695Z",
  "response": {
   "id": "liqwid",
   "ok": true,
-  "lastCheck": "2026-12-19T17:53:20.096Z",
+  "lastCheck": "2026-12-19T19:02:38.703Z",
   "version": "18.17.2",
   "detail": "MAINNET"
  },

@@ -2,7 +2,7 @@
  "source": "live",
  "method": "GET",
  "url": "/v3/analytics/tvl",
- "recordedAt": "2026-12-19T17:53:40.923Z",
+ "recordedAt": "2026-12-19T19:03:25.939Z",
  "response": {
   "usd": [
    {

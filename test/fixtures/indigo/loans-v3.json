@@ -2,7 +2,7 @@
  "source": "live",
  "method": "GET",
  "url": "/v3/loans",
- "recordedAt": "2026-12-19T17:53:38.388Z",
+ "recordedAt": "2026-12-19T19:03:23.413Z",
  "response": {
   "__truncated": true,
   "totalItems": 331,

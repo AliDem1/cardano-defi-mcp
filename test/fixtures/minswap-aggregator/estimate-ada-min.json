@@ -9,7 +9,7 @@
   "slippageBps": 50,
   "allowMultiHops": false
  },
- "recordedAt": "2026-12-19T17:53:17.882Z",
+ "recordedAt": "2026-12-19T19:02:36.463Z",
  "response": {
   "adapterId": "minswap-aggregator",
   "tokenIn": "lovelace",
@@ -36,7 +36,7 @@
     }
    ]
   ],
-  "asOf": "2026-12-19T17:53:17.882Z",
+  "asOf": "2026-12-19T19:02:36.463Z",
   "raw": {
    "body": {
     "amount": "1500000",
@@ -93,8 +93,8 @@
       "logo": "https://static.minswap.org/coin-logo/3cc3603603362473a85d1c39f71968a5afe387bb45c6d51a791fa2bb632bde6f.png",
       "ticker": "MIN",
       "is_verified": true,
-      "price_by_ada": 0.0186,
-      "price_by_usd": 0.0024738,
+      "price_by_ada": 0.0185,
+      "price_by_usd": 0.0024605,
       "project_name": "Minswap",
       "decimals": 6
      }

@@ -2,7 +2,7 @@
  "source": "live",
  "method": "GET",
  "url": "/assets",
- "recordedAt": "2026-12-19T17:53:37.113Z",
+ "recordedAt": "2026-12-19T19:03:22.153Z",
  "response": {
   "__truncated": false,
   "totalItems": 7,

@@ -11,7 +11,7 @@
   }
  },
  "note": "business rule surfaced: min 20 ADA borrow; amount in base units",
- "recordedAt": "2026-12-19T17:53:36.361Z",
+ "recordedAt": "2026-12-19T19:03:21.519Z",
  "response": {
   "httpStatus": 400,
   "body": {

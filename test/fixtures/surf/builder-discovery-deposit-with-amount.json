@@ -10,7 +10,7 @@
   }
  },
  "note": "proves amount is required; dummy address rejected by parser",
- "recordedAt": "2026-12-19T17:53:35.793Z",
+ "recordedAt": "2026-12-19T19:03:20.977Z",
  "response": {
   "httpStatus": 500,
   "body": {

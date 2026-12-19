@@ -5,7 +5,7 @@
  "request": {
   "address": "addr1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9m6rh"
  },
- "recordedAt": "2026-12-19T17:53:19.048Z",
+ "recordedAt": "2026-12-19T19:02:37.445Z",
  "status": "error",
  "error": {
   "code": "UPSTREAM_ERROR",

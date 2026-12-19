@@ -5,7 +5,7 @@
  "request": {
   "limit": 5
  },
- "recordedAt": "2026-12-19T17:53:14.178Z",
+ "recordedAt": "2026-12-19T19:02:32.832Z",
  "response": {
   "search_after": [
    "5"
@@ -46,17 +46,17 @@
      0.3,
      0.3
     ],
-    "trading_fee_apr": 29.5,
-    "liquidity": 4812961973467,
-    "liquidity_a": 5242585.321228,
-    "liquidity_b": 18136479.679569,
-    "volume_24h": 1888833,
-    "volume_7d": 13732979,
-    "liquidity_currency": 10485171,
-    "liquidity_a_currency": 5242585,
-    "liquidity_b_currency": 5242585,
-    "trading_fee_24h": 5666,
-    "trading_fee_7d": 41199
+    "trading_fee_apr": 29.51,
+    "liquidity": 4812511981186,
+    "liquidity_a": 5224572.356678,
+    "liquidity_b": 18197801.721328,
+    "volume_24h": 2058457,
+    "volume_7d": 13966604,
+    "liquidity_currency": 10449145,
+    "liquidity_a_currency": 5224572,
+    "liquidity_b_currency": 5224572,
+    "trading_fee_24h": 6175,
+    "trading_fee_7d": 41900
    },
    {
     "lp_asset": {
@@ -93,17 +93,17 @@
      0.05,
      0.05
     ],
-    "trading_fee_apr": 0.66,
+    "trading_fee_apr": 0.65,
     "liquidity": 869871199920,
     "liquidity_a": 348607.081341,
     "liquidity_b": 523300.549883,
     "volume_24h": 44613,
-    "volume_7d": 1574260,
-    "liquidity_currency": 6548969,
-    "liquidity_a_currency": 2618441,
-    "liquidity_b_currency": 3930529,
+    "volume_7d": 1559507,
+    "liquidity_currency": 6562591,
+    "liquidity_a_currency": 2623911,
+    "liquidity_b_currency": 3938680,
     "trading_fee_24h": 22.31,
-    "trading_fee_7d": 787.13
+    "trading_fee_7d": 779.75
    },
    {
     "lp_asset": {
@@ -140,17 +140,17 @@
      0.3,
      1
     ],
-    "trading_fee_apr": 3.73,
+    "trading_fee_apr": 3.74,
     "liquidity": 22242146042824,
-    "liquidity_a": 3155940.707647,
-    "liquidity_b": 170118250.371371,
-    "volume_24h": 54293,
-    "volume_7d": 691904,
-    "liquidity_currency": 6311881,
-    "liquidity_a_currency": 3155941,
-    "liquidity_b_currency": 3155941,
-    "trading_fee_24h": 352.81,
-    "trading_fee_7d": 4614
+    "liquidity_a": 3147395.591805,
+    "liquidity_b": 170583229.613086,
+    "volume_24h": 56447,
+    "volume_7d": 698687,
+    "liquidity_currency": 6294791,
+    "liquidity_a_currency": 3147396,
+    "liquidity_b_currency": 3147396,
+    "trading_fee_24h": 374.34,
+    "trading_fee_7d": 4694
    },
    {
     "lp_asset": {
@@ -186,17 +186,17 @@
      0.3,
      0.3
     ],
-    "trading_fee_apr": 17.64,
+    "trading_fee_apr": 17.53,
     "liquidity": 729086440580,
-    "liquidity_a": 2171588.378069,
-    "liquidity_b": 289000.062244,
-    "volume_24h": 296785,
-    "volume_7d": 4128146,
-    "liquidity_currency": 4342312,
-    "liquidity_a_currency": 2171588,
-    "liquidity_b_currency": 2170723,
-    "trading_fee_24h": 892.99,
-    "trading_fee_7d": 12437
+    "liquidity_a": 2174469.243465,
+    "liquidity_b": 288625.353988,
+    "volume_24h": 305731,
+    "volume_7d": 4141749,
+    "liquidity_currency": 4346907,
+    "liquidity_a_currency": 2174469,
+    "liquidity_b_currency": 2172438,
+    "trading_fee_24h": 919.97,
+    "trading_fee_7d": 12477
    },
    {
     "lp_asset": {
@@ -233,17 +233,17 @@
      0.3,
      0.3
     ],
-    "trading_fee_apr": 12.56,
+    "trading_fee_apr": 12.49,
     "liquidity": 701858475761,
-    "liquidity_a": 2158148.643167,
-    "liquidity_b": 286801.235828,
-    "volume_24h": 168573,
-    "volume_7d": 3224346,
-    "liquidity_currency": 4316296,
-    "liquidity_a_currency": 2158149,
-    "liquidity_b_currency": 2158147,
-    "trading_fee_24h": 506.52,
-    "trading_fee_7d": 9697
+    "liquidity_a": 2160857.722784,
+    "liquidity_b": 286450.099141,
+    "volume_24h": 185436,
+    "volume_7d": 3241022,
+    "liquidity_currency": 4321652,
+    "liquidity_a_currency": 2160858,
+    "liquidity_b_currency": 2160794,
+    "trading_fee_24h": 557.25,
+    "trading_fee_7d": 9748
    }
   ]
  },

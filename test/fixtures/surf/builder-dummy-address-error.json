@@ -9,7 +9,7 @@
   }
  },
  "note": "dummy address owns no UTxOs — expect validation/coin-selection error; nothing submitted",
- "recordedAt": "2026-12-19T17:53:33.177Z",
+ "recordedAt": "2026-12-19T19:03:20.449Z",
  "response": {
   "httpStatus": 400,
   "body": {

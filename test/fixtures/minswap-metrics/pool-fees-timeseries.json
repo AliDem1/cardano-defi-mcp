@@ -6,19 +6,11 @@
   "poolId": "f5808c2c990d86da54bfc97d89cee6efa20cd8461616359478d96b4ce74c52975908a612d5ce68327040d449aae99f8b463bb6de046a1b23c5713169",
   "period": "1d"
  },
- "recordedAt": "2026-12-19T17:53:15.884Z",
+ "recordedAt": "2026-12-19T19:02:34.504Z",
  "response": {
   "__truncated": false,
   "totalItems": 25,
   "items": [
-   {
-    "value": 177.2,
-    "timestamp": 1797613200000
-   },
-   {
-    "value": 234.59,
-    "timestamp": 1797616800000
-   },
    {
     "value": 219.16,
     "timestamp": 1797620400000
@@ -110,6 +102,14 @@
    {
     "value": 86,
     "timestamp": 1797699600000
+   },
+   {
+    "value": 709.61,
+    "timestamp": 1797703200000
+   },
+   {
+    "value": 45.68,
+    "timestamp": 1797706800000
    }
   ]
  },

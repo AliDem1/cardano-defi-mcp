@@ -4,7 +4,7 @@
  "url": "graphql",
  "request": "__type(LiqwidTransactions) fields",
  "note": "builders: supply/withdraw/borrow/modifyBorrow/liquidation/mintPreviewTokens",
- "recordedAt": "2026-12-19T17:53:20.891Z",
+ "recordedAt": "2026-12-19T19:02:39.524Z",
  "response": {
   "httpStatus": 200,
   "body": {

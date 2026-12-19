@@ -3,7 +3,7 @@
  "method": "POST",
  "url": "graphql",
  "request": "adapter.rates()",
- "recordedAt": "2026-12-19T17:53:20.366Z",
+ "recordedAt": "2026-12-19T19:02:38.966Z",
  "response": {
   "__truncated": true,
   "totalItems": 70,
@@ -17,10 +17,10 @@
     "value": 0.005780099820586332,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": [],
     "meta": {
-     "usdPrice": 0.13354,
+     "usdPrice": 0.13289,
      "exchangeRate": 0.02111947212907292,
      "receiptAsset": "a04ce7a52545e5e33c2867e148898d9e667a69602285f6a1298f9d68"
     }
@@ -34,7 +34,7 @@
     "value": 0.00723460907,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": []
    },
    {
@@ -46,7 +46,7 @@
     "value": 0,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": [
      "delisting"
     ],
@@ -65,7 +65,7 @@
     "value": 0.0003,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": [
      "delisting"
     ]
@@ -79,12 +79,12 @@
     "value": 2.27314e-7,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": [
      "delisting"
     ],
     "meta": {
-     "usdPrice": 47186,
+     "usdPrice": 46846,
      "exchangeRate": 0.020743288419018673,
      "receiptAsset": "f72166e9fac8297aeb553c19ffab14f51ae271c2cb26783ba289a3a5"
     }
@@ -98,7 +98,7 @@
     "value": 0.000009889265,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": [
      "delisting"
     ]
@@ -112,7 +112,7 @@
     "value": 0,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": [
      "delisting"
     ],
@@ -131,7 +131,7 @@
     "value": 0,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": [
      "delisting"
     ]
@@ -145,7 +145,7 @@
     "value": 5.89757e-7,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": [
      "delisting"
     ],
@@ -164,7 +164,7 @@
     "value": 0.000504377514,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": [
      "delisting"
     ]
@@ -178,12 +178,12 @@
     "value": 0.009407473319,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": [
      "delisting"
     ],
     "meta": {
-     "usdPrice": 0.98761,
+     "usdPrice": 0.99104,
      "exchangeRate": 0.0335179473316249,
      "receiptAsset": "6df63e2fdde8b2c3b3396265b0cc824aa4fb999396b1c154280f6b0c"
     }
@@ -197,7 +197,7 @@
     "value": 0.01207891185,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": [
      "delisting"
     ]
@@ -211,10 +211,10 @@
     "value": 4.3999999999999997e-11,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": [],
     "meta": {
-     "usdPrice": 0.14635,
+     "usdPrice": 0.14481,
      "exchangeRate": 0.020112460525791215,
      "receiptAsset": "b122b2fc62557df9c3fd0b5c62a4b2c970a0d711560e0a8dd7b264f3"
     }
@@ -228,7 +228,7 @@
     "value": 1.36836e-7,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": []
    },
    {
@@ -240,13 +240,13 @@
     "value": 0.004219626162,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": [
      "delisting"
     ],
     "meta": {
-     "usdPrice": 1562.1,
-     "exchangeRate": 0.021080758176786632,
+     "usdPrice": 1542.4,
+     "exchangeRate": 0.02110098136393321,
      "receiptAsset": "5f42994532b04f9f5bd4141c69364c5b7d33c85036146ee321799702"
     }
    },
@@ -259,7 +259,7 @@
     "value": 0.005274532702,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": [
      "delisting"
     ]
@@ -273,12 +273,12 @@
     "value": 0,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": [
      "delisting"
     ],
     "meta": {
-     "usdPrice": 1.0665,
+     "usdPrice": 1.0671,
      "exchangeRate": 0.020407819758655348,
      "receiptAsset": "85fa65407b5321fa0e2ef9a3ec98e12a00c35871d7a620be3132003c"
     }
@@ -292,7 +292,7 @@
     "value": 0.0005,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": [
      "delisting"
     ]
@@ -306,11 +306,11 @@
     "value": 3.7326e-8,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": [],
     "meta": {
-     "usdPrice": 0.024072,
-     "exchangeRate": 0.019844358291490394,
+     "usdPrice": 0.024726,
+     "exchangeRate": 0.019844358490226574,
      "receiptAsset": "f60b7232837203d335cd77494d25c1cc0b218b9a8f3459730c521d13"
     }
    },
@@ -320,10 +320,10 @@
     "asset": "5d16cc1a177b5d9ba9cfa9793b07e60f1fb70fea1f8aef064415d114",
     "assetSymbol": "IAG",
     "type": "borrow",
-    "value": 0.000004006752,
+    "value": 0.000004006756,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": []
    },
    {
@@ -332,14 +332,14 @@
     "asset": "f66d78b4a3cb3d37afa0ec36461e51ecbde00f26c8f0a68f94b69880",
     "assetSymbol": "iUSD",
     "type": "supply",
-    "value": 0.001549191613,
+    "value": 0.0015492828610000002,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": [],
     "meta": {
-     "usdPrice": 0.98477,
-     "exchangeRate": 0.02749050610093413,
+     "usdPrice": 0.99646,
+     "exchangeRate": 0.02749243052649045,
      "receiptAsset": "d15c36d6dec655677acb3318294f116ce01d8d9def3cc54cdd78909b"
     }
    },
@@ -349,10 +349,10 @@
     "asset": "f66d78b4a3cb3d37afa0ec36461e51ecbde00f26c8f0a68f94b69880",
     "assetSymbol": "iUSD",
     "type": "borrow",
-    "value": 0.002597221738,
+    "value": 0.002597297316,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": []
    },
    {
@@ -364,10 +364,10 @@
     "value": 0,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": [],
     "meta": {
-     "usdPrice": 0.045133,
+     "usdPrice": 0.044388,
      "exchangeRate": 0.02000000004158146,
      "receiptAsset": "3883e3e6a24e092d4c14e757fa8ef5c887853060def087d6cf5603f5"
     }
@@ -381,7 +381,7 @@
     "value": 0,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": []
    },
    {
@@ -390,14 +390,14 @@
     "asset": "29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c6",
     "assetSymbol": "MIN",
     "type": "supply",
-    "value": 0.000135367315,
+    "value": 0.000135372707,
     "convention": "apr",
     "source": "protocol-api",
-    "asOf": "2026-12-19T17:53:20.636Z",
+    "asOf": "2026-12-19T19:02:39.238Z",
     "flags": [],
     "meta": {
-     "usdPrice": 0.0024765,
-     "exchangeRate": 0.018662623920841427,
+     "usdPrice": 0.0024508,
+     "exchangeRate": 0.018663305157159426,
      "receiptAsset": "a4430a085f45bca6399bec6bd7514eb8c2fce1ed75c7554739cfc32b"
     }
    }

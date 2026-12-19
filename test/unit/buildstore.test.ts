@@ -96,3 +96,33 @@ describe('verifyForSubmit (submit-time gate: expiry + structural simulation)', (
     }
   });
 });
+
+describe('BuildStore.markSubmitted', () => {
+  it('stamps txHash + submittedAt and persists across instances', () => {
+    const dir = tmpDir('cdmcp-build-');
+    const store = new BuildStore(dir);
+    const b = built();
+    const rec = store.save(b, { network: 'mainnet', expiresAt: future() });
+    store.markSubmitted(rec.id, 'txhash123');
+
+    const reloaded = new BuildStore(dir).get(rec.id) as
+      | (typeof rec & { txHash?: string; submittedAt?: string })
+      | undefined;
+    expect(reloaded?.txHash).toBe('txhash123');
+    expect(typeof reloaded?.submittedAt).toBe('string');
+  });
+
+  it('is a no-op for unknown ids', () => {
+    const store = new BuildStore(tmpDir('cdmcp-build-'));
+    expect(() => store.markSubmitted('nope', 'h')).not.toThrow();
+  });
+
+  it('findByCbor sees records written by another instance (freshness)', () => {
+    const dir = tmpDir('cdmcp-build-');
+    const a = new BuildStore(dir);
+    const b = built();
+    a.save(b, { network: 'mainnet', expiresAt: future() });
+    const other = new BuildStore(dir); // simulates the daemon process having written
+    expect(other.findByCbor(b.cbor)?.id).toBe(b.id);
+  });
+});

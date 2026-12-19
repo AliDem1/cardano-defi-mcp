@@ -2,11 +2,11 @@
  "source": "live",
  "method": "GET",
  "url": "/ada-price?currency=usd",
- "recordedAt": "2026-12-19T17:53:16.137Z",
+ "recordedAt": "2026-12-19T19:02:34.754Z",
  "response": {
   "price": 0.133,
-  "change24h": 2.47,
-  "asOf": "2026-12-19T17:53:16.936Z"
+  "change24h": 2.46,
+  "asOf": "2026-12-19T19:02:35.497Z"
  },
  "status": "ok"
 }

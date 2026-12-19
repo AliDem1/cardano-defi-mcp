@@ -3,7 +3,7 @@
  "method": "GET",
  "url": "/v3/assets/iUSD",
  "note": "interest.rate live field (LOG K2)",
- "recordedAt": "2026-12-19T17:53:37.752Z",
+ "recordedAt": "2026-12-19T19:03:22.767Z",
  "response": {
   "name": "iUSD",
   "outputHash": "fb6cd010b29b585770cd493e2b65e1c6075ae9601a7a0d2b925a844ea93fe93c",
@@ -13,7 +13,7 @@
   "stabilityPoolWithdrawalFeePercent": 0.05,
   "redemptionReimbursementPercent": 1,
   "redemptionProcessingFeePercent": 1,
-  "latestUsdPrice": 0.99983922,
+  "latestUsdPrice": 0.99980948,
   "collateralAssets": [
    {
     "collateralAsset": "",
@@ -38,13 +38,13 @@
      "timestamp": 1797007733000
     },
     "price": {
-     "price": 7.544305822016,
-     "expiration": 1797706201000,
-     "timestamp": 1797702601,
+     "price": 7.522036558301,
+     "expiration": 1797710402000,
+     "timestamp": 1797706802,
      "outputHash": "pyth",
      "outputIndex": 0
     },
-    "latestUsdPrice": 0.13255025,
+    "latestUsdPrice": 0.13294272,
     "pythConfiguration": {
      "Inverse": {
       "value": {
@@ -80,13 +80,13 @@
      "timestamp": 1797007733000
     },
     "price": {
-     "price": 26.00118877435,
-     "expiration": 1797706202000,
-     "timestamp": 1797702602,
+     "price": 26.025549802752,
+     "expiration": 1797710403000,
+     "timestamp": 1797706803,
      "outputHash": "pyth",
      "outputIndex": 0
     },
-    "latestUsdPrice": 0.03845978,
+    "latestUsdPrice": 0.03842378,
     "pythConfiguration": {
      "Inverse": {
       "value": {

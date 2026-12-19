@@ -3,7 +3,7 @@
  * submitting (docs/03 §6, docs/04 §3). Denials are typed + audited; native
  * assets without an explicit cap fail closed.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ADA_DECIMALS, parseToBaseUnits } from '../util/amounts.js';
 import { TypedError } from '../util/errors.js';
@@ -38,6 +38,7 @@ function today(): string {
 export class PolicyEngine {
   private consumed = new Map<string, bigint>();
   private stateDate = '';
+  private stateMtimeMs = -1;
 
   constructor(
     private cfg: ResolvedConfig,
@@ -49,6 +50,19 @@ export class PolicyEngine {
 
   private get statePath(): string {
     return join(this.dir, 'policy-state.json');
+  }
+
+  private statStateMtime(): number {
+    try {
+      return statSync(this.statePath).mtimeMs;
+    } catch {
+      return -1;
+    }
+  }
+
+  /** Reload budget state when the file changed since our last read (server + daemon both consume). */
+  private maybeReloadState(): void {
+    if (this.statStateMtime() !== this.stateMtimeMs) this.loadState();
   }
 
   private loadState(): void {
@@ -65,13 +79,18 @@ export class PolicyEngine {
     } catch {
       /* corrupt state → start fresh (fail-open on budget tracking only; write gates still apply) */
     }
+    this.stateMtimeMs = this.statStateMtime();
   }
 
   private saveState(): void {
     if (!existsSync(this.dir)) mkdirSync(this.dir, { recursive: true });
     const obj: Record<string, string> = {};
     for (const [k, v] of this.consumed) obj[k] = v.toString();
-    writeFileSync(this.statePath, JSON.stringify({ date: this.stateDate, consumed: obj }, null, 2));
+    // Atomic write (temp + rename): budget state is never observed half-written.
+    const tmp = `${this.statePath}.tmp-${process.pid}`;
+    writeFileSync(tmp, JSON.stringify({ date: this.stateDate, consumed: obj }, null, 2));
+    renameSync(tmp, this.statePath);
+    this.stateMtimeMs = this.statStateMtime();
   }
 
   evaluateWrite(ctx: WriteContext): PolicyDecision {
@@ -99,6 +118,7 @@ export class PolicyEngine {
   }
 
   private evaluateAmount(ctx: WriteContext): PolicyDecision {
+    this.maybeReloadState();
     const r = this.cfg.policy.writeRules;
     const asset = ctx.asset!;
     const amount = ctx.amountBase!;
@@ -157,6 +177,7 @@ export class PolicyEngine {
   /** Record consumption after a build (so daily budgets accumulate). */
   recordConsumption(ctx: WriteContext): void {
     if (!ctx.asset || ctx.amountBase === undefined || ctx.amountBase <= 0n) return;
+    this.maybeReloadState();
     const key = `${this.stateDate}:${ctx.asset}`;
     this.consumed.set(key, (this.consumed.get(key) ?? 0n) + ctx.amountBase);
     this.saveState();

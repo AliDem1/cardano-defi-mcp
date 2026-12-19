@@ -402,6 +402,36 @@ async function main(): Promise<void> {
   r = await tool(rpc, 'wallet_balances', { address: ADDR_TEST });
   expectErr('wallet_balances testnet-on-mainnet → VALIDATION (T7)', r, 'VALIDATION');
 
+  // Real-address probe: derive a mainnet address from a recorded Indigo loan owner
+  // (public data, read-only) to exercise Koios happy paths with a real credential.
+  {
+    let realAddr = '';
+    try {
+      const loans = JSON.parse(readFileSync(join(REPO, 'test/fixtures/indigo/loans-v3.json'), 'utf8')) as {
+        response?: { items?: { owner?: string }[] };
+      };
+      const owner = loans.response?.items?.find((l) => typeof l.owner === 'string' && /^[0-9a-f]{56}$/i.test(l.owner))?.owner;
+      if (owner) {
+        const payload = new Uint8Array(29);
+        payload[0] = 0x00; // CIP-19 type 0 (payment key), mainnet
+        for (let i = 0; i < 28; i++) payload[1 + i] = parseInt(owner.slice(i * 2, i * 2 + 2), 16);
+        realAddr = bech32.encode('addr', bech32.toWords(payload));
+      }
+    } catch { /* fixture unavailable */ }
+    if (realAddr) {
+      r = await tool(rpc, 'wallet_balances', { address: realAddr });
+      {
+        const d = asObj(r.data);
+        check('wallet_balances REAL address (koios happy path)', r.ok && Array.isArray(d.balances) && d.network === 'mainnet',
+          `${asArray(d.balances).length} balance rows`);
+      }
+      r = await tool(rpc, 'portfolio_summary', { address: realAddr });
+      check('portfolio_summary REAL address', r.ok && Array.isArray(asObj(r.data).balances));
+    } else {
+      fail('real-address probe', 'no loan owner hash found in indigo fixture');
+    }
+  }
+
   r = await tool(rpc, 'protocol_positions', { address: ADDR_MAIN });
   {
     const d = asObj(r.data);
@@ -633,6 +663,35 @@ async function main(): Promise<void> {
   }
   check('audit contains NO tx_submitted (nothing was ever submitted)', !auditGated.events.includes('tx_submitted'));
 
+  // ═════════════════════════════ PHASE 3b — multi-process freshness (server + daemon, same dir)
+  phase('P3b multi-process freshness: live server sees daemon writes WITHOUT restart');
+  {
+    const gLive = await Rpc.start(dirGated);
+    r = await tool(gLive, 'create_trigger', { direction: 'above', threshold: '0.01', action: { type: 'swap', tokenOut: MIN_TOKEN, amount: '1' }, sender: ADDR_MAIN });
+    const liveJobId = String(asObj(asObj(r.data).job).id ?? '');
+    check('P3b: trigger created via live server', r.ok && liveJobId !== '', `job=${liveJobId.slice(0, 8)}`);
+
+    // Daemon (separate processes) evaluates twice → wick guard fires → build fails (dummy sender) → on-disk status changes
+    runProc(process.execPath, [DIST_DAEMON, '--once'], dirGated);
+    runProc(process.execPath, [DIST_DAEMON, '--once'], dirGated);
+
+    r = await tool(gLive, 'list_triggers');
+    {
+      const jobs = asArray(asObj(r.data).jobs) as Record<string, unknown>[];
+      const j = jobs.find((x) => String(x.id) === liveJobId);
+      check('live server sees daemon-written status WITHOUT restart (mtime-reload fix)',
+        !!j && ['fired', 'error'].includes(String(j.status)),
+        `status=${String(j?.status ?? 'MISSING')} lastError=${String(j?.lastError ?? '').slice(0, 70)}`);
+    }
+
+    const chainGated2 = verifyAuditChain(join(dirGated, 'audit.jsonl'));
+    check('audit chain intact across 3 processes (server + 2 daemons)', chainGated2.ok, `${chainGated2.total} lines, brokenAt=${chainGated2.brokenAt}`);
+    check('≥2 daemon_tick events from separate processes', chainGated2.events.filter((e) => e === 'daemon_tick').length >= 2,
+      `${chainGated2.events.filter((e) => e === 'daemon_tick').length} ticks`);
+    check('still NO tx_submitted after fire attempts', !chainGated2.events.includes('tx_submitted'));
+    await gLive.close();
+  }
+
   // ═════════════════════════════ PHASE 4 — preprod dir: wrong-network guards
   phase('P4 preprod: network guards (fail-closed)');
   const dirPre = mkDir({ network: 'preprod' });
@@ -693,6 +752,29 @@ async function main(): Promise<void> {
   const leak = JSON.stringify([r.data, r2.data]).includes(SECRET);
   check('secrets.env loads without leaking values into tool output', r.ok && asObj(r.data).network === 'preprod' && !leak);
   await sec.close();
+
+  // ═════════════════════════════ PHASE 7 — resident daemon: interval ticks + graceful shutdown
+  phase('P7 resident daemon: interval ticks + SIGTERM graceful shutdown');
+  {
+    const dirRes = mkDir({ daemonIntervalSeconds: 10 });
+    const dproc = spawn(process.execPath, [DIST_DAEMON], {
+      env: { ...process.env, CARDANO_DEFI_MCP_DIR: dirRes },
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    let dErr = '';
+    dproc.stderr.on('data', (c: Buffer) => { dErr += c.toString(); });
+    await new Promise((resolve) => setTimeout(resolve, 23_000)); // ticks at ~0s, ~10s, ~20s
+    dproc.kill('SIGTERM');
+    const exitCode = await new Promise<number | null>((resolve) => {
+      dproc.on('exit', (c) => resolve(c));
+    });
+    const chainRes = verifyAuditChain(join(dirRes, 'audit.jsonl'));
+    const tickCount = chainRes.events.filter((e) => e === 'daemon_tick').length;
+    check('resident daemon exits 0 on SIGTERM (graceful shutdown)', exitCode === 0, `exit=${exitCode} stderr=${dErr.slice(-90).replace(/\n/g, ' ')}`);
+    check('≥2 interval ticks recorded in audit', tickCount >= 2, `${tickCount} ticks`);
+    check('daemon_stop audited on shutdown', chainRes.events.includes('daemon_stop'));
+    check('resident audit chain intact', chainRes.ok, `${chainRes.total} lines`);
+  }
 
   // ═════════════════════════════ SUMMARY
   const counts = { PASS: 0, FAIL: 0, 'EXPECTED-FAIL': 0 } as Record<Verdict, number>;

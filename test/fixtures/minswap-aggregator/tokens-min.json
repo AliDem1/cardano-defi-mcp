@@ -5,7 +5,7 @@
  "request": {
   "query": "MIN"
  },
- "recordedAt": "2026-12-19T17:53:17.262Z",
+ "recordedAt": "2026-12-19T19:02:35.818Z",
  "response": {
   "tokens": [
    {
@@ -13,8 +13,8 @@
     "logo": "https://static.minswap.org/coin-logo/3cc3603603362473a85d1c39f71968a5afe387bb45c6d51a791fa2bb632bde6f.png",
     "ticker": "MIN",
     "is_verified": true,
-    "price_by_ada": 0.018551452890901057,
-    "price_by_usd": 0.00245992265333348,
+    "price_by_ada": 0.01845079143444446,
+    "price_by_usd": 0.0024594904982114464,
     "project_name": "Minswap",
     "decimals": 6
    },
@@ -24,7 +24,7 @@
     "ticker": "MINt",
     "is_verified": true,
     "price_by_ada": 0.0007545397338727784,
-    "price_by_usd": 0.00010005196871153042,
+    "price_by_usd": 0.00010058014652524136,
     "project_name": "Minswap MINt",
     "decimals": 6
    },

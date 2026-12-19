@@ -4,7 +4,7 @@
  "url": "graphql",
  "request": "{ liqwid { transactions { bogusField } } }",
  "note": "error reveals type LiqwidTransactions",
- "recordedAt": "2026-12-19T17:53:20.891Z",
+ "recordedAt": "2026-12-19T19:02:39.523Z",
  "response": {
   "httpStatus": 200,
   "body": {

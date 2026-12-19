@@ -161,7 +161,7 @@ Research probes (LOG §A–§K) **feed** V1–V4 but never substitute for the ga
 | I6 Chain provider | ✅ | Decision: **Koios default** (keyless, live ✓); Blockfrost optional via secrets.env |
 
 **Not yet covered by V-gates (honest):** ledger-level simulation · funded-wallet submit happy-path E2E ·
-DexHunter/FluidTokens live · AlphaGrowth per-tool smoke.
+DexHunter/FluidTokens live · AlphaGrowth: consumed tools only smoke-tested (yield_pools, borrow_markets) — other 38 inventoried.
 
 **Audit addendum (2026-12-19, LOG §M16–M22):** `scripts/e2e-full.ts` (92 checks, `npm run e2e`) exercises every
 tool through the built server — write paths verified up to the API boundary with typed errors (dummy sender,
@@ -170,3 +170,13 @@ error → audit), policy/network/impact gates verified live, audit hash-chains v
 non-leaking. Three product fixes came out of the full-file audit: `--daemon` flag now actually routes to the
 daemon (was advertised but unimplemented); wrong-network build guards (UNSUPPORTED_NETWORK); blocked stub
 adapters no longer routed as quote candidates (withCap filter + `blockedReason` interface field).
+
+**Audit round 2 (2026-12-19, LOG §O):** e2e grown to **103 checks (0 fail)** — added real-address Koios probe
+(Indigo loan-owner hash derived), **multi-process freshness** (live server sees daemon writes without restart;
+audit chain intact across 3 processes) and **resident daemon** (interval ticks + SIGTERM graceful shutdown).
+Fixed a real defect this exposed: stores/policy-state loaded once per process → stale reads + write clobbering
+when server and daemon share a dir; now mtime-reload + atomic temp+rename persists (tests written red-first).
+New coverage: notifier delivery (real local HTTP server), BuildStore.markSubmitted. **R6 → ✅ (scoped:**
+yield_pools/borrow_markets smoke-tested live with real data — 101KB Cardano pool data incl. Indigo IUSD;
+other 38 tools inventoried), **R8 → ✅** (real-address happy path via e2e; free-tier limits not load-tested —
+etiquette documented). Test totals: **200/200** (191 fixture + 9 live).

@@ -3,7 +3,7 @@
  "method": "GET",
  "url": "/protocols",
  "note": "filtered client-side to Cardano rows",
- "recordedAt": "2026-12-19T17:53:41.733Z",
+ "recordedAt": "2026-12-19T19:03:26.746Z",
  "response": {
   "__truncated": true,
   "totalItems": 66,
@@ -11,7 +11,7 @@
    {
     "name": "Binance CEX",
     "category": "CEX",
-    "tvlCardano": 60554559.32821096,
+    "tvlCardano": 59772387.94821143,
     "chains": [
      "Ethereum",
      "Bitcoin",
@@ -34,8 +34,8 @@
      "Aptos",
      "Hedera",
      "Optimism",
-     "Bitcoincash",
      "TON",
+     "Bitcoincash",
      "Algorand",
      "Polkadot",
      "Polygon",
@@ -64,7 +64,7 @@
    {
     "name": "Bitkub",
     "category": "CEX",
-    "tvlCardano": 13032180.317322968,
+    "tvlCardano": 12868716.228149733,
     "chains": [
      "Bitcoin",
      "Ethereum",
@@ -93,7 +93,7 @@
    {
     "name": "KuCoin",
     "category": "CEX",
-    "tvlCardano": 12572691.701047484,
+    "tvlCardano": 12469666.674091654,
     "chains": [
      "Ethereum",
      "Bitcoin",
@@ -111,8 +111,8 @@
      "Bittensor",
      "Arbitrum",
      "Sui",
-     "Kaspa",
      "Optimism",
+     "Kaspa",
      "XDC",
      "Cardano",
      "Polygon",
@@ -123,8 +123,8 @@
      "Sonic",
      "Canton",
      "Robinhood Chain",
-     "ICP",
      "Aptos",
+     "ICP",
      "Algorand",
      "Stable",
      "Dash",
@@ -155,24 +155,24 @@
      "Oasis",
      "Casper",
      "IOTA",
+     "Supra",
      "Flux",
      "Filecoin",
-     "Supra",
-     "Arc",
      "Elrond",
+     "Arc",
      "Mantle",
      "Conflux",
      "Etherlink",
-     "Terra2",
      "Bitgert",
-     "zkSync Era",
-     "Allora",
+     "Terra2",
      "Zilliqa",
+     "Allora",
+     "zkSync Era",
      "EOS",
      "Mina",
      "Mantra",
-     "Linea",
      "Constellation",
+     "Linea",
      "WEMIX",
      "Decred",
      "Ergo",
@@ -183,12 +183,12 @@
      "Manta",
      "Metis",
      "ZIGChain",
-     "Celo",
      "Neo3",
+     "Celo",
      "Somnia",
      "Merlin",
-     "Klaytn",
      "Telos",
+     "Klaytn",
      "IoTeX",
      "Orai",
      "Astar",
@@ -197,11 +197,11 @@
      "0G",
      "XION",
      "Berachain",
+     "Persistence",
      "Scroll",
      "Osmosis",
      "Fogo",
      "Stratis",
-     "Persistence",
      "Celestia",
      "Nibiru",
      "Babylon Genesis",
@@ -225,7 +225,7 @@
    {
     "name": "Bitstamp",
     "category": "CEX",
-    "tvlCardano": 10907968.853907198,
+    "tvlCardano": 10848696.291056283,
     "chains": [
      "Bitcoin",
      "Ethereum",
@@ -257,7 +257,7 @@
    {
     "name": "Minswap DEX",
     "category": "Dexs",
-    "tvlCardano": 10369896.449190874,
+    "tvlCardano": 10287722.159582838,
     "chains": [
      "Cardano"
     ]
@@ -265,7 +265,7 @@
    {
     "name": "Gate",
     "category": "CEX",
-    "tvlCardano": 8755341.321501609,
+    "tvlCardano": 8661902.188380942,
     "chains": [
      "Ethereum",
      "Bitcoin",
@@ -284,14 +284,14 @@
      "Litecoin",
      "Near",
      "Pi Network",
-     "Kaspa",
      "Avalanche",
+     "Kaspa",
      "Polygon",
      "Sui",
      "Klaytn",
      "TON",
-     "Cardano",
      "Filecoin",
+     "Cardano",
      "Manta",
      "Robinhood Chain",
      "EthereumClassic",
@@ -303,9 +303,9 @@
      "Stellar",
      "WEMIX",
      "Qubic",
+     "Polkadot",
      "Fetch Hub",
      "Akash",
-     "Polkadot",
      "XDC",
      "Aleo",
      "World Chain",
@@ -313,8 +313,8 @@
      "Canton",
      "Injective",
      "Terra",
-     "Algorand",
      "ICP",
+     "Algorand",
      "Arweave",
      "Cronos",
      "Peaq",
@@ -331,31 +331,32 @@
      "Flare",
      "VeChain",
      "Celestia",
-     "zkSync Era",
-     "Starknet",
      "Ergo",
+     "zkSync Era",
      "Sei",
+     "Starknet",
      "HashKey Chain",
      "Casper",
      "Proton",
      "Merlin",
+     "MegaETH",
      "Metis",
      "Plume Mainnet",
      "Celo",
      "Flux",
-     "Tezos",
      "Ontology",
+     "Tezos",
      "Mina",
-     "MegaETH",
      "Alephium",
      "dYdX",
      "Mantle",
-     "Stacks",
      "ZIGChain",
+     "Stacks",
      "Stable",
      "Kadena",
-     "CORE",
+     "Decred",
      "IOTA",
+     "CORE",
      "Scroll",
      "Neo3",
      "LUKSO",
@@ -372,9 +373,9 @@
      "Kava",
      "Vana",
      "Taiko",
+     "Elrond",
      "Op_Bnb",
      "RSK",
-     "Elrond",
      "Oasys",
      "Bitkub",
      "Chiliz",
@@ -384,8 +385,8 @@
      "Babylon Genesis",
      "Fuse",
      "Thorchain",
-     "Dymension",
      "Story",
+     "Dymension",
      "Etherlink",
      "Bifrost",
      "Agoric",
@@ -396,7 +397,6 @@
      "Astar",
      "Mode",
      "Boba",
-     "Decred",
      "Bitlayer",
      "Aura Network",
      "Fogo",
@@ -448,7 +448,7 @@
    {
     "name": "Coinbase Bridge",
     "category": "Bridge",
-    "tvlCardano": 7830857.363349923,
+    "tvlCardano": 7747431.809830433,
     "chains": [
      "Bitcoin",
      "Ripple",
@@ -460,7 +460,7 @@
    {
     "name": "Bitget",
     "category": "CEX",
-    "tvlCardano": 5364381.5951669095,
+    "tvlCardano": 5350655.165802696,
     "chains": [
      "Bitcoin",
      "Solana",
@@ -486,8 +486,8 @@
      "Pi Network",
      "Litecoin",
      "Cardano",
-     "Sui",
      "Polkadot",
+     "Sui",
      "Starknet",
      "BSV Blockchain",
      "Sei",
@@ -509,8 +509,8 @@
      "MegaETH",
      "Nervos",
      "Conflux",
-     "World Chain",
      "Injective",
+     "World Chain",
      "Stellar",
      "Cosmos",
      "Thorchain",
@@ -526,19 +526,19 @@
      "Cronos",
      "Proton",
      "Babylon Genesis",
-     "Kava",
      "Metis",
+     "Kava",
      "PlatON",
      "Elrond",
      "Tezos",
-     "Hedera",
      "Kusama",
      "Neo3",
      "Ontology",
-     "Fetch Hub",
+     "Hedera",
      "Scroll",
-     "Orai",
+     "Fetch Hub",
      "Astar",
+     "Orai",
      "Mantra",
      "Osmosis",
      "BandChain",
@@ -552,7 +552,7 @@
    {
     "name": "Indodax",
     "category": "CEX",
-    "tvlCardano": 4853308.300376264,
+    "tvlCardano": 4801661.381234388,
     "chains": [
      "Bitcoin",
      "Ethereum",
@@ -576,7 +576,7 @@
    {
     "name": "HTX",
     "category": "CEX",
-    "tvlCardano": 4750407.9705791185,
+    "tvlCardano": 4699921.2164398525,
     "chains": [
      "Tron",
      "Bitcoin",
@@ -602,7 +602,7 @@
    {
     "name": "Dano Finance",
     "category": "Dexs",
-    "tvlCardano": 4308777.147136217,
+    "tvlCardano": 4283916.031574928,
     "chains": [
      "Cardano"
     ]
@@ -610,7 +610,7 @@
    {
     "name": "SwissBorg",
     "category": "CEX",
-    "tvlCardano": 3265501.273922989,
+    "tvlCardano": 3239116.876294558,
     "chains": [
      "Bitcoin",
      "Ethereum",
@@ -623,8 +623,8 @@
      "Hedera",
      "Cardano",
      "Avalanche",
-     "Doge",
      "Sui",
+     "Doge",
      "Tron",
      "Polygon",
      "Polkadot",
@@ -648,7 +648,7 @@
    {
     "name": "SundaeSwap V4",
     "category": "Dexs",
-    "tvlCardano": 3176094.9053238523,
+    "tvlCardano": 3159291.744780579,
     "chains": [
      "Cardano"
     ]
@@ -656,7 +656,7 @@
    {
     "name": "Bybit",
     "category": "CEX",
-    "tvlCardano": 2916823.4188536224,
+    "tvlCardano": 2868636.9535910734,
     "chains": [
      "Ethereum",
      "Bitcoin",
@@ -669,12 +669,12 @@
      "Base",
      "Arbitrum",
      "TON",
+     "Aptos",
      "Doge",
      "Avalanche",
      "Sui",
      "Litecoin",
      "Polygon",
-     "Aptos",
      "Optimism",
      "Plasma",
      "Stable",
@@ -705,7 +705,7 @@
    {
     "name": "Djed Stablecoin",
     "category": "Dual-Token Stablecoin",
-    "tvlCardano": 2747239.756473143,
+    "tvlCardano": 2720867.7268542815,
     "chains": [
      "Cardano"
     ]
@@ -713,7 +713,7 @@
    {
     "name": "Indigo",
     "category": "CDP",
-    "tvlCardano": 2679689.2163136043,
+    "tvlCardano": 2663188.906139945,
     "chains": [
      "Cardano"
     ]
@@ -721,7 +721,7 @@
    {
     "name": "SundaeSwap V3",
     "category": "Dexs",
-    "tvlCardano": 2549784.8046290097,
+    "tvlCardano": 2526555.026164578,
     "chains": [
      "Cardano"
     ]
@@ -729,7 +729,7 @@
    {
     "name": "Surf Lending",
     "category": "Lending",
-    "tvlCardano": 2376548.567153335,
+    "tvlCardano": 2362099.722999069,
     "chains": [
      "Cardano"
     ]
@@ -737,7 +737,7 @@
    {
     "name": "FluidTokens",
     "category": "Lending",
-    "tvlCardano": 2139936.4967899118,
+    "tvlCardano": 2170781.597874,
     "chains": [
      "Cardano"
     ]
@@ -745,7 +745,7 @@
    {
     "name": "Coinsquare",
     "category": "CEX",
-    "tvlCardano": 1948042.2037695171,
+    "tvlCardano": 1922874.8266886135,
     "chains": [
      "Cardano",
      "Ethereum",
@@ -761,7 +761,7 @@
    {
     "name": "Strike Finance Perpetuals",
     "category": "Derivatives",
-    "tvlCardano": 1477982.2301415491,
+    "tvlCardano": 1462462.9789172045,
     "chains": [
      "Cardano",
      "Ethereum"
@@ -770,7 +770,7 @@
    {
     "name": "Liqwid",
     "category": "Lending",
-    "tvlCardano": 1339221.3152371417,
+    "tvlCardano": 1333785.98410795,
     "chains": [
      "Cardano"
     ]
@@ -778,7 +778,7 @@
    {
     "name": "Splash Protocol",
     "category": "Dexs",
-    "tvlCardano": 1324579.3598536241,
+    "tvlCardano": 1313715.3719542802,
     "chains": [
      "Cardano"
     ]
@@ -786,7 +786,7 @@
    {
     "name": "CoinDCX",
     "category": "CEX",
-    "tvlCardano": 684288.5667038762,
+    "tvlCardano": 680733.8788940089,
     "chains": [
      "Bitcoin",
      "Ethereum",
@@ -806,7 +806,7 @@
    {
     "name": "WingRiders",
     "category": "Dexs",
-    "tvlCardano": 641722.5193950853,
+    "tvlCardano": 637380.9081798674,
     "chains": [
      "Cardano"
     ]

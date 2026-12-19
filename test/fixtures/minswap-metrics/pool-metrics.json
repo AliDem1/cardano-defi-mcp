@@ -5,7 +5,7 @@
  "request": {
   "poolId": "f5808c2c990d86da54bfc97d89cee6efa20cd8461616359478d96b4ce74c52975908a612d5ce68327040d449aae99f8b463bb6de046a1b23c5713169"
  },
- "recordedAt": "2026-12-19T17:53:14.843Z",
+ "recordedAt": "2026-12-19T19:02:33.487Z",
  "response": {
   "lp_asset": {
    "currency_symbol": "f5808c2c990d86da54bfc97d89cee6efa20cd8461616359478d96b4c",
@@ -41,17 +41,17 @@
    0.3,
    0.3
   ],
-  "trading_fee_apr": 29.5,
-  "liquidity": 4812961973467,
-  "liquidity_a": 5242585.321228,
-  "liquidity_b": 18136479.679569,
-  "volume_24h": 252770,
-  "volume_7d": 1712942,
-  "liquidity_currency": 1390334,
-  "liquidity_a_currency": 695167,
-  "liquidity_b_currency": 695167,
-  "trading_fee_24h": 758.31,
-  "trading_fee_7d": 5139
+  "trading_fee_apr": 29.51,
+  "liquidity": 4812511981186,
+  "liquidity_a": 5224572.356678,
+  "liquidity_b": 18197801.721328,
+  "volume_24h": 275490,
+  "volume_7d": 1744099,
+  "liquidity_currency": 1392871,
+  "liquidity_a_currency": 696435,
+  "liquidity_b_currency": 696435,
+  "trading_fee_24h": 826.47,
+  "trading_fee_7d": 5232
  },
  "status": "ok"
 }

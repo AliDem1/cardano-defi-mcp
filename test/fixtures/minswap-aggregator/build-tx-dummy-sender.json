@@ -7,7 +7,7 @@
   "note": "error-path probe: dummy sender owns no UTxOs; NOTHING is submitted"
  },
  "note": "expect graceful failure — recording error shape for adapter error-mapping",
- "recordedAt": "2026-12-19T17:53:17.882Z",
+ "recordedAt": "2026-12-19T19:02:36.463Z",
  "status": "error",
  "error": {
   "code": "UPSTREAM_ERROR",

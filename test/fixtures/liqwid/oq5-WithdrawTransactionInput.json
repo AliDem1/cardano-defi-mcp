@@ -3,7 +3,7 @@
  "method": "POST",
  "url": "graphql",
  "request": "__type(WithdrawTransactionInput) inputFields",
- "recordedAt": "2026-12-19T17:53:21.408Z",
+ "recordedAt": "2026-12-19T19:02:39.997Z",
  "response": {
   "httpStatus": 200,
   "body": {

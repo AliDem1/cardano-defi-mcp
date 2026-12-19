@@ -2,16 +2,16 @@
  "source": "live",
  "method": "GET",
  "url": "/api/v1/tip",
- "recordedAt": "2026-12-19T17:53:44.636Z",
+ "recordedAt": "2026-12-19T19:03:27.859Z",
  "response": {
-  "hash": "48ee39089514967b6d13645985a862f8c2ee19569c4388f2c40dfb90d404fc39",
+  "hash": "25929446ca2943b10f1d692ef7177d42e0786a50b070d28ee6fcb1e53f814253",
   "epoch_no": 674,
   "era": "Conway",
-  "abs_slot": 206136524,
-  "epoch_slot": 331724,
-  "block_height": 14350303,
-  "block_no": 14350303,
-  "block_time": 1797702815
+  "abs_slot": 206140698,
+  "epoch_slot": 335898,
+  "block_height": 14350508,
+  "block_no": 14350508,
+  "block_time": 1797706989
  },
  "status": "ok"
 }

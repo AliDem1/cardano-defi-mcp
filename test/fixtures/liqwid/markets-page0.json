@@ -6,7 +6,7 @@
   "page": 0,
   "perPage": 5
  },
- "recordedAt": "2026-12-19T17:53:20.097Z",
+ "recordedAt": "2026-12-19T19:02:38.704Z",
  "response": {
   "markets": [
    {
@@ -28,7 +28,7 @@
      "currencySymbol": "",
      "hexName": "",
      "__responseCacheId": "",
-     "price": 0.13354
+     "price": 0.13289
     }
    },
    {
@@ -70,7 +70,7 @@
      "decimals": 8,
      "currencySymbol": "25c5de5f5b286073c593edfd77b48abc7a48e5a4f3d4cd9d428ff935",
      "hexName": "425443",
-     "price": 47186
+     "price": 46846
     }
    },
    {

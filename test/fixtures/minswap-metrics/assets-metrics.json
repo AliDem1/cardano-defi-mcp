@@ -5,7 +5,7 @@
  "request": {
   "limit": 2
  },
- "recordedAt": "2026-12-19T17:53:12.799Z",
+ "recordedAt": "2026-12-19T19:02:31.391Z",
  "response": {
   "search_after": [
    "2"
@@ -27,16 +27,16 @@
       "website": "https://midnight.network"
      }
     },
-    "price": 0.289,
-    "price_change_1h": -0.36,
-    "price_change_24h": 10.04,
-    "price_change_7d": -7.98,
-    "volume_1h": 91308,
-    "volume_24h": 4690851,
-    "volume_7d": 28063851,
+    "price": 0.287,
+    "price_change_1h": -0.98,
+    "price_change_24h": 8.18,
+    "price_change_7d": -8.55,
+    "volume_1h": 368756,
+    "volume_24h": 4811663,
+    "volume_7d": 28365277,
     "total_supply": 0,
     "circulating_supply": 0,
-    "liquidity": 12982218,
+    "liquidity": 12931714,
     "market_cap": 0,
     "fully_diluted": 0,
     "categories": [
@@ -57,16 +57,16 @@
      },
      "social_links": {}
     },
-    "price": 7.511,
-    "price_change_1h": 0.25,
-    "price_change_24h": -2.75,
-    "price_change_7d": -6.01,
-    "volume_1h": 95680,
-    "volume_24h": 2605704,
-    "volume_7d": 24202262,
+    "price": 7.527,
+    "price_change_1h": -0.22,
+    "price_change_24h": -2.35,
+    "price_change_7d": -7.6,
+    "volume_1h": 35736,
+    "volume_24h": 2528011,
+    "volume_7d": 24083449,
     "total_supply": 0,
     "circulating_supply": 0,
-    "liquidity": 17020357,
+    "liquidity": 17025686,
     "market_cap": 0,
     "fully_diluted": 0,
     "categories": [

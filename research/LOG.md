@@ -160,6 +160,18 @@ Commands are reproducible with `curl`; artifacts saved under `research/`.
 | N7 | **Suite totals post-audit** | typecheck ✓ · build ✓ · 182 unit/contract + 9 live = **191/191** ✓ · smoke ✓ (26 tools) · e2e 92 checks ✓ | `npm run verify` green |
 | N8 | **Honest coverage boundaries (unchanged)** | Funded-wallet happy-path (build→sign→submit), DexHunter/FluidTokens live (keys), indigo-mcp composition (C1 — needs user approval for npx), ledger-level simulation (Phase 2), trigger auto-fire with real builds (needs funded sender) | Documented in README limitations + roster §8 |
 
+## O. Second full-audit round — deeper paths, multi-process (2026-12-19)
+
+| # | Item | Detail | Result |
+|---|------|--------|--------|
+| O1 | **Completeness reads** | Remaining partially-seen files read in full (portfolio.ts head, surf.ts head, indigo.ts middle, liqwid.ts middle, handoff.ts tail, record-fixtures.ts middle) | Every src/ + scripts/ file now fully read; all consistent with docs |
+| O2 | **Defect found + fixed: multi-process staleness/clobbering** | TriggerStore + BuildStore + PolicyEngine state loaded ONCE per process → server and daemon sharing a dir: stale reads (server showed pre-fire trigger states) AND write clobbering (each persist rewrote the whole file from stale memory). Unit tests written FIRST (3 red) → fix → green | Fix: mtime-based `maybeReload()` on every public store method + **atomic temp+rename persists** (store.ts, handoff.ts, engine.ts policy-state). E2E P3b proves it: live server sees daemon-written status without restart; audit chain intact across 3 processes (59 lines) |
+| O3 | **New unit tests** | Notifier delivery via REAL local HTTP server (POST shape {kind,asOf,…}, failure never throws → notify_failed audited, no-op without URL); BuildStore.markSubmitted (stamp+persist, unknown-id no-op, cross-instance findByCbor) | +9 tests → **200/200** (191 fixture + 9 live) |
+| O4 | **E2E grown 92 → 103 checks** | P1 real-address probe (mainnet address derived from recorded Indigo loan-owner hash → koios balances/portfolio happy paths with real credential); P3b multi-process freshness; P7 resident daemon (interval 10s → 3 ticks in 23s, SIGTERM → exit 0, daemon_stop audited) | **74 PASS · 29 EXPECTED-FAIL · 0 FAIL** |
+| O5 | **R6 AlphaGrowth per-tool smoke (closes roster gap)** | 40 tools enumerated; `yield_pools(chain:Cardano, amount_usd:1000)` → 101KB real data (Indigo IUSD pool et al., as_of timestamps, APY fields); `borrow_markets` → real earn-side data. Schemas discovered via validation errors (tools take chain/token/amount_usd/min_apy/…) | R6 → ✅ (scoped: consumed tools verified live; other 38 inventoried) |
+| O6 | **Fixture drift re-check** | `record-fixtures` re-run: 49 files re-recorded clean, error-probe shapes stable | Suite green post-re-record |
+| O7 | **Honest boundaries unchanged** | Funded-wallet submit happy path, DexHunter/FluidTokens live (keys), C1/T1 (user approval), ledger-level simulation (Phase 2), file locking (Phase 5 — mtime+atomic covers realistic server+daemon sharing; true locking when contention appears) | Documented in README + roster §8 |
+
 ## Saved artifacts index
 
 ```

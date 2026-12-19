@@ -3,11 +3,11 @@
  "method": "POST",
  "url": "https://v2.api.preview.liqwid.dev/graphql",
  "request": "meta",
- "recordedAt": "2026-12-19T17:53:23.417Z",
+ "recordedAt": "2026-12-19T19:02:41.579Z",
  "response": {
   "id": "liqwid",
   "ok": true,
-  "lastCheck": "2026-12-19T17:53:24.196Z",
+  "lastCheck": "2026-12-19T19:02:42.306Z",
   "version": "18.17.7",
   "detail": "PREVIEW"
  },

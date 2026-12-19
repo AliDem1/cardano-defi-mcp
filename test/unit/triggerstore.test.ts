@@ -109,3 +109,46 @@ describe('TriggerStore — history', () => {
     expect(h.every((e) => typeof e.event === 'string' && e.asOf)).toBe(true);
   });
 });
+
+describe('TriggerStore — multi-process freshness (server + daemon share one dir)', () => {
+  it('a second instance sees jobs updated by the first WITHOUT restart', () => {
+    const dir = tmpDir('cdmcp-trig-');
+    const a = new TriggerStore(dir);
+    const job = a.createJob(jobInput);
+
+    // simulate the daemon process updating the job on disk
+    const b = new TriggerStore(dir);
+    b.updateJob(job.id, { status: 'fired', firedAt: new Date().toISOString() });
+
+    // instance a must reflect b's write on its next read (mtime-based reload)
+    expect(a.getJob(job.id)?.status).toBe('fired');
+    expect(a.listJobs('fired').map((j) => j.id)).toContain(job.id);
+  });
+
+  it('writes from one instance do not clobber the other instance\u0027s updates', () => {
+    const dir = tmpDir('cdmcp-trig-');
+    const a = new TriggerStore(dir);
+    const job = a.createJob(jobInput);
+    const b = new TriggerStore(dir);
+    b.updateJob(job.id, { status: 'fired' });
+
+    // a creates another job — must reload first so b's update survives a's persist
+    a.createJob({ ...jobInput, threshold: '0.6' });
+
+    const c = new TriggerStore(dir);
+    const all = c.listJobs();
+    expect(all).toHaveLength(2);
+    expect(all.find((j) => j.id === job.id)?.status).toBe('fired');
+  });
+
+  it('pending actions written by another instance are visible + found by cbor', () => {
+    const dir = tmpDir('cdmcp-trig-');
+    const a = new TriggerStore(dir);
+    const job = a.createJob(jobInput);
+    const b = new TriggerStore(dir);
+    b.createPendingAction({ triggerId: job.id, adapterId: 'minswap-aggregator', cbor: '84a4x', explain: 'e', expiresAt: future() });
+
+    expect(a.findPendingActionByCbor('84a4x')?.status).toBe('awaiting_approval');
+    expect(a.listPendingActions('awaiting_approval')).toHaveLength(1);
+  });
+});
