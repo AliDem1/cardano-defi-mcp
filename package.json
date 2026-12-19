@@ -29,7 +29,7 @@
     "smoke": "tsx scripts/smoke.ts",
     "e2e": "npm run build && tsx scripts/e2e-full.ts",
     "pack-test": "node scripts/pack-test.mjs",
-    "verify": "npm run typecheck && npm run build && npm run test && npm run smoke"
+    "verify": "node scripts/integrity-check.mjs && npm run typecheck && npm run build && npm run test && npm run smoke"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.6.0",

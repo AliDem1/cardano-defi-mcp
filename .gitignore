@@ -14,9 +14,11 @@ build/
 *.skey
 secrets/
 
-# Logs & audit output
+# Logs & audit output (ROOT-ANCHORED only — a bare `audit/` pattern once matched
+# src/audit/ and silently excluded a source file from git: round-5 bug, caught by
+# the fresh-clone standalone test. `npm run verify` now gates this class.)
 *.log
-audit/
+/audit.jsonl
 
 # Test & coverage
 coverage/
