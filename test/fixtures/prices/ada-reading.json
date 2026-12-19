@@ -1,0 +1,29 @@
+{
+ "source": "live",
+ "method": "GET",
+ "url": "coingecko + minswap agg",
+ "request": "PriceService.read(\"ADA\")",
+ "recordedAt": "2026-12-19T17:53:43.863Z",
+ "response": {
+  "symbol": "ADA",
+  "sources": [
+   {
+    "source": "coingecko",
+    "price": 0.132656,
+    "asOf": "2026-12-19T17:53:44.635Z",
+    "stale": false
+   },
+   {
+    "source": "minswap-aggregator",
+    "price": 0.133,
+    "asOf": "2026-12-19T17:53:44.596Z",
+    "stale": false
+   }
+  ],
+  "selected": 0.133,
+  "agreement": true,
+  "stale": false,
+  "asOf": "2026-12-19T17:53:44.635Z"
+ },
+ "status": "ok"
+}

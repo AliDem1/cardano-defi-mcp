@@ -1,0 +1,79 @@
+{
+ "source": "live",
+ "method": "GET",
+ "url": "/v1/assets",
+ "request": {
+  "limit": 5
+ },
+ "recordedAt": "2026-12-19T17:53:11.990Z",
+ "response": {
+  "search_after": [
+   "5"
+  ],
+  "assets": [
+   {
+    "currency_symbol": "",
+    "token_name": "",
+    "is_verified": true,
+    "metadata": {
+     "name": "Cardano",
+     "ticker": "ADA",
+     "decimals": 6,
+     "logo": "https://static.minswap.org/coin-logo/fff556bd223f42e3a5ef6e01462086d949651fcd351342fbca4550cf7e375795.png"
+    }
+   },
+   {
+    "currency_symbol": "0691b2fecca1ac4f53cb6dfb00b7013e561d1f34403b957cbb5af1fa",
+    "token_name": "4e49474854",
+    "is_verified": true,
+    "metadata": {
+     "name": "NIGHT",
+     "ticker": "NIGHT",
+     "decimals": 6,
+     "url": "https://midnight.network",
+     "description": "NIGHT is Midnight’s utility token whose main function is to generate DUST, the resource used to execute transactions on the Midnight network. It is intended that NIGHT will also be used for block production rewards, ecosystem growth incentives, and on-chain governance in relation to the Midnight network. One unit of NIGHT is further divided into one million subunits called STARs.",
+     "logo": "https://static.minswap.org/coin-logo/ea81e6c835cd8f40dcdf079b25e7f1a43b56c9c0f1551ebe6331849954d7c292.png"
+    }
+   },
+   {
+    "currency_symbol": "1f3aec8bfe7ea4fe14c5f121e2a92e301afe414147860d557cac7e34",
+    "token_name": "5553444378",
+    "is_verified": true,
+    "metadata": {
+     "name": "USDCx",
+     "ticker": "USDCx",
+     "decimals": 6,
+     "description": "USDCx is a dollar-denominated stablecoin issued on Cardano as a Cardano Native Asset (CNA). Each USDCx is redeemable 1:1 for native USDC through xReserve, Circle's smart contract and interoperability infrastructure that verifies deposits, minting, and crosschain transfers. The underlying USDC is independently backed by Circle's dollar reserves.",
+     "logo": "https://static.minswap.org/coin-logo/a2191fc96ce658ee43946ed7676e5f17ad947422c316eff7451d52d28514feb8.png"
+    }
+   },
+   {
+    "currency_symbol": "c48cbb3d5e57ed56e276bc45f99ab39abe94e6cd7ac39fb402da47ad",
+    "token_name": "0014df105553444d",
+    "is_verified": true,
+    "metadata": {
+     "name": "USDM",
+     "ticker": "USDM",
+     "decimals": 6,
+     "url": "https://moneta.global/",
+     "description": "Fiat-backed stablecoin native to the Cardano blockchain",
+     "logo": "https://static.minswap.org/coin-logo/d35c097f75fe83f21b3484329c927993b19f973bfa645fa8142942be1564dab9.png"
+    }
+   },
+   {
+    "currency_symbol": "fe7c786ab321f41c654ef6c1af7b3250a613c24e4213e0425a7ae456",
+    "token_name": "55534441",
+    "is_verified": true,
+    "metadata": {
+     "name": "USDA",
+     "ticker": "USDA",
+     "decimals": 6,
+     "url": "https://www.anzens.com",
+     "description": "Anzens USDA Stablecoin",
+     "logo": "https://static.minswap.org/coin-logo/1258d5ec6fe8b31856bb6a6eafcb4882d73e9d3a4d7f65085d25880b3dcca0bb.png"
+    }
+   }
+  ]
+ },
+ "status": "ok"
+}

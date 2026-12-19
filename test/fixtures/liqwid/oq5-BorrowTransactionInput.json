@@ -1,0 +1,43 @@
+{
+ "source": "live",
+ "method": "POST",
+ "url": "graphql",
+ "request": "__type(BorrowTransactionInput) inputFields",
+ "recordedAt": "2026-12-19T17:53:21.838Z",
+ "response": {
+  "httpStatus": 200,
+  "body": {
+   "data": {
+    "__type": {
+     "inputFields": [
+      {
+       "name": "marketId"
+      },
+      {
+       "name": "address"
+      },
+      {
+       "name": "changeAddress"
+      },
+      {
+       "name": "otherAddresses"
+      },
+      {
+       "name": "amount"
+      },
+      {
+       "name": "collaterals"
+      },
+      {
+       "name": "utxos"
+      },
+      {
+       "name": "principalDestination"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "status": "ok"
+}

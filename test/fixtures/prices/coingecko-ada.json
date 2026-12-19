@@ -1,0 +1,15 @@
+{
+ "source": "live",
+ "method": "GET",
+ "url": "/api/v3/simple/price?ids=cardano&vs_currencies=usd",
+ "recordedAt": "2026-12-19T17:53:47.487Z",
+ "response": {
+  "httpStatus": 200,
+  "body": {
+   "cardano": {
+    "usd": 0.132656
+   }
+  }
+ },
+ "status": "ok"
+}

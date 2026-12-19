@@ -1,0 +1,117 @@
+{
+ "source": "live",
+ "method": "POST",
+ "url": "graphql",
+ "request": "{ swap { dexes { items { id name type logoUrl } } } }",
+ "recordedAt": "2026-12-19T17:53:22.933Z",
+ "response": {
+  "httpStatus": 200,
+  "body": {
+   "data": {
+    "swap": {
+     "dexes": {
+      "items": [
+       {
+        "id": "Minswap",
+        "name": "Minswap",
+        "type": "amm",
+        "logoUrl": "/resources/img/dex/minswap.png"
+       },
+       {
+        "id": "MinswapV2",
+        "name": "Minswap V2",
+        "type": "amm",
+        "logoUrl": "/resources/img/dex/minswap-v2.png"
+       },
+       {
+        "id": "SundaeSwap",
+        "name": "SundaeSwap",
+        "type": "amm",
+        "logoUrl": "/resources/img/dex/sundaeswap.png"
+       },
+       {
+        "id": "SundaeSwapV3",
+        "name": "SundaeSwap V3",
+        "type": "amm",
+        "logoUrl": "/resources/img/dex/sundaeswap-v3.png"
+       },
+       {
+        "id": "SundaeSwapV4",
+        "name": "SundaeSwap V4",
+        "type": "amm",
+        "logoUrl": "/resources/img/dex/sundaeswap-v3.png"
+       },
+       {
+        "id": "WingRiders",
+        "name": "WingRiders",
+        "type": "amm",
+        "logoUrl": "/resources/img/dex/wingriders.png"
+       },
+       {
+        "id": "WingRidersV2",
+        "name": "WingRiders V2",
+        "type": "amm",
+        "logoUrl": "/resources/img/dex/wingriders-v2.png"
+       },
+       {
+        "id": "VyFi",
+        "name": "VyFinance",
+        "type": "amm",
+        "logoUrl": "/resources/img/dex/vyfinance.png"
+       },
+       {
+        "id": "Splash",
+        "name": "Splash",
+        "type": "amm",
+        "logoUrl": "/resources/img/dex/splash.png"
+       },
+       {
+        "id": "GeniusYield",
+        "name": "GeniusYield",
+        "type": "orderbook",
+        "logoUrl": "/resources/img/dex/geniusyield.png"
+       },
+       {
+        "id": "CardanoSwaps",
+        "name": "CardanoSwaps",
+        "type": "orderbook",
+        "logoUrl": "/resources/img/dex/cardanoswaps.png"
+       },
+       {
+        "id": "SaturnSwap",
+        "name": "SaturnSwap",
+        "type": "orderbook",
+        "logoUrl": "/resources/img/dex/saturnswap.png"
+       },
+       {
+        "id": "CSWAP",
+        "name": "CSWAP",
+        "type": "amm",
+        "logoUrl": "/resources/img/dex/cswap.png"
+       },
+       {
+        "id": "Dano",
+        "name": "Dano",
+        "type": "amm",
+        "logoUrl": "/resources/img/dex/dano.png"
+       },
+       {
+        "id": "Djed",
+        "name": "Djed",
+        "type": "orderbook",
+        "logoUrl": "/resources/img/dex/djed.png"
+       },
+       {
+        "id": "Shen",
+        "name": "Shen",
+        "type": "orderbook",
+        "logoUrl": "/resources/img/dex/shen.png"
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "status": "ok"
+}

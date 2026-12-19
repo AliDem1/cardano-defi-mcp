@@ -1,0 +1,10573 @@
+{
+ "source": "live",
+ "method": "GET",
+ "url": "/v3/analytics/tvl",
+ "recordedAt": "2026-12-19T17:53:40.923Z",
+ "response": {
+  "usd": [
+   {
+    "timestamp": 1669248000,
+    "value": 6575584
+   },
+   {
+    "timestamp": 1669334400,
+    "value": 6564388
+   },
+   {
+    "timestamp": 1669420800,
+    "value": 6661632
+   },
+   {
+    "timestamp": 1669507200,
+    "value": 6659655
+   },
+   {
+    "timestamp": 1669593600,
+    "value": 6706787
+   },
+   {
+    "timestamp": 1669680000,
+    "value": 6563104
+   },
+   {
+    "timestamp": 1669766400,
+    "value": 6997039
+   },
+   {
+    "timestamp": 1669852800,
+    "value": 7115090
+   },
+   {
+    "timestamp": 1669939200,
+    "value": 7231149
+   },
+   {
+    "timestamp": 1670025600,
+    "value": 7469487
+   },
+   {
+    "timestamp": 1670112000,
+    "value": 7722786
+   },
+   {
+    "timestamp": 1670198400,
+    "value": 7874608
+   },
+   {
+    "timestamp": 1670284800,
+    "value": 8105247
+   },
+   {
+    "timestamp": 1670371200,
+    "value": 8303011
+   },
+   {
+    "timestamp": 1670457600,
+    "value": 8603053
+   },
+   {
+    "timestamp": 1670544000,
+    "value": 8837996
+   },
+   {
+    "timestamp": 1670630400,
+    "value": 8877820
+   },
+   {
+    "timestamp": 1670716800,
+    "value": 9008299
+   },
+   {
+    "timestamp": 1670803200,
+    "value": 8835821
+   },
+   {
+    "timestamp": 1670889600,
+    "value": 8862172
+   },
+   {
+    "timestamp": 1670976000,
+    "value": 9159328
+   },
+   {
+    "timestamp": 1671062400,
+    "value": 8979808
+   },
+   {
+    "timestamp": 1671148800,
+    "value": 8811683
+   },
+   {
+    "timestamp": 1671235200,
+    "value": 7783949
+   },
+   {
+    "timestamp": 1671321600,
+    "value": 8117267
+   },
+   {
+    "timestamp": 1671408000,
+    "value": 8202164
+   },
+   {
+    "timestamp": 1671494400,
+    "value": 7761064
+   },
+   {
+    "timestamp": 1671580800,
+    "value": 7949322
+   },
+   {
+    "timestamp": 1671667200,
+    "value": 7859746
+   },
+   {
+    "timestamp": 1671753600,
+    "value": 7968961
+   },
+   {
+    "timestamp": 1671840000,
+    "value": 8103604
+   },
+   {
+    "timestamp": 1671926400,
+    "value": 8126783
+   },
+   {
+    "timestamp": 1672012800,
+    "value": 8096312
+   },
+   {
+    "timestamp": 1672099200,
+    "value": 8353482
+   },
+   {
+    "timestamp": 1672185600,
+    "value": 8223245
+   },
+   {
+    "timestamp": 1672272000,
+    "value": 7825688
+   },
+   {
+    "timestamp": 1672358400,
+    "value": 7771533
+   },
+   {
+    "timestamp": 1672444800,
+    "value": 7793903
+   },
+   {
+    "timestamp": 1672531200,
+    "value": 7796766
+   },
+   {
+    "timestamp": 1672617600,
+    "value": 7975108
+   },
+   {
+    "timestamp": 1672704000,
+    "value": 8050532
+   },
+   {
+    "timestamp": 1672790400,
+    "value": 8077222
+   },
+   {
+    "timestamp": 1672876800,
+    "value": 8598303
+   },
+   {
+    "timestamp": 1672963200,
+    "value": 8965337
+   },
+   {
+    "timestamp": 1673049600,
+    "value": 9419588
+   },
+   {
+    "timestamp": 1673136000,
+    "value": 9490524
+   },
+   {
+    "timestamp": 1673222400,
+    "value": 10388395
+   },
+   {
+    "timestamp": 1673308800,
+    "value": 11182753
+   },
+   {
+    "timestamp": 1673395200,
+    "value": 11279914
+   },
+   {
+    "timestamp": 1673481600,
+    "value": 11705371
+   },
+   {
+    "timestamp": 1673568000,
+    "value": 11657015
+   },
+   {
+    "timestamp": 1673654400,
+    "value": 12659735
+   },
+   {
+    "timestamp": 1673740800,
+    "value": 12434218
+   },
+   {
+    "timestamp": 1673827200,
+    "value": 12516743
+   },
+   {
+    "timestamp": 1673913600,
+    "value": 12696247
+   },
+   {
+    "timestamp": 1674000000,
+    "value": 12578953
+   },
+   {
+    "timestamp": 1674086400,
+    "value": 12043836
+   },
+   {
+    "timestamp": 1674172800,
+    "value": 12279445
+   },
+   {
+    "timestamp": 1674259200,
+    "value": 13203109
+   },
+   {
+    "timestamp": 1674345600,
+    "value": 13571959
+   },
+   {
+    "timestamp": 1674432000,
+    "value": 13875090
+   },
+   {
+    "timestamp": 1674518400,
+    "value": 13768612
+   },
+   {
+    "timestamp": 1674604800,
+    "value": 12990326
+   },
+   {
+    "timestamp": 1674691200,
+    "value": 13878050
+   },
+   {
+    "timestamp": 1674777600,
+    "value": 13708106
+   },
+   {
+    "timestamp": 1674864000,
+    "value": 14462159
+   },
+   {
+    "timestamp": 1674950400,
+    "value": 14041305
+   },
+   {
+    "timestamp": 1675036800,
+    "value": 14474413
+   },
+   {
+    "timestamp": 1675123200,
+    "value": 13757560
+   },
+   {
+    "timestamp": 1675209600,
+    "value": 14502789
+   },
+   {
+    "timestamp": 1675296000,
+    "value": 15109078
+   },
+   {
+    "timestamp": 1675382400,
+    "value": 15453770
+   },
+   {
+    "timestamp": 1675468800,
+    "value": 15127131
+   },
+   {
+    "timestamp": 1675555200,
+    "value": 14855614
+   },
+   {
+    "timestamp": 1675641600,
+    "value": 15383407
+   },
+   {
+    "timestamp": 1675728000,
+    "value": 15587318
+   },
+   {
+    "timestamp": 1675814400,
+    "value": 16520473
+   },
+   {
+    "timestamp": 1675900800,
+    "value": 16375705
+   },
+   {
+    "timestamp": 1675987200,
+    "value": 15078353
+   },
+   {
+    "timestamp": 1676073600,
+    "value": 16227736
+   },
+   {
+    "timestamp": 1676160000,
+    "value": 16557644
+   },
+   {
+    "timestamp": 1676246400,
+    "value": 16469982
+   },
+   {
+    "timestamp": 1676332800,
+    "value": 16342891
+   },
+   {
+    "timestamp": 1676419200,
+    "value": 17630950
+   },
+   {
+    "timestamp": 1676505600,
+    "value": 20425982
+   },
+   {
+    "timestamp": 1676592000,
+    "value": 19515575
+   },
+   {
+    "timestamp": 1676678400,
+    "value": 20151944
+   },
+   {
+    "timestamp": 1676764800,
+    "value": 20246676
+   },
+   {
+    "timestamp": 1676851200,
+    "value": 19944534
+   },
+   {
+    "timestamp": 1676937600,
+    "value": 20197579
+   },
+   {
+    "timestamp": 1677024000,
+    "value": 19527738
+   },
+   {
+    "timestamp": 1677110400,
+    "value": 19456968
+   },
+   {
+    "timestamp": 1677196800,
+    "value": 19321187
+   },
+   {
+    "timestamp": 1677283200,
+    "value": 18558159
+   },
+   {
+    "timestamp": 1677369600,
+    "value": 18418406
+   },
+   {
+    "timestamp": 1677456000,
+    "value": 18853780
+   },
+   {
+    "timestamp": 1677542400,
+    "value": 18739149
+   },
+   {
+    "timestamp": 1677628800,
+    "value": 18090291
+   },
+   {
+    "timestamp": 1677715200,
+    "value": 18509765
+   },
+   {
+    "timestamp": 1677801600,
+    "value": 18013470
+   },
+   {
+    "timestamp": 1677888000,
+    "value": 17658640
+   },
+   {
+    "timestamp": 1677974400,
+    "value": 17340447
+   },
+   {
+    "timestamp": 1678060800,
+    "value": 17447408
+   },
+   {
+    "timestamp": 1678147200,
+    "value": 17136269
+   },
+   {
+    "timestamp": 1678233600,
+    "value": 17299351
+   },
+   {
+    "timestamp": 1678320000,
+    "value": 16557273
+   },
+   {
+    "timestamp": 1678406400,
+    "value": 16014859
+   },
+   {
+    "timestamp": 1678492800,
+    "value": 16656591
+   },
+   {
+    "timestamp": 1678579200,
+    "value": 15998229
+   },
+   {
+    "timestamp": 1678665600,
+    "value": 17873609
+   },
+   {
+    "timestamp": 1678752000,
+    "value": 18304774
+   },
+   {
+    "timestamp": 1678838400,
+    "value": 18324282
+   },
+   {
+    "timestamp": 1678924800,
+    "value": 17555105
+   },
+   {
+    "timestamp": 1679011200,
+    "value": 17519374
+   },
+   {
+    "timestamp": 1679097600,
+    "value": 19048795
+   },
+   {
+    "timestamp": 1679184000,
+    "value": 18765401
+   },
+   {
+    "timestamp": 1679270400,
+    "value": 18857116
+   },
+   {
+    "timestamp": 1679356800,
+    "value": 18390689
+   },
+   {
+    "timestamp": 1679443200,
+    "value": 20572913
+   },
+   {
+    "timestamp": 1679529600,
+    "value": 22357633
+   },
+   {
+    "timestamp": 1679616000,
+    "value": 23228402
+   },
+   {
+    "timestamp": 1679702400,
+    "value": 22699519
+   },
+   {
+    "timestamp": 1679788800,
+    "value": 22237812
+   },
+   {
+    "timestamp": 1679875200,
+    "value": 22422710
+   },
+   {
+    "timestamp": 1679961600,
+    "value": 22433233
+   },
+   {
+    "timestamp": 1680048000,
+    "value": 23305000
+   },
+   {
+    "timestamp": 1680134400,
+    "value": 24214387
+   },
+   {
+    "timestamp": 1680220800,
+    "value": 24053185
+   },
+   {
+    "timestamp": 1680307200,
+    "value": 25148571
+   },
+   {
+    "timestamp": 1680393600,
+    "value": 24683232
+   },
+   {
+    "timestamp": 1680480000,
+    "value": 24236460
+   },
+   {
+    "timestamp": 1680566400,
+    "value": 24666194
+   },
+   {
+    "timestamp": 1680652800,
+    "value": 25294446
+   },
+   {
+    "timestamp": 1680739200,
+    "value": 25050374
+   },
+   {
+    "timestamp": 1680825600,
+    "value": 24859162
+   },
+   {
+    "timestamp": 1680912000,
+    "value": 24737397
+   },
+   {
+    "timestamp": 1680998400,
+    "value": 25209377
+   },
+   {
+    "timestamp": 1681084800,
+    "value": 25408786
+   },
+   {
+    "timestamp": 1681171200,
+    "value": 26132399
+   },
+   {
+    "timestamp": 1681257600,
+    "value": 27101615
+   },
+   {
+    "timestamp": 1681344000,
+    "value": 27341757
+   },
+   {
+    "timestamp": 1681430400,
+    "value": 29459818
+   },
+   {
+    "timestamp": 1681516800,
+    "value": 30234223
+   },
+   {
+    "timestamp": 1681603200,
+    "value": 31730959
+   },
+   {
+    "timestamp": 1681689600,
+    "value": 30808156
+   },
+   {
+    "timestamp": 1681776000,
+    "value": 30499118
+   },
+   {
+    "timestamp": 1681862400,
+    "value": 31273412
+   },
+   {
+    "timestamp": 1681948800,
+    "value": 29681273
+   },
+   {
+    "timestamp": 1682035200,
+    "value": 28779900
+   },
+   {
+    "timestamp": 1682121600,
+    "value": 27871477
+   },
+   {
+    "timestamp": 1682208000,
+    "value": 28584902
+   },
+   {
+    "timestamp": 1682294400,
+    "value": 28583773
+   },
+   {
+    "timestamp": 1682380800,
+    "value": 28214636
+   },
+   {
+    "timestamp": 1682467200,
+    "value": 29133522
+   },
+   {
+    "timestamp": 1682553600,
+    "value": 29077810
+   },
+   {
+    "timestamp": 1682640000,
+    "value": 29064980
+   },
+   {
+    "timestamp": 1682726400,
+    "value": 28694541
+   },
+   {
+    "timestamp": 1682812800,
+    "value": 28561905
+   },
+   {
+    "timestamp": 1682899200,
+    "value": 28296866
+   },
+   {
+    "timestamp": 1682985600,
+    "value": 27624749
+   },
+   {
+    "timestamp": 1683072000,
+    "value": 27867403
+   },
+   {
+    "timestamp": 1683158400,
+    "value": 28200473
+   },
+   {
+    "timestamp": 1683244800,
+    "value": 27982987
+   },
+   {
+    "timestamp": 1683331200,
+    "value": 28519230
+   },
+   {
+    "timestamp": 1683417600,
+    "value": 27674068
+   },
+   {
+    "timestamp": 1683504000,
+    "value": 27504111
+   },
+   {
+    "timestamp": 1683590400,
+    "value": 26625886
+   },
+   {
+    "timestamp": 1683676800,
+    "value": 26566501
+   },
+   {
+    "timestamp": 1683763200,
+    "value": 26806499
+   },
+   {
+    "timestamp": 1683849600,
+    "value": 26747155
+   },
+   {
+    "timestamp": 1683936000,
+    "value": 27440089
+   },
+   {
+    "timestamp": 1684022400,
+    "value": 27167161
+   },
+   {
+    "timestamp": 1684108800,
+    "value": 27410730
+   },
+   {
+    "timestamp": 1684195200,
+    "value": 27593294
+   },
+   {
+    "timestamp": 1684281600,
+    "value": 28048586
+   },
+   {
+    "timestamp": 1684368000,
+    "value": 28662489
+   },
+   {
+    "timestamp": 1684454400,
+    "value": 28712441
+   },
+   {
+    "timestamp": 1684540800,
+    "value": 29606695
+   },
+   {
+    "timestamp": 1684627200,
+    "value": 29943531
+   },
+   {
+    "timestamp": 1684713600,
+    "value": 29519958
+   },
+   {
+    "timestamp": 1684800000,
+    "value": 30582282
+   },
+   {
+    "timestamp": 1684886400,
+    "value": 30867588
+   },
+   {
+    "timestamp": 1684972800,
+    "value": 30482123
+   },
+   {
+    "timestamp": 1685059200,
+    "value": 30315198
+   },
+   {
+    "timestamp": 1685145600,
+    "value": 31349516
+   },
+   {
+    "timestamp": 1685232000,
+    "value": 32067359
+   },
+   {
+    "timestamp": 1685318400,
+    "value": 33983269
+   },
+   {
+    "timestamp": 1685404800,
+    "value": 33997393
+   },
+   {
+    "timestamp": 1685491200,
+    "value": 34262823
+   },
+   {
+    "timestamp": 1685577600,
+    "value": 35298708
+   },
+   {
+    "timestamp": 1685664000,
+    "value": 35009906
+   },
+   {
+    "timestamp": 1685750400,
+    "value": 36387952
+   },
+   {
+    "timestamp": 1685836800,
+    "value": 36543558
+   },
+   {
+    "timestamp": 1685923200,
+    "value": 37016917
+   },
+   {
+    "timestamp": 1686009600,
+    "value": 36079645
+   },
+   {
+    "timestamp": 1686096000,
+    "value": 36092126
+   },
+   {
+    "timestamp": 1686182400,
+    "value": 33510284
+   },
+   {
+    "timestamp": 1686268800,
+    "value": 33695227
+   },
+   {
+    "timestamp": 1686355200,
+    "value": 31183455
+   },
+   {
+    "timestamp": 1686441600,
+    "value": 27965445
+   },
+   {
+    "timestamp": 1686528000,
+    "value": 28412757
+   },
+   {
+    "timestamp": 1686614400,
+    "value": 28648340
+   },
+   {
+    "timestamp": 1686700800,
+    "value": 28972542
+   },
+   {
+    "timestamp": 1686787200,
+    "value": 27985640
+   },
+   {
+    "timestamp": 1686873600,
+    "value": 27688816
+   },
+   {
+    "timestamp": 1686960000,
+    "value": 27986750
+   },
+   {
+    "timestamp": 1687046400,
+    "value": 28177365
+   },
+   {
+    "timestamp": 1687132800,
+    "value": 27753680
+   },
+   {
+    "timestamp": 1687219200,
+    "value": 28588244
+   },
+   {
+    "timestamp": 1687305600,
+    "value": 29288866
+   },
+   {
+    "timestamp": 1687392000,
+    "value": 31463383
+   },
+   {
+    "timestamp": 1687478400,
+    "value": 32207255
+   },
+   {
+    "timestamp": 1687564800,
+    "value": 32630706
+   },
+   {
+    "timestamp": 1687651200,
+    "value": 32349679
+   },
+   {
+    "timestamp": 1687737600,
+    "value": 32479304
+   },
+   {
+    "timestamp": 1687824000,
+    "value": 31470648
+   },
+   {
+    "timestamp": 1687910400,
+    "value": 31587386
+   },
+   {
+    "timestamp": 1687996800,
+    "value": 30402179
+   },
+   {
+    "timestamp": 1688083200,
+    "value": 31490500
+   },
+   {
+    "timestamp": 1688169600,
+    "value": 33817930
+   },
+   {
+    "timestamp": 1688256000,
+    "value": 34471104
+   },
+   {
+    "timestamp": 1688342400,
+    "value": 34551739
+   },
+   {
+    "timestamp": 1688428800,
+    "value": 35196195
+   },
+   {
+    "timestamp": 1688515200,
+    "value": 35068006
+   },
+   {
+    "timestamp": 1688601600,
+    "value": 33984779
+   },
+   {
+    "timestamp": 1688688000,
+    "value": 33813457
+   },
+   {
+    "timestamp": 1688774400,
+    "value": 34773389
+   },
+   {
+    "timestamp": 1688860800,
+    "value": 35557132
+   },
+   {
+    "timestamp": 1688947200,
+    "value": 34466659
+   },
+   {
+    "timestamp": 1689033600,
+    "value": 35532061
+   },
+   {
+    "timestamp": 1689120000,
+    "value": 36133275
+   },
+   {
+    "timestamp": 1689206400,
+    "value": 35403698
+   },
+   {
+    "timestamp": 1689292800,
+    "value": 45292732
+   },
+   {
+    "timestamp": 1689379200,
+    "value": 40667651
+   },
+   {
+    "timestamp": 1689465600,
+    "value": 40535928
+   },
+   {
+    "timestamp": 1689552000,
+    "value": 39315242
+   },
+   {
+    "timestamp": 1689638400,
+    "value": 39488091
+   },
+   {
+    "timestamp": 1689724800,
+    "value": 39613911
+   },
+   {
+    "timestamp": 1689811200,
+    "value": 41174370
+   },
+   {
+    "timestamp": 1689897600,
+    "value": 40011519
+   },
+   {
+    "timestamp": 1689984000,
+    "value": 40073567
+   },
+   {
+    "timestamp": 1690070400,
+    "value": 39372270
+   },
+   {
+    "timestamp": 1690156800,
+    "value": 40531751
+   },
+   {
+    "timestamp": 1690243200,
+    "value": 38679887
+   },
+   {
+    "timestamp": 1690329600,
+    "value": 38782719
+   },
+   {
+    "timestamp": 1690416000,
+    "value": 39251894
+   },
+   {
+    "timestamp": 1690502400,
+    "value": 40146842
+   },
+   {
+    "timestamp": 1690588800,
+    "value": 40243227
+   },
+   {
+    "timestamp": 1690675200,
+    "value": 40824089
+   },
+   {
+    "timestamp": 1690761600,
+    "value": 41364777
+   },
+   {
+    "timestamp": 1690848000,
+    "value": 40314390
+   },
+   {
+    "timestamp": 1690934400,
+    "value": 40680346
+   },
+   {
+    "timestamp": 1691020800,
+    "value": 39389011
+   },
+   {
+    "timestamp": 1691107200,
+    "value": 38457184
+   },
+   {
+    "timestamp": 1691193600,
+    "value": 38387878
+   },
+   {
+    "timestamp": 1691280000,
+    "value": 38687490
+   },
+   {
+    "timestamp": 1691366400,
+    "value": 38385119
+   },
+   {
+    "timestamp": 1691452800,
+    "value": 38388645
+   },
+   {
+    "timestamp": 1691539200,
+    "value": 39325667
+   },
+   {
+    "timestamp": 1691625600,
+    "value": 39638800
+   },
+   {
+    "timestamp": 1691712000,
+    "value": 39205148
+   },
+   {
+    "timestamp": 1691798400,
+    "value": 38816616
+   },
+   {
+    "timestamp": 1691884800,
+    "value": 38537524
+   },
+   {
+    "timestamp": 1691971200,
+    "value": 38249889
+   },
+   {
+    "timestamp": 1692057600,
+    "value": 38398889
+   },
+   {
+    "timestamp": 1692144000,
+    "value": 37365331
+   },
+   {
+    "timestamp": 1692230400,
+    "value": 36282231
+   },
+   {
+    "timestamp": 1692316800,
+    "value": 34730115
+   },
+   {
+    "timestamp": 1692403200,
+    "value": 35401786
+   },
+   {
+    "timestamp": 1692489600,
+    "value": 36396185
+   },
+   {
+    "timestamp": 1692576000,
+    "value": 36674750
+   },
+   {
+    "timestamp": 1692662400,
+    "value": 35638199
+   },
+   {
+    "timestamp": 1692748800,
+    "value": 35102752
+   },
+   {
+    "timestamp": 1692835200,
+    "value": 36877833
+   },
+   {
+    "timestamp": 1692921600,
+    "value": 36274520
+   },
+   {
+    "timestamp": 1693008000,
+    "value": 35607144
+   },
+   {
+    "timestamp": 1693094400,
+    "value": 35814070
+   },
+   {
+    "timestamp": 1693180800,
+    "value": 36277973
+   },
+   {
+    "timestamp": 1693267200,
+    "value": 36780024
+   },
+   {
+    "timestamp": 1693353600,
+    "value": 37579225
+   },
+   {
+    "timestamp": 1693440000,
+    "value": 36625794
+   },
+   {
+    "timestamp": 1693526400,
+    "value": 35424970
+   },
+   {
+    "timestamp": 1693612800,
+    "value": 35181215
+   },
+   {
+    "timestamp": 1693699200,
+    "value": 35254927
+   },
+   {
+    "timestamp": 1693785600,
+    "value": 35326845
+   },
+   {
+    "timestamp": 1693872000,
+    "value": 35293410
+   },
+   {
+    "timestamp": 1693958400,
+    "value": 35597075
+   },
+   {
+    "timestamp": 1694044800,
+    "value": 35534024
+   },
+   {
+    "timestamp": 1694131200,
+    "value": 35471637
+   },
+   {
+    "timestamp": 1694217600,
+    "value": 34796417
+   },
+   {
+    "timestamp": 1694304000,
+    "value": 34434000
+   },
+   {
+    "timestamp": 1694390400,
+    "value": 34043136
+   },
+   {
+    "timestamp": 1694476800,
+    "value": 32860448
+   },
+   {
+    "timestamp": 1694563200,
+    "value": 33650303
+   },
+   {
+    "timestamp": 1694649600,
+    "value": 34087985
+   },
+   {
+    "timestamp": 1694736000,
+    "value": 34482483
+   },
+   {
+    "timestamp": 1694822400,
+    "value": 34351468
+   },
+   {
+    "timestamp": 1694908800,
+    "value": 34144705
+   },
+   {
+    "timestamp": 1694995200,
+    "value": 33704240
+   },
+   {
+    "timestamp": 1695081600,
+    "value": 34611266
+   },
+   {
+    "timestamp": 1695168000,
+    "value": 35010186
+   },
+   {
+    "timestamp": 1695254400,
+    "value": 34723739
+   },
+   {
+    "timestamp": 1695340800,
+    "value": 33753225
+   },
+   {
+    "timestamp": 1695427200,
+    "value": 33650976
+   },
+   {
+    "timestamp": 1695513600,
+    "value": 33568568
+   },
+   {
+    "timestamp": 1695600000,
+    "value": 33196897
+   },
+   {
+    "timestamp": 1695686400,
+    "value": 33579196
+   },
+   {
+    "timestamp": 1695772800,
+    "value": 33715427
+   },
+   {
+    "timestamp": 1695859200,
+    "value": 36038810
+   },
+   {
+    "timestamp": 1695945600,
+    "value": 36707140
+   },
+   {
+    "timestamp": 1696032000,
+    "value": 36834977
+   },
+   {
+    "timestamp": 1696118400,
+    "value": 37453537
+   },
+   {
+    "timestamp": 1696204800,
+    "value": 38979328
+   },
+   {
+    "timestamp": 1696291200,
+    "value": 40661948
+   },
+   {
+    "timestamp": 1696377600,
+    "value": 40336491
+   },
+   {
+    "timestamp": 1696464000,
+    "value": 40381631
+   },
+   {
+    "timestamp": 1696550400,
+    "value": 40899256
+   },
+   {
+    "timestamp": 1696636800,
+    "value": 41390840
+   },
+   {
+    "timestamp": 1696723200,
+    "value": 40328420
+   },
+   {
+    "timestamp": 1696809600,
+    "value": 39832671
+   },
+   {
+    "timestamp": 1696896000,
+    "value": 39249708
+   },
+   {
+    "timestamp": 1696982400,
+    "value": 38667553
+   },
+   {
+    "timestamp": 1697068800,
+    "value": 38833231
+   },
+   {
+    "timestamp": 1697155200,
+    "value": 38828286
+   },
+   {
+    "timestamp": 1697241600,
+    "value": 38850370
+   },
+   {
+    "timestamp": 1697328000,
+    "value": 38937364
+   },
+   {
+    "timestamp": 1697414400,
+    "value": 39115587
+   },
+   {
+    "timestamp": 1697500800,
+    "value": 39664932
+   },
+   {
+    "timestamp": 1697587200,
+    "value": 38808177
+   },
+   {
+    "timestamp": 1697673600,
+    "value": 38491446
+   },
+   {
+    "timestamp": 1697760000,
+    "value": 39053238
+   },
+   {
+    "timestamp": 1697846400,
+    "value": 39992479
+   },
+   {
+    "timestamp": 1697932800,
+    "value": 41233505
+   },
+   {
+    "timestamp": 1698019200,
+    "value": 41905822
+   },
+   {
+    "timestamp": 1698105600,
+    "value": 44701918
+   },
+   {
+    "timestamp": 1698192000,
+    "value": 44368530
+   },
+   {
+    "timestamp": 1698278400,
+    "value": 44874458
+   },
+   {
+    "timestamp": 1698364800,
+    "value": 45530956
+   },
+   {
+    "timestamp": 1698451200,
+    "value": 46268761
+   },
+   {
+    "timestamp": 1698537600,
+    "value": 46530571
+   },
+   {
+    "timestamp": 1698624000,
+    "value": 47218908
+   },
+   {
+    "timestamp": 1698710400,
+    "value": 52409032
+   },
+   {
+    "timestamp": 1698796800,
+    "value": 46894803
+   },
+   {
+    "timestamp": 1698883200,
+    "value": 49373548
+   },
+   {
+    "timestamp": 1698969600,
+    "value": 51826771
+   },
+   {
+    "timestamp": 1699056000,
+    "value": 52225457
+   },
+   {
+    "timestamp": 1699142400,
+    "value": 54942704
+   },
+   {
+    "timestamp": 1699228800,
+    "value": 55688246
+   },
+   {
+    "timestamp": 1699315200,
+    "value": 57962517
+   },
+   {
+    "timestamp": 1699401600,
+    "value": 56269062
+   },
+   {
+    "timestamp": 1699488000,
+    "value": 57662496
+   },
+   {
+    "timestamp": 1699574400,
+    "value": 59901546
+   },
+   {
+    "timestamp": 1699660800,
+    "value": 62065894
+   },
+   {
+    "timestamp": 1699747200,
+    "value": 62231154
+   },
+   {
+    "timestamp": 1699833600,
+    "value": 61969788
+   },
+   {
+    "timestamp": 1699920000,
+    "value": 56848009
+   },
+   {
+    "timestamp": 1700006400,
+    "value": 57486330
+   },
+   {
+    "timestamp": 1700092800,
+    "value": 62173436
+   },
+   {
+    "timestamp": 1700179200,
+    "value": 60795988
+   },
+   {
+    "timestamp": 1700265600,
+    "value": 60279888
+   },
+   {
+    "timestamp": 1700352000,
+    "value": 61501181
+   },
+   {
+    "timestamp": 1700438400,
+    "value": 62764224
+   },
+   {
+    "timestamp": 1700524800,
+    "value": 62171542
+   },
+   {
+    "timestamp": 1700611200,
+    "value": 58466245
+   },
+   {
+    "timestamp": 1700697600,
+    "value": 62216595
+   },
+   {
+    "timestamp": 1700784000,
+    "value": 63640701
+   },
+   {
+    "timestamp": 1700870400,
+    "value": 63225900
+   },
+   {
+    "timestamp": 1700956800,
+    "value": 65243503
+   },
+   {
+    "timestamp": 1701043200,
+    "value": 64530275
+   },
+   {
+    "timestamp": 1701129600,
+    "value": 62673660
+   },
+   {
+    "timestamp": 1701216000,
+    "value": 63731135
+   },
+   {
+    "timestamp": 1701302400,
+    "value": 63084992
+   },
+   {
+    "timestamp": 1701388800,
+    "value": 61721044
+   },
+   {
+    "timestamp": 1701475200,
+    "value": 63243387
+   },
+   {
+    "timestamp": 1701561600,
+    "value": 65700225
+   },
+   {
+    "timestamp": 1701648000,
+    "value": 65274274
+   },
+   {
+    "timestamp": 1701734400,
+    "value": 67109635
+   },
+   {
+    "timestamp": 1701820800,
+    "value": 70019386
+   },
+   {
+    "timestamp": 1701907200,
+    "value": 72870787
+   },
+   {
+    "timestamp": 1701993600,
+    "value": 75375807
+   },
+   {
+    "timestamp": 1702080000,
+    "value": 90045446
+   },
+   {
+    "timestamp": 1702166400,
+    "value": 95776048
+   },
+   {
+    "timestamp": 1702252800,
+    "value": 98052636
+   },
+   {
+    "timestamp": 1702339200,
+    "value": 91090445
+   },
+   {
+    "timestamp": 1702425600,
+    "value": 95376809
+   },
+   {
+    "timestamp": 1702512000,
+    "value": 109492294
+   },
+   {
+    "timestamp": 1702598400,
+    "value": 106267886
+   },
+   {
+    "timestamp": 1702684800,
+    "value": 99059156
+   },
+   {
+    "timestamp": 1702771200,
+    "value": 100015282
+   },
+   {
+    "timestamp": 1702857600,
+    "value": 96093685
+   },
+   {
+    "timestamp": 1702944000,
+    "value": 99022837
+   },
+   {
+    "timestamp": 1703030400,
+    "value": 94825072
+   },
+   {
+    "timestamp": 1703116800,
+    "value": 96626487
+   },
+   {
+    "timestamp": 1703203200,
+    "value": 105769015
+   },
+   {
+    "timestamp": 1703289600,
+    "value": 101192882
+   },
+   {
+    "timestamp": 1703376000,
+    "value": 100592422
+   },
+   {
+    "timestamp": 1703462400,
+    "value": 97187759
+   },
+   {
+    "timestamp": 1703548800,
+    "value": 102034181
+   },
+   {
+    "timestamp": 1703635200,
+    "value": 99079206
+   },
+   {
+    "timestamp": 1703721600,
+    "value": 103915127
+   },
+   {
+    "timestamp": 1703808000,
+    "value": 99076946
+   },
+   {
+    "timestamp": 1703894400,
+    "value": 99807406
+   },
+   {
+    "timestamp": 1703980800,
+    "value": 98733270
+   },
+   {
+    "timestamp": 1704067200,
+    "value": 97527227
+   },
+   {
+    "timestamp": 1704153600,
+    "value": 102297892
+   },
+   {
+    "timestamp": 1704240000,
+    "value": 99322885
+   },
+   {
+    "timestamp": 1704326400,
+    "value": 91852453
+   },
+   {
+    "timestamp": 1704412800,
+    "value": 93055329
+   },
+   {
+    "timestamp": 1704499200,
+    "value": 88409189
+   },
+   {
+    "timestamp": 1704585600,
+    "value": 85707521
+   },
+   {
+    "timestamp": 1704672000,
+    "value": 80653917
+   },
+   {
+    "timestamp": 1704758400,
+    "value": 86905562
+   },
+   {
+    "timestamp": 1704844800,
+    "value": 83654864
+   },
+   {
+    "timestamp": 1704931200,
+    "value": 93415484
+   },
+   {
+    "timestamp": 1705017600,
+    "value": 95386529
+   },
+   {
+    "timestamp": 1705104000,
+    "value": 88930428
+   },
+   {
+    "timestamp": 1705190400,
+    "value": 89039873
+   },
+   {
+    "timestamp": 1705276800,
+    "value": 87048059
+   },
+   {
+    "timestamp": 1705363200,
+    "value": 87009546
+   },
+   {
+    "timestamp": 1705449600,
+    "value": 88099811
+   },
+   {
+    "timestamp": 1705536000,
+    "value": 86391903
+   },
+   {
+    "timestamp": 1705622400,
+    "value": 81960373
+   },
+   {
+    "timestamp": 1705708800,
+    "value": 82541731
+   },
+   {
+    "timestamp": 1705795200,
+    "value": 84830679
+   },
+   {
+    "timestamp": 1705881600,
+    "value": 82429593
+   },
+   {
+    "timestamp": 1705968000,
+    "value": 79067924
+   },
+   {
+    "timestamp": 1706054400,
+    "value": 77819608
+   },
+   {
+    "timestamp": 1706140800,
+    "value": 77920359
+   },
+   {
+    "timestamp": 1706227200,
+    "value": 76831968
+   },
+   {
+    "timestamp": 1706313600,
+    "value": 79855710
+   },
+   {
+    "timestamp": 1706400000,
+    "value": 80153850
+   },
+   {
+    "timestamp": 1706486400,
+    "value": 80726976
+   },
+   {
+    "timestamp": 1706572800,
+    "value": 86626688
+   },
+   {
+    "timestamp": 1706659200,
+    "value": 84823940
+   },
+   {
+    "timestamp": 1706745600,
+    "value": 82044549
+   },
+   {
+    "timestamp": 1706832000,
+    "value": 83638715
+   },
+   {
+    "timestamp": 1706918400,
+    "value": 84761354
+   },
+   {
+    "timestamp": 1707004800,
+    "value": 84511308
+   },
+   {
+    "timestamp": 1707091200,
+    "value": 81380736
+   },
+   {
+    "timestamp": 1707177600,
+    "value": 81005832
+   },
+   {
+    "timestamp": 1707264000,
+    "value": 82456411
+   },
+   {
+    "timestamp": 1707350400,
+    "value": 83475359
+   },
+   {
+    "timestamp": 1707436800,
+    "value": 88271830
+   },
+   {
+    "timestamp": 1707523200,
+    "value": 90147163
+   },
+   {
+    "timestamp": 1707609600,
+    "value": 91003870
+   },
+   {
+    "timestamp": 1707696000,
+    "value": 90211046
+   },
+   {
+    "timestamp": 1707782400,
+    "value": 93126902
+   },
+   {
+    "timestamp": 1707868800,
+    "value": 90171201
+   },
+   {
+    "timestamp": 1707955200,
+    "value": 95300176
+   },
+   {
+    "timestamp": 1708041600,
+    "value": 99818155
+   },
+   {
+    "timestamp": 1708128000,
+    "value": 98707870
+   },
+   {
+    "timestamp": 1708214400,
+    "value": 102629092
+   },
+   {
+    "timestamp": 1708300800,
+    "value": 103054688
+   },
+   {
+    "timestamp": 1708387200,
+    "value": 104619339
+   },
+   {
+    "timestamp": 1708473600,
+    "value": 102076936
+   },
+   {
+    "timestamp": 1708560000,
+    "value": 97672482
+   },
+   {
+    "timestamp": 1708646400,
+    "value": 96531369
+   },
+   {
+    "timestamp": 1708732800,
+    "value": 95686779
+   },
+   {
+    "timestamp": 1708819200,
+    "value": 97221600
+   },
+   {
+    "timestamp": 1708905600,
+    "value": 96227484
+   },
+   {
+    "timestamp": 1708992000,
+    "value": 101121878
+   },
+   {
+    "timestamp": 1709078400,
+    "value": 101848479
+   },
+   {
+    "timestamp": 1709164800,
+    "value": 102742115
+   },
+   {
+    "timestamp": 1709251200,
+    "value": 106803753
+   },
+   {
+    "timestamp": 1709337600,
+    "value": 117009146
+   },
+   {
+    "timestamp": 1709424000,
+    "value": 120710661
+   },
+   {
+    "timestamp": 1709510400,
+    "value": 118722862
+   },
+   {
+    "timestamp": 1709596800,
+    "value": 125136247
+   },
+   {
+    "timestamp": 1709683200,
+    "value": 112685153
+   },
+   {
+    "timestamp": 1709769600,
+    "value": 119181904
+   },
+   {
+    "timestamp": 1709856000,
+    "value": 120814994
+   },
+   {
+    "timestamp": 1709942400,
+    "value": 117599607
+   },
+   {
+    "timestamp": 1710028800,
+    "value": 120773097
+   },
+   {
+    "timestamp": 1710115200,
+    "value": 116390266
+   },
+   {
+    "timestamp": 1710201600,
+    "value": 125560561
+   },
+   {
+    "timestamp": 1710288000,
+    "value": 121469569
+   },
+   {
+    "timestamp": 1710374400,
+    "value": 124116441
+   },
+   {
+    "timestamp": 1710460800,
+    "value": 121944993
+   },
+   {
+    "timestamp": 1710547200,
+    "value": 118244221
+   },
+   {
+    "timestamp": 1710633600,
+    "value": 107190668
+   },
+   {
+    "timestamp": 1710720000,
+    "value": 110760197
+   },
+   {
+    "timestamp": 1710806400,
+    "value": 107549226
+   },
+   {
+    "timestamp": 1710892800,
+    "value": 95147003
+   },
+   {
+    "timestamp": 1710979200,
+    "value": 103901035
+   },
+   {
+    "timestamp": 1711065600,
+    "value": 102656086
+   },
+   {
+    "timestamp": 1711152000,
+    "value": 99717033
+   },
+   {
+    "timestamp": 1711238400,
+    "value": 101466034
+   },
+   {
+    "timestamp": 1711324800,
+    "value": 104909214
+   },
+   {
+    "timestamp": 1711411200,
+    "value": 106605576
+   },
+   {
+    "timestamp": 1711497600,
+    "value": 108155844
+   },
+   {
+    "timestamp": 1711584000,
+    "value": 105309500
+   },
+   {
+    "timestamp": 1711670400,
+    "value": 106066177
+   },
+   {
+    "timestamp": 1711756800,
+    "value": 108191040
+   },
+   {
+    "timestamp": 1711843200,
+    "value": 104977664
+   },
+   {
+    "timestamp": 1711929600,
+    "value": 105552860
+   },
+   {
+    "timestamp": 1712016000,
+    "value": 101028648
+   },
+   {
+    "timestamp": 1712102400,
+    "value": 95108868
+   },
+   {
+    "timestamp": 1712188800,
+    "value": 93425455
+   },
+   {
+    "timestamp": 1712275200,
+    "value": 93633393
+   },
+   {
+    "timestamp": 1712361600,
+    "value": 93553949
+   },
+   {
+    "timestamp": 1712448000,
+    "value": 95107027
+   },
+   {
+    "timestamp": 1712534400,
+    "value": 95103654
+   },
+   {
+    "timestamp": 1712620800,
+    "value": 100249418
+   },
+   {
+    "timestamp": 1712707200,
+    "value": 97354067
+   },
+   {
+    "timestamp": 1712793600,
+    "value": 94857102
+   },
+   {
+    "timestamp": 1712880000,
+    "value": 95404573
+   },
+   {
+    "timestamp": 1712966400,
+    "value": 79961562
+   },
+   {
+    "timestamp": 1713052800,
+    "value": 69209557
+   },
+   {
+    "timestamp": 1713139200,
+    "value": 75171447
+   },
+   {
+    "timestamp": 1713225600,
+    "value": 73257716
+   },
+   {
+    "timestamp": 1713312000,
+    "value": 73604948
+   },
+   {
+    "timestamp": 1713398400,
+    "value": 71786120
+   },
+   {
+    "timestamp": 1713484800,
+    "value": 73593538
+   },
+   {
+    "timestamp": 1713571200,
+    "value": 75570899
+   },
+   {
+    "timestamp": 1713657600,
+    "value": 80775634
+   },
+   {
+    "timestamp": 1713744000,
+    "value": 80149452
+   },
+   {
+    "timestamp": 1713830400,
+    "value": 82923469
+   },
+   {
+    "timestamp": 1713916800,
+    "value": 79322384
+   },
+   {
+    "timestamp": 1714003200,
+    "value": 75677891
+   },
+   {
+    "timestamp": 1714089600,
+    "value": 75291390
+   },
+   {
+    "timestamp": 1714176000,
+    "value": 73911484
+   },
+   {
+    "timestamp": 1714262400,
+    "value": 73131932
+   },
+   {
+    "timestamp": 1714348800,
+    "value": 73190153
+   },
+   {
+    "timestamp": 1714435200,
+    "value": 70055135
+   },
+   {
+    "timestamp": 1714521600,
+    "value": 62182582
+   },
+   {
+    "timestamp": 1714608000,
+    "value": 63117260
+   },
+   {
+    "timestamp": 1714694400,
+    "value": 64419825
+   },
+   {
+    "timestamp": 1714780800,
+    "value": 65706834
+   },
+   {
+    "timestamp": 1714867200,
+    "value": 64959286
+   },
+   {
+    "timestamp": 1714953600,
+    "value": 63602040
+   },
+   {
+    "timestamp": 1715040000,
+    "value": 63387261
+   },
+   {
+    "timestamp": 1715126400,
+    "value": 61884644
+   },
+   {
+    "timestamp": 1715212800,
+    "value": 63022100
+   },
+   {
+    "timestamp": 1715299200,
+    "value": 63533265
+   },
+   {
+    "timestamp": 1715385600,
+    "value": 61894256
+   },
+   {
+    "timestamp": 1715472000,
+    "value": 58384993
+   },
+   {
+    "timestamp": 1715558400,
+    "value": 57933391
+   },
+   {
+    "timestamp": 1715644800,
+    "value": 57800623
+   },
+   {
+    "timestamp": 1715731200,
+    "value": 56412818
+   },
+   {
+    "timestamp": 1715817600,
+    "value": 59687162
+   },
+   {
+    "timestamp": 1715904000,
+    "value": 60449152
+   },
+   {
+    "timestamp": 1715990400,
+    "value": 63238431
+   },
+   {
+    "timestamp": 1716076800,
+    "value": 63419498
+   },
+   {
+    "timestamp": 1716163200,
+    "value": 61541076
+   },
+   {
+    "timestamp": 1716249600,
+    "value": 64411799
+   },
+   {
+    "timestamp": 1716336000,
+    "value": 64021264
+   },
+   {
+    "timestamp": 1716422400,
+    "value": 62864498
+   },
+   {
+    "timestamp": 1716508800,
+    "value": 60291173
+   },
+   {
+    "timestamp": 1716595200,
+    "value": 59764507
+   },
+   {
+    "timestamp": 1716681600,
+    "value": 60078682
+   },
+   {
+    "timestamp": 1716768000,
+    "value": 60159834
+   },
+   {
+    "timestamp": 1716854400,
+    "value": 61055795
+   },
+   {
+    "timestamp": 1716940800,
+    "value": 59858358
+   },
+   {
+    "timestamp": 1717027200,
+    "value": 59135521
+   },
+   {
+    "timestamp": 1717113600,
+    "value": 58171957
+   },
+   {
+    "timestamp": 1717200000,
+    "value": 58295126
+   },
+   {
+    "timestamp": 1717286400,
+    "value": 59376037
+   },
+   {
+    "timestamp": 1717372800,
+    "value": 58547797
+   },
+   {
+    "timestamp": 1717459200,
+    "value": 60297571
+   },
+   {
+    "timestamp": 1717545600,
+    "value": 60484480
+   },
+   {
+    "timestamp": 1717632000,
+    "value": 60321150
+   },
+   {
+    "timestamp": 1717718400,
+    "value": 59608428
+   },
+   {
+    "timestamp": 1717804800,
+    "value": 58753522
+   },
+   {
+    "timestamp": 1717891200,
+    "value": 55061979
+   },
+   {
+    "timestamp": 1717977600,
+    "value": 56346212
+   },
+   {
+    "timestamp": 1718064000,
+    "value": 55806953
+   },
+   {
+    "timestamp": 1718150400,
+    "value": 53325996
+   },
+   {
+    "timestamp": 1718236800,
+    "value": 55093450
+   },
+   {
+    "timestamp": 1718323200,
+    "value": 53201083
+   },
+   {
+    "timestamp": 1718409600,
+    "value": 51810443
+   },
+   {
+    "timestamp": 1718496000,
+    "value": 51959539
+   },
+   {
+    "timestamp": 1718582400,
+    "value": 52612419
+   },
+   {
+    "timestamp": 1718668800,
+    "value": 51456363
+   },
+   {
+    "timestamp": 1718755200,
+    "value": 47922152
+   },
+   {
+    "timestamp": 1718841600,
+    "value": 48731632
+   },
+   {
+    "timestamp": 1718928000,
+    "value": 48151569
+   },
+   {
+    "timestamp": 1719014400,
+    "value": 47103642
+   },
+   {
+    "timestamp": 1719100800,
+    "value": 48281529
+   },
+   {
+    "timestamp": 1719187200,
+    "value": 47919021
+   },
+   {
+    "timestamp": 1719273600,
+    "value": 47043855
+   },
+   {
+    "timestamp": 1719360000,
+    "value": 48917487
+   },
+   {
+    "timestamp": 1719446400,
+    "value": 47787603
+   },
+   {
+    "timestamp": 1719532800,
+    "value": 48484734
+   },
+   {
+    "timestamp": 1719619200,
+    "value": 47978638
+   },
+   {
+    "timestamp": 1719705600,
+    "value": 47831576
+   },
+   {
+    "timestamp": 1719792000,
+    "value": 47663293
+   },
+   {
+    "timestamp": 1719878400,
+    "value": 50133135
+   },
+   {
+    "timestamp": 1719964800,
+    "value": 51489289
+   },
+   {
+    "timestamp": 1720051200,
+    "value": 50224080
+   },
+   {
+    "timestamp": 1720137600,
+    "value": 46561306
+   },
+   {
+    "timestamp": 1720224000,
+    "value": 42694813
+   },
+   {
+    "timestamp": 1720310400,
+    "value": 45224393
+   },
+   {
+    "timestamp": 1720396800,
+    "value": 43012892
+   },
+   {
+    "timestamp": 1720483200,
+    "value": 44940299
+   },
+   {
+    "timestamp": 1720569600,
+    "value": 45467495
+   },
+   {
+    "timestamp": 1720656000,
+    "value": 46329328
+   },
+   {
+    "timestamp": 1720742400,
+    "value": 47727977
+   },
+   {
+    "timestamp": 1720828800,
+    "value": 49587876
+   },
+   {
+    "timestamp": 1720915200,
+    "value": 51536023
+   },
+   {
+    "timestamp": 1721001600,
+    "value": 50852543
+   },
+   {
+    "timestamp": 1721088000,
+    "value": 51349177
+   },
+   {
+    "timestamp": 1721174400,
+    "value": 51231613
+   },
+   {
+    "timestamp": 1721260800,
+    "value": 51550839
+   },
+   {
+    "timestamp": 1721347200,
+    "value": 49311099
+   },
+   {
+    "timestamp": 1721433600,
+    "value": 51264076
+   },
+   {
+    "timestamp": 1721520000,
+    "value": 51055432
+   },
+   {
+    "timestamp": 1721606400,
+    "value": 51236133
+   },
+   {
+    "timestamp": 1721692800,
+    "value": 49724210
+   },
+   {
+    "timestamp": 1721779200,
+    "value": 47719609
+   },
+   {
+    "timestamp": 1721865600,
+    "value": 48191249
+   },
+   {
+    "timestamp": 1721952000,
+    "value": 44681045
+   },
+   {
+    "timestamp": 1722038400,
+    "value": 47355845
+   },
+   {
+    "timestamp": 1722124800,
+    "value": 48059996
+   },
+   {
+    "timestamp": 1722211200,
+    "value": 46172822
+   },
+   {
+    "timestamp": 1722297600,
+    "value": 46209085
+   },
+   {
+    "timestamp": 1722384000,
+    "value": 45603526
+   },
+   {
+    "timestamp": 1722470400,
+    "value": 44355676
+   },
+   {
+    "timestamp": 1722556800,
+    "value": 44295317
+   },
+   {
+    "timestamp": 1722643200,
+    "value": 41619804
+   },
+   {
+    "timestamp": 1722729600,
+    "value": 40843677
+   },
+   {
+    "timestamp": 1722816000,
+    "value": 39513951
+   },
+   {
+    "timestamp": 1722902400,
+    "value": 35911161
+   },
+   {
+    "timestamp": 1722988800,
+    "value": 38224467
+   },
+   {
+    "timestamp": 1723075200,
+    "value": 37170450
+   },
+   {
+    "timestamp": 1723161600,
+    "value": 37890140
+   },
+   {
+    "timestamp": 1723248000,
+    "value": 37022920
+   },
+   {
+    "timestamp": 1723334400,
+    "value": 36911150
+   },
+   {
+    "timestamp": 1723420800,
+    "value": 35253749
+   },
+   {
+    "timestamp": 1723507200,
+    "value": 35714558
+   },
+   {
+    "timestamp": 1723593600,
+    "value": 36267804
+   },
+   {
+    "timestamp": 1723680000,
+    "value": 35655201
+   },
+   {
+    "timestamp": 1723766400,
+    "value": 34449695
+   },
+   {
+    "timestamp": 1723852800,
+    "value": 36340284
+   },
+   {
+    "timestamp": 1723939200,
+    "value": 36823320
+   },
+   {
+    "timestamp": 1724025600,
+    "value": 37098584
+   },
+   {
+    "timestamp": 1724112000,
+    "value": 36824300
+   },
+   {
+    "timestamp": 1724198400,
+    "value": 37810511
+   },
+   {
+    "timestamp": 1724284800,
+    "value": 40522376
+   },
+   {
+    "timestamp": 1724371200,
+    "value": 40948190
+   },
+   {
+    "timestamp": 1724457600,
+    "value": 40780647
+   },
+   {
+    "timestamp": 1724544000,
+    "value": 40801079
+   },
+   {
+    "timestamp": 1724630400,
+    "value": 40361329
+   },
+   {
+    "timestamp": 1724716800,
+    "value": 38237609
+   },
+   {
+    "timestamp": 1724803200,
+    "value": 36062085
+   },
+   {
+    "timestamp": 1724889600,
+    "value": 36284240
+   },
+   {
+    "timestamp": 1724976000,
+    "value": 36914715
+   },
+   {
+    "timestamp": 1725062400,
+    "value": 34940425
+   },
+   {
+    "timestamp": 1725148800,
+    "value": 34765494
+   },
+   {
+    "timestamp": 1725235200,
+    "value": 33263186
+   },
+   {
+    "timestamp": 1725321600,
+    "value": 33965206
+   },
+   {
+    "timestamp": 1725408000,
+    "value": 32605196
+   },
+   {
+    "timestamp": 1725494400,
+    "value": 32878137
+   },
+   {
+    "timestamp": 1725580800,
+    "value": 32694324
+   },
+   {
+    "timestamp": 1725667200,
+    "value": 31586244
+   },
+   {
+    "timestamp": 1725753600,
+    "value": 32513485
+   },
+   {
+    "timestamp": 1725840000,
+    "value": 33921199
+   },
+   {
+    "timestamp": 1725926400,
+    "value": 34636307
+   },
+   {
+    "timestamp": 1726012800,
+    "value": 34546650
+   },
+   {
+    "timestamp": 1726099200,
+    "value": 34882907
+   },
+   {
+    "timestamp": 1726185600,
+    "value": 35157479
+   },
+   {
+    "timestamp": 1726272000,
+    "value": 36077900
+   },
+   {
+    "timestamp": 1726358400,
+    "value": 35162186
+   },
+   {
+    "timestamp": 1726444800,
+    "value": 33735565
+   },
+   {
+    "timestamp": 1726531200,
+    "value": 32263690
+   },
+   {
+    "timestamp": 1726617600,
+    "value": 32770433
+   },
+   {
+    "timestamp": 1726704000,
+    "value": 33336325
+   },
+   {
+    "timestamp": 1726790400,
+    "value": 34617603
+   },
+   {
+    "timestamp": 1726876800,
+    "value": 34601825
+   },
+   {
+    "timestamp": 1726963200,
+    "value": 34993836
+   },
+   {
+    "timestamp": 1727049600,
+    "value": 33749692
+   },
+   {
+    "timestamp": 1727136000,
+    "value": 35469931
+   },
+   {
+    "timestamp": 1727222400,
+    "value": 38186862
+   },
+   {
+    "timestamp": 1727308800,
+    "value": 37196823
+   },
+   {
+    "timestamp": 1727395200,
+    "value": 38687370
+   },
+   {
+    "timestamp": 1727481600,
+    "value": 38695113
+   },
+   {
+    "timestamp": 1727568000,
+    "value": 38327503
+   },
+   {
+    "timestamp": 1727654400,
+    "value": 38399244
+   },
+   {
+    "timestamp": 1727740800,
+    "value": 36485753
+   },
+   {
+    "timestamp": 1727827200,
+    "value": 33778138
+   },
+   {
+    "timestamp": 1727913600,
+    "value": 32675426
+   },
+   {
+    "timestamp": 1728000000,
+    "value": 32849578
+   },
+   {
+    "timestamp": 1728086400,
+    "value": 33767338
+   },
+   {
+    "timestamp": 1728172800,
+    "value": 33640007
+   },
+   {
+    "timestamp": 1728259200,
+    "value": 34141193
+   },
+   {
+    "timestamp": 1728345600,
+    "value": 34142616
+   },
+   {
+    "timestamp": 1728432000,
+    "value": 32403494
+   },
+   {
+    "timestamp": 1728518400,
+    "value": 31529432
+   },
+   {
+    "timestamp": 1728604800,
+    "value": 31646212
+   },
+   {
+    "timestamp": 1728691200,
+    "value": 32995890
+   },
+   {
+    "timestamp": 1728777600,
+    "value": 33041606
+   },
+   {
+    "timestamp": 1728864000,
+    "value": 32452503
+   },
+   {
+    "timestamp": 1728950400,
+    "value": 33899879
+   },
+   {
+    "timestamp": 1729036800,
+    "value": 33178341
+   },
+   {
+    "timestamp": 1729123200,
+    "value": 33054338
+   },
+   {
+    "timestamp": 1729209600,
+    "value": 32006020
+   },
+   {
+    "timestamp": 1729296000,
+    "value": 32423177
+   },
+   {
+    "timestamp": 1729382400,
+    "value": 32700124
+   },
+   {
+    "timestamp": 1729468800,
+    "value": 33984697
+   },
+   {
+    "timestamp": 1729555200,
+    "value": 33779760
+   },
+   {
+    "timestamp": 1729641600,
+    "value": 34095328
+   },
+   {
+    "timestamp": 1729728000,
+    "value": 32617124
+   },
+   {
+    "timestamp": 1729814400,
+    "value": 32551150
+   },
+   {
+    "timestamp": 1729900800,
+    "value": 31720618
+   },
+   {
+    "timestamp": 1729987200,
+    "value": 31015918
+   },
+   {
+    "timestamp": 1730073600,
+    "value": 31708648
+   },
+   {
+    "timestamp": 1730160000,
+    "value": 32164776
+   },
+   {
+    "timestamp": 1730246400,
+    "value": 33126987
+   },
+   {
+    "timestamp": 1730332800,
+    "value": 33099960
+   },
+   {
+    "timestamp": 1730419200,
+    "value": 29511695
+   },
+   {
+    "timestamp": 1730505600,
+    "value": 29402427
+   },
+   {
+    "timestamp": 1730592000,
+    "value": 28408691
+   },
+   {
+    "timestamp": 1730678400,
+    "value": 27486211
+   },
+   {
+    "timestamp": 1730764800,
+    "value": 26807423
+   },
+   {
+    "timestamp": 1730851200,
+    "value": 27277847
+   },
+   {
+    "timestamp": 1730937600,
+    "value": 29602964
+   },
+   {
+    "timestamp": 1731024000,
+    "value": 32391530
+   },
+   {
+    "timestamp": 1731110400,
+    "value": 35747534
+   },
+   {
+    "timestamp": 1731196800,
+    "value": 39802081
+   },
+   {
+    "timestamp": 1731283200,
+    "value": 47178890
+   },
+   {
+    "timestamp": 1731369600,
+    "value": 47881472
+   },
+   {
+    "timestamp": 1731456000,
+    "value": 46282932
+   },
+   {
+    "timestamp": 1731542400,
+    "value": 45892091
+   },
+   {
+    "timestamp": 1731628800,
+    "value": 45906657
+   },
+   {
+    "timestamp": 1731715200,
+    "value": 55316340
+   },
+   {
+    "timestamp": 1731801600,
+    "value": 58988912
+   },
+   {
+    "timestamp": 1731888000,
+    "value": 56367407
+   },
+   {
+    "timestamp": 1731974400,
+    "value": 59163400
+   },
+   {
+    "timestamp": 1732060800,
+    "value": 59291787
+   },
+   {
+    "timestamp": 1732147200,
+    "value": 64995330
+   },
+   {
+    "timestamp": 1732233600,
+    "value": 64690101
+   },
+   {
+    "timestamp": 1732320000,
+    "value": 79278664
+   },
+   {
+    "timestamp": 1732406400,
+    "value": 86011019
+   },
+   {
+    "timestamp": 1732492800,
+    "value": 82207325
+   },
+   {
+    "timestamp": 1732579200,
+    "value": 75584999
+   },
+   {
+    "timestamp": 1732665600,
+    "value": 77099950
+   },
+   {
+    "timestamp": 1732752000,
+    "value": 82350431
+   },
+   {
+    "timestamp": 1732838400,
+    "value": 84648858
+   },
+   {
+    "timestamp": 1732924800,
+    "value": 86719437
+   },
+   {
+    "timestamp": 1733011200,
+    "value": 88322099
+   },
+   {
+    "timestamp": 1733097600,
+    "value": 92081971
+   },
+   {
+    "timestamp": 1733184000,
+    "value": 97967239
+   },
+   {
+    "timestamp": 1733270400,
+    "value": 97872578
+   },
+   {
+    "timestamp": 1733356800,
+    "value": 96210854
+   },
+   {
+    "timestamp": 1733443200,
+    "value": 94643231
+   },
+   {
+    "timestamp": 1733529600,
+    "value": 100421950
+   },
+   {
+    "timestamp": 1733616000,
+    "value": 97988872
+   },
+   {
+    "timestamp": 1733702400,
+    "value": 97103302
+   },
+   {
+    "timestamp": 1733788800,
+    "value": 82626776
+   },
+   {
+    "timestamp": 1733875200,
+    "value": 83867854
+   },
+   {
+    "timestamp": 1733961600,
+    "value": 89620343
+   },
+   {
+    "timestamp": 1734048000,
+    "value": 91782290
+   },
+   {
+    "timestamp": 1734134400,
+    "value": 91886396
+   },
+   {
+    "timestamp": 1734220800,
+    "value": 86929237
+   },
+   {
+    "timestamp": 1734307200,
+    "value": 90139212
+   },
+   {
+    "timestamp": 1734393600,
+    "value": 88597891
+   },
+   {
+    "timestamp": 1734480000,
+    "value": 86362789
+   },
+   {
+    "timestamp": 1734566400,
+    "value": 80180813
+   },
+   {
+    "timestamp": 1734652800,
+    "value": 72285479
+   },
+   {
+    "timestamp": 1734739200,
+    "value": 76984085
+   },
+   {
+    "timestamp": 1734825600,
+    "value": 73244053
+   },
+   {
+    "timestamp": 1734912000,
+    "value": 72515315
+   },
+   {
+    "timestamp": 1734998400,
+    "value": 76279136
+   },
+   {
+    "timestamp": 1735084800,
+    "value": 76872549
+   },
+   {
+    "timestamp": 1735171200,
+    "value": 75268114
+   },
+   {
+    "timestamp": 1735257600,
+    "value": 70230441
+   },
+   {
+    "timestamp": 1735344000,
+    "value": 71547807
+   },
+   {
+    "timestamp": 1735430400,
+    "value": 72985530
+   },
+   {
+    "timestamp": 1735516800,
+    "value": 70388616
+   },
+   {
+    "timestamp": 1735603200,
+    "value": 70158666
+   },
+   {
+    "timestamp": 1735689600,
+    "value": 68868712
+   },
+   {
+    "timestamp": 1735776000,
+    "value": 75299105
+   },
+   {
+    "timestamp": 1735862400,
+    "value": 78760614
+   },
+   {
+    "timestamp": 1735948800,
+    "value": 88500261
+   },
+   {
+    "timestamp": 1736035200,
+    "value": 86580078
+   },
+   {
+    "timestamp": 1736121600,
+    "value": 88465714
+   },
+   {
+    "timestamp": 1736208000,
+    "value": 88004744
+   },
+   {
+    "timestamp": 1736294400,
+    "value": 80108461
+   },
+   {
+    "timestamp": 1736380800,
+    "value": 76249138
+   },
+   {
+    "timestamp": 1736467200,
+    "value": 72786879
+   },
+   {
+    "timestamp": 1736553600,
+    "value": 74873685
+   },
+   {
+    "timestamp": 1736640000,
+    "value": 79777819
+   },
+   {
+    "timestamp": 1736726400,
+    "value": 77669911
+   },
+   {
+    "timestamp": 1736812800,
+    "value": 76150896
+   },
+   {
+    "timestamp": 1736899200,
+    "value": 80216815
+   },
+   {
+    "timestamp": 1736985600,
+    "value": 86938096
+   },
+   {
+    "timestamp": 1737072000,
+    "value": 87593399
+   },
+   {
+    "timestamp": 1737158400,
+    "value": 90536624
+   },
+   {
+    "timestamp": 1737244800,
+    "value": 86169351
+   },
+   {
+    "timestamp": 1737331200,
+    "value": 78963246
+   },
+   {
+    "timestamp": 1737417600,
+    "value": 81325252
+   },
+   {
+    "timestamp": 1737504000,
+    "value": 80035790
+   },
+   {
+    "timestamp": 1737590400,
+    "value": 79255976
+   },
+   {
+    "timestamp": 1737676800,
+    "value": 79101119
+   },
+   {
+    "timestamp": 1737763200,
+    "value": 77796261
+   },
+   {
+    "timestamp": 1737849600,
+    "value": 78729222
+   },
+   {
+    "timestamp": 1737936000,
+    "value": 76675037
+   },
+   {
+    "timestamp": 1738022400,
+    "value": 74262907
+   },
+   {
+    "timestamp": 1738108800,
+    "value": 73294323
+   },
+   {
+    "timestamp": 1738195200,
+    "value": 75836641
+   },
+   {
+    "timestamp": 1738281600,
+    "value": 76794557
+   },
+   {
+    "timestamp": 1738368000,
+    "value": 75251974
+   },
+   {
+    "timestamp": 1738454400,
+    "value": 72550082
+   },
+   {
+    "timestamp": 1738540800,
+    "value": 63598407
+   },
+   {
+    "timestamp": 1738627200,
+    "value": 64115765
+   },
+   {
+    "timestamp": 1738713600,
+    "value": 58268338
+   },
+   {
+    "timestamp": 1738800000,
+    "value": 57538427
+   },
+   {
+    "timestamp": 1738886400,
+    "value": 56014926
+   },
+   {
+    "timestamp": 1738972800,
+    "value": 55493676
+   },
+   {
+    "timestamp": 1739059200,
+    "value": 54467109
+   },
+   {
+    "timestamp": 1739145600,
+    "value": 53851601
+   },
+   {
+    "timestamp": 1739232000,
+    "value": 55969625
+   },
+   {
+    "timestamp": 1739318400,
+    "value": 60506171
+   },
+   {
+    "timestamp": 1739404800,
+    "value": 61962454
+   },
+   {
+    "timestamp": 1739491200,
+    "value": 62686137
+   },
+   {
+    "timestamp": 1739577600,
+    "value": 61655944
+   },
+   {
+    "timestamp": 1739664000,
+    "value": 60781808
+   },
+   {
+    "timestamp": 1739750400,
+    "value": 59975130
+   },
+   {
+    "timestamp": 1739836800,
+    "value": 62107133
+   },
+   {
+    "timestamp": 1739923200,
+    "value": 58464446
+   },
+   {
+    "timestamp": 1740009600,
+    "value": 59335071
+   },
+   {
+    "timestamp": 1740096000,
+    "value": 61644775
+   },
+   {
+    "timestamp": 1740182400,
+    "value": 58988080
+   },
+   {
+    "timestamp": 1740268800,
+    "value": 59577693
+   },
+   {
+    "timestamp": 1740355200,
+    "value": 59146066
+   },
+   {
+    "timestamp": 1740441600,
+    "value": 52672698
+   },
+   {
+    "timestamp": 1740528000,
+    "value": 51853477
+   },
+   {
+    "timestamp": 1740614400,
+    "value": 48717471
+   },
+   {
+    "timestamp": 1740700800,
+    "value": 48596929
+   },
+   {
+    "timestamp": 1740787200,
+    "value": 47962861
+   },
+   {
+    "timestamp": 1740873600,
+    "value": 49679531
+   },
+   {
+    "timestamp": 1740960000,
+    "value": 85075026
+   },
+   {
+    "timestamp": 1741046400,
+    "value": 65096903
+   },
+   {
+    "timestamp": 1741132800,
+    "value": 69929663
+   },
+   {
+    "timestamp": 1741219200,
+    "value": 71018469
+   },
+   {
+    "timestamp": 1741305600,
+    "value": 61632819
+   },
+   {
+    "timestamp": 1741392000,
+    "value": 60743983
+   },
+   {
+    "timestamp": 1741478400,
+    "value": 59769163
+   },
+   {
+    "timestamp": 1741564800,
+    "value": 52461381
+   },
+   {
+    "timestamp": 1741651200,
+    "value": 49801547
+   },
+   {
+    "timestamp": 1741737600,
+    "value": 53918493
+   },
+   {
+    "timestamp": 1741824000,
+    "value": 54704471
+   },
+   {
+    "timestamp": 1741910400,
+    "value": 52118585
+   },
+   {
+    "timestamp": 1741996800,
+    "value": 54363143
+   },
+   {
+    "timestamp": 1742083200,
+    "value": 54883726
+   },
+   {
+    "timestamp": 1742169600,
+    "value": 52474748
+   },
+   {
+    "timestamp": 1742256000,
+    "value": 52508616
+   },
+   {
+    "timestamp": 1742342400,
+    "value": 52135998
+   },
+   {
+    "timestamp": 1742428800,
+    "value": 54209939
+   },
+   {
+    "timestamp": 1742515200,
+    "value": 53132258
+   },
+   {
+    "timestamp": 1742601600,
+    "value": 52037968
+   },
+   {
+    "timestamp": 1742688000,
+    "value": 51373186
+   },
+   {
+    "timestamp": 1742774400,
+    "value": 52780789
+   },
+   {
+    "timestamp": 1742860800,
+    "value": 54381259
+   },
+   {
+    "timestamp": 1742947200,
+    "value": 54975773
+   },
+   {
+    "timestamp": 1743033600,
+    "value": 53689201
+   },
+   {
+    "timestamp": 1743120000,
+    "value": 54225128
+   },
+   {
+    "timestamp": 1743206400,
+    "value": 51961509
+   },
+   {
+    "timestamp": 1743292800,
+    "value": 49306904
+   },
+   {
+    "timestamp": 1743379200,
+    "value": 48067973
+   },
+   {
+    "timestamp": 1743465600,
+    "value": 48839503
+   },
+   {
+    "timestamp": 1743552000,
+    "value": 49772189
+   },
+   {
+    "timestamp": 1743638400,
+    "value": 47960487
+   },
+   {
+    "timestamp": 1743724800,
+    "value": 47824733
+   },
+   {
+    "timestamp": 1743811200,
+    "value": 48766548
+   },
+   {
+    "timestamp": 1743897600,
+    "value": 48279958
+   },
+   {
+    "timestamp": 1743984000,
+    "value": 42401576
+   },
+   {
+    "timestamp": 1744070400,
+    "value": 43012989
+   },
+   {
+    "timestamp": 1744156800,
+    "value": 40858261
+   },
+   {
+    "timestamp": 1744243200,
+    "value": 46361720
+   },
+   {
+    "timestamp": 1744329600,
+    "value": 44880238
+   },
+   {
+    "timestamp": 1744416000,
+    "value": 45846793
+   },
+   {
+    "timestamp": 1744502400,
+    "value": 48616167
+   },
+   {
+    "timestamp": 1744588800,
+    "value": 46731323
+   },
+   {
+    "timestamp": 1744675200,
+    "value": 46617993
+   },
+   {
+    "timestamp": 1744761600,
+    "value": 44646289
+   },
+   {
+    "timestamp": 1744848000,
+    "value": 44948854
+   },
+   {
+    "timestamp": 1744934400,
+    "value": 40851254
+   },
+   {
+    "timestamp": 1745020800,
+    "value": 41747820
+   },
+   {
+    "timestamp": 1745107200,
+    "value": 41835890
+   },
+   {
+    "timestamp": 1745193600,
+    "value": 41342938
+   },
+   {
+    "timestamp": 1745280000,
+    "value": 41331826
+   },
+   {
+    "timestamp": 1745366400,
+    "value": 45204075
+   },
+   {
+    "timestamp": 1745452800,
+    "value": 46087251
+   },
+   {
+    "timestamp": 1745539200,
+    "value": 47800370
+   },
+   {
+    "timestamp": 1745625600,
+    "value": 47544130
+   },
+   {
+    "timestamp": 1745712000,
+    "value": 46932969
+   },
+   {
+    "timestamp": 1745798400,
+    "value": 46533345
+   },
+   {
+    "timestamp": 1745884800,
+    "value": 46489177
+   },
+   {
+    "timestamp": 1745971200,
+    "value": 46214116
+   },
+   {
+    "timestamp": 1746057600,
+    "value": 45472876
+   },
+   {
+    "timestamp": 1746144000,
+    "value": 47082023
+   },
+   {
+    "timestamp": 1746230400,
+    "value": 46125260
+   },
+   {
+    "timestamp": 1746316800,
+    "value": 46491606
+   },
+   {
+    "timestamp": 1746403200,
+    "value": 44903255
+   },
+   {
+    "timestamp": 1746489600,
+    "value": 43860616
+   },
+   {
+    "timestamp": 1746576000,
+    "value": 45381936
+   },
+   {
+    "timestamp": 1746662400,
+    "value": 45026229
+   },
+   {
+    "timestamp": 1746748800,
+    "value": 51013625
+   },
+   {
+    "timestamp": 1746835200,
+    "value": 52093968
+   },
+   {
+    "timestamp": 1746921600,
+    "value": 55495990
+   },
+   {
+    "timestamp": 1747008000,
+    "value": 54036137
+   },
+   {
+    "timestamp": 1747094400,
+    "value": 53751844
+   },
+   {
+    "timestamp": 1747180800,
+    "value": 55034497
+   },
+   {
+    "timestamp": 1747267200,
+    "value": 53083503
+   },
+   {
+    "timestamp": 1747353600,
+    "value": 50843034
+   },
+   {
+    "timestamp": 1747440000,
+    "value": 50022509
+   },
+   {
+    "timestamp": 1747526400,
+    "value": 49242402
+   },
+   {
+    "timestamp": 1747612800,
+    "value": 49984303
+   },
+   {
+    "timestamp": 1747699200,
+    "value": 49336364
+   },
+   {
+    "timestamp": 1747785600,
+    "value": 49503443
+   },
+   {
+    "timestamp": 1747872000,
+    "value": 51551314
+   },
+   {
+    "timestamp": 1747958400,
+    "value": 53793184
+   },
+   {
+    "timestamp": 1748044800,
+    "value": 49865509
+   },
+   {
+    "timestamp": 1748131200,
+    "value": 48934302
+   },
+   {
+    "timestamp": 1748217600,
+    "value": 50403171
+   },
+   {
+    "timestamp": 1748304000,
+    "value": 50410692
+   },
+   {
+    "timestamp": 1748390400,
+    "value": 50335774
+   },
+   {
+    "timestamp": 1748476800,
+    "value": 49618563
+   },
+   {
+    "timestamp": 1748563200,
+    "value": 47259051
+   },
+   {
+    "timestamp": 1748649600,
+    "value": 44982511
+   },
+   {
+    "timestamp": 1748736000,
+    "value": 45456848
+   },
+   {
+    "timestamp": 1748822400,
+    "value": 45523581
+   },
+   {
+    "timestamp": 1748908800,
+    "value": 45861315
+   },
+   {
+    "timestamp": 1748995200,
+    "value": 45659242
+   },
+   {
+    "timestamp": 1749081600,
+    "value": 44409340
+   },
+   {
+    "timestamp": 1749168000,
+    "value": 41732803
+   },
+   {
+    "timestamp": 1749254400,
+    "value": 43694086
+   },
+   {
+    "timestamp": 1749340800,
+    "value": 44212566
+   },
+   {
+    "timestamp": 1749427200,
+    "value": 44611210
+   },
+   {
+    "timestamp": 1749513600,
+    "value": 47504382
+   },
+   {
+    "timestamp": 1749600000,
+    "value": 47852745
+   },
+   {
+    "timestamp": 1749686400,
+    "value": 40560029
+   },
+   {
+    "timestamp": 1749772800,
+    "value": 37685980
+   },
+   {
+    "timestamp": 1749859200,
+    "value": 37769589
+   },
+   {
+    "timestamp": 1749945600,
+    "value": 36923391
+   },
+   {
+    "timestamp": 1750032000,
+    "value": 37713762
+   },
+   {
+    "timestamp": 1750118400,
+    "value": 36863511
+   },
+   {
+    "timestamp": 1750204800,
+    "value": 36061800
+   },
+   {
+    "timestamp": 1750291200,
+    "value": 35311381
+   },
+   {
+    "timestamp": 1750377600,
+    "value": 34937713
+   },
+   {
+    "timestamp": 1750464000,
+    "value": 33659089
+   },
+   {
+    "timestamp": 1750550400,
+    "value": 32031407
+   },
+   {
+    "timestamp": 1750636800,
+    "value": 31620023
+   },
+   {
+    "timestamp": 1750723200,
+    "value": 33962753
+   },
+   {
+    "timestamp": 1750809600,
+    "value": 34418654
+   },
+   {
+    "timestamp": 1750896000,
+    "value": 33336231
+   },
+   {
+    "timestamp": 1750982400,
+    "value": 32522255
+   },
+   {
+    "timestamp": 1751068800,
+    "value": 32893123
+   },
+   {
+    "timestamp": 1751155200,
+    "value": 33374815
+   },
+   {
+    "timestamp": 1751241600,
+    "value": 33924360
+   },
+   {
+    "timestamp": 1751328000,
+    "value": 33878694
+   },
+   {
+    "timestamp": 1751414400,
+    "value": 32027992
+   },
+   {
+    "timestamp": 1751500800,
+    "value": 32962371
+   },
+   {
+    "timestamp": 1751587200,
+    "value": 35362535
+   },
+   {
+    "timestamp": 1751673600,
+    "value": 33602752
+   },
+   {
+    "timestamp": 1751760000,
+    "value": 33853114
+   },
+   {
+    "timestamp": 1751846400,
+    "value": 34458394
+   },
+   {
+    "timestamp": 1751932800,
+    "value": 34161316
+   },
+   {
+    "timestamp": 1752019200,
+    "value": 34523881
+   },
+   {
+    "timestamp": 1752105600,
+    "value": 36487278
+   },
+   {
+    "timestamp": 1752192000,
+    "value": 39541113
+   },
+   {
+    "timestamp": 1752278400,
+    "value": 41621753
+   },
+   {
+    "timestamp": 1752364800,
+    "value": 41900081
+   },
+   {
+    "timestamp": 1752451200,
+    "value": 43448648
+   },
+   {
+    "timestamp": 1752537600,
+    "value": 43207428
+   },
+   {
+    "timestamp": 1752624000,
+    "value": 43924558
+   },
+   {
+    "timestamp": 1752710400,
+    "value": 44660253
+   },
+   {
+    "timestamp": 1752796800,
+    "value": 49113109
+   },
+   {
+    "timestamp": 1752883200,
+    "value": 47493249
+   },
+   {
+    "timestamp": 1752969600,
+    "value": 47800937
+   },
+   {
+    "timestamp": 1753056000,
+    "value": 49955706
+   },
+   {
+    "timestamp": 1753142400,
+    "value": 51729746
+   },
+   {
+    "timestamp": 1753228800,
+    "value": 51828207
+   },
+   {
+    "timestamp": 1753315200,
+    "value": 47072611
+   },
+   {
+    "timestamp": 1753401600,
+    "value": 46290226
+   },
+   {
+    "timestamp": 1753488000,
+    "value": 47056189
+   },
+   {
+    "timestamp": 1753574400,
+    "value": 46986079
+   },
+   {
+    "timestamp": 1753660800,
+    "value": 47433308
+   },
+   {
+    "timestamp": 1753747200,
+    "value": 45237370
+   },
+   {
+    "timestamp": 1753833600,
+    "value": 44287937
+   },
+   {
+    "timestamp": 1753920000,
+    "value": 44095195
+   },
+   {
+    "timestamp": 1754006400,
+    "value": 42085034
+   },
+   {
+    "timestamp": 1754092800,
+    "value": 41013829
+   },
+   {
+    "timestamp": 1754179200,
+    "value": 39995453
+   },
+   {
+    "timestamp": 1754265600,
+    "value": 41847327
+   },
+   {
+    "timestamp": 1754352000,
+    "value": 43646269
+   },
+   {
+    "timestamp": 1754438400,
+    "value": 41829887
+   },
+   {
+    "timestamp": 1754524800,
+    "value": 43011386
+   },
+   {
+    "timestamp": 1754611200,
+    "value": 45321266
+   },
+   {
+    "timestamp": 1754697600,
+    "value": 45392174
+   },
+   {
+    "timestamp": 1754784000,
+    "value": 46359269
+   },
+   {
+    "timestamp": 1754870400,
+    "value": 45828005
+   },
+   {
+    "timestamp": 1754956800,
+    "value": 44446452
+   },
+   {
+    "timestamp": 1755043200,
+    "value": 48355135
+   },
+   {
+    "timestamp": 1755129600,
+    "value": 53076646
+   },
+   {
+    "timestamp": 1755216000,
+    "value": 52666815
+   },
+   {
+    "timestamp": 1755302400,
+    "value": 53158129
+   },
+   {
+    "timestamp": 1755388800,
+    "value": 51411226
+   },
+   {
+    "timestamp": 1755475200,
+    "value": 53743107
+   },
+   {
+    "timestamp": 1755561600,
+    "value": 51016402
+   },
+   {
+    "timestamp": 1755648000,
+    "value": 46971394
+   },
+   {
+    "timestamp": 1755734400,
+    "value": 48872856
+   },
+   {
+    "timestamp": 1755820800,
+    "value": 47384541
+   },
+   {
+    "timestamp": 1755907200,
+    "value": 51319582
+   },
+   {
+    "timestamp": 1755993600,
+    "value": 50700351
+   },
+   {
+    "timestamp": 1756080000,
+    "value": 49558163
+   },
+   {
+    "timestamp": 1756166400,
+    "value": 46503274
+   },
+   {
+    "timestamp": 1756252800,
+    "value": 48169539
+   },
+   {
+    "timestamp": 1756339200,
+    "value": 42181198
+   },
+   {
+    "timestamp": 1756425600,
+    "value": 42770739
+   },
+   {
+    "timestamp": 1756512000,
+    "value": 41084177
+   },
+   {
+    "timestamp": 1756598400,
+    "value": 41122758
+   },
+   {
+    "timestamp": 1756684800,
+    "value": 40356380
+   },
+   {
+    "timestamp": 1756771200,
+    "value": 39421050
+   },
+   {
+    "timestamp": 1756857600,
+    "value": 41099344
+   },
+   {
+    "timestamp": 1756944000,
+    "value": 41215087
+   },
+   {
+    "timestamp": 1757030400,
+    "value": 39799233
+   },
+   {
+    "timestamp": 1757116800,
+    "value": 40641631
+   },
+   {
+    "timestamp": 1757203200,
+    "value": 40137158
+   },
+   {
+    "timestamp": 1757289600,
+    "value": 40704447
+   },
+   {
+    "timestamp": 1757376000,
+    "value": 42497471
+   },
+   {
+    "timestamp": 1757462400,
+    "value": 42257025
+   },
+   {
+    "timestamp": 1757548800,
+    "value": 43301961
+   },
+   {
+    "timestamp": 1757635200,
+    "value": 37666430
+   },
+   {
+    "timestamp": 1757721600,
+    "value": 38135388
+   },
+   {
+    "timestamp": 1757808000,
+    "value": 38338538
+   },
+   {
+    "timestamp": 1757894400,
+    "value": 37045665
+   },
+   {
+    "timestamp": 1757980800,
+    "value": 34697928
+   },
+   {
+    "timestamp": 1758067200,
+    "value": 35584577
+   },
+   {
+    "timestamp": 1758153600,
+    "value": 37137735
+   },
+   {
+    "timestamp": 1758240000,
+    "value": 37360722
+   },
+   {
+    "timestamp": 1758326400,
+    "value": 36238786
+   },
+   {
+    "timestamp": 1758412800,
+    "value": 36237767
+   },
+   {
+    "timestamp": 1758499200,
+    "value": 36050219
+   },
+   {
+    "timestamp": 1758585600,
+    "value": 33533296
+   },
+   {
+    "timestamp": 1758672000,
+    "value": 33174108
+   },
+   {
+    "timestamp": 1758758400,
+    "value": 33194879
+   },
+   {
+    "timestamp": 1758844800,
+    "value": 31567730
+   },
+   {
+    "timestamp": 1758931200,
+    "value": 32355491
+   },
+   {
+    "timestamp": 1759017600,
+    "value": 32038201
+   },
+   {
+    "timestamp": 1759104000,
+    "value": 33017676
+   },
+   {
+    "timestamp": 1759190400,
+    "value": 32895863
+   },
+   {
+    "timestamp": 1759276800,
+    "value": 32902280
+   },
+   {
+    "timestamp": 1759363200,
+    "value": 34722800
+   },
+   {
+    "timestamp": 1759449600,
+    "value": 34625637
+   },
+   {
+    "timestamp": 1759536000,
+    "value": 35331439
+   },
+   {
+    "timestamp": 1759622400,
+    "value": 34259614
+   },
+   {
+    "timestamp": 1759708800,
+    "value": 34233499
+   },
+   {
+    "timestamp": 1759795200,
+    "value": 35738629
+   },
+   {
+    "timestamp": 1759881600,
+    "value": 33673559
+   },
+   {
+    "timestamp": 1759968000,
+    "value": 34238247
+   },
+   {
+    "timestamp": 1760054400,
+    "value": 33434679
+   },
+   {
+    "timestamp": 1760140800,
+    "value": 26235437
+   },
+   {
+    "timestamp": 1760227200,
+    "value": 25306612
+   },
+   {
+    "timestamp": 1760313600,
+    "value": 28379225
+   },
+   {
+    "timestamp": 1760400000,
+    "value": 29699356
+   },
+   {
+    "timestamp": 1760486400,
+    "value": 28286776
+   },
+   {
+    "timestamp": 1760572800,
+    "value": 27200574
+   },
+   {
+    "timestamp": 1760659200,
+    "value": 26148125
+   },
+   {
+    "timestamp": 1760745600,
+    "value": 25367487
+   },
+   {
+    "timestamp": 1760832000,
+    "value": 25688728
+   },
+   {
+    "timestamp": 1760918400,
+    "value": 26433765
+   },
+   {
+    "timestamp": 1761004800,
+    "value": 26843154
+   },
+   {
+    "timestamp": 1761091200,
+    "value": 26036699
+   },
+   {
+    "timestamp": 1761177600,
+    "value": 25374669
+   },
+   {
+    "timestamp": 1761264000,
+    "value": 26087460
+   },
+   {
+    "timestamp": 1761350400,
+    "value": 25305950
+   },
+   {
+    "timestamp": 1761436800,
+    "value": 25248002
+   },
+   {
+    "timestamp": 1761523200,
+    "value": 26414658
+   },
+   {
+    "timestamp": 1761609600,
+    "value": 25664176
+   },
+   {
+    "timestamp": 1761696000,
+    "value": 24835910
+   },
+   {
+    "timestamp": 1761782400,
+    "value": 24648906
+   },
+   {
+    "timestamp": 1761868800,
+    "value": 22835923
+   },
+   {
+    "timestamp": 1761955200,
+    "value": 23011124
+   },
+   {
+    "timestamp": 1762041600,
+    "value": 23082563
+   },
+   {
+    "timestamp": 1762128000,
+    "value": 22914804
+   },
+   {
+    "timestamp": 1762214400,
+    "value": 20964188
+   },
+   {
+    "timestamp": 1762300800,
+    "value": 19787074
+   },
+   {
+    "timestamp": 1762387200,
+    "value": 20768114
+   },
+   {
+    "timestamp": 1762473600,
+    "value": 20347926
+   },
+   {
+    "timestamp": 1762560000,
+    "value": 21904380
+   },
+   {
+    "timestamp": 1762646400,
+    "value": 21418882
+   },
+   {
+    "timestamp": 1762732800,
+    "value": 22152057
+   },
+   {
+    "timestamp": 1762819200,
+    "value": 22421169
+   },
+   {
+    "timestamp": 1762905600,
+    "value": 21135340
+   },
+   {
+    "timestamp": 1762992000,
+    "value": 20802189
+   },
+   {
+    "timestamp": 1763078400,
+    "value": 20037652
+   },
+   {
+    "timestamp": 1763164800,
+    "value": 19030803
+   },
+   {
+    "timestamp": 1763251200,
+    "value": 18997657
+   },
+   {
+    "timestamp": 1763337600,
+    "value": 18724110
+   },
+   {
+    "timestamp": 1763424000,
+    "value": 17854747
+   },
+   {
+    "timestamp": 1763510400,
+    "value": 17941729
+   },
+   {
+    "timestamp": 1763596800,
+    "value": 17451308
+   },
+   {
+    "timestamp": 1763683200,
+    "value": 16324519
+   },
+   {
+    "timestamp": 1763769600,
+    "value": 12555816
+   },
+   {
+    "timestamp": 1763856000,
+    "value": 12464036
+   },
+   {
+    "timestamp": 1763942400,
+    "value": 12688591
+   },
+   {
+    "timestamp": 1764028800,
+    "value": 13323028
+   },
+   {
+    "timestamp": 1764115200,
+    "value": 13158452
+   },
+   {
+    "timestamp": 1764201600,
+    "value": 13539190
+   },
+   {
+    "timestamp": 1764288000,
+    "value": 13446955
+   },
+   {
+    "timestamp": 1764374400,
+    "value": 12861988
+   },
+   {
+    "timestamp": 1764460800,
+    "value": 12841532
+   },
+   {
+    "timestamp": 1764547200,
+    "value": 12142109
+   },
+   {
+    "timestamp": 1764633600,
+    "value": 11553779
+   },
+   {
+    "timestamp": 1764720000,
+    "value": 12618009
+   },
+   {
+    "timestamp": 1764806400,
+    "value": 13223225
+   },
+   {
+    "timestamp": 1764892800,
+    "value": 12954077
+   },
+   {
+    "timestamp": 1764979200,
+    "value": 12311277
+   },
+   {
+    "timestamp": 1765065600,
+    "value": 12287443
+   },
+   {
+    "timestamp": 1765152000,
+    "value": 12318264
+   },
+   {
+    "timestamp": 1765238400,
+    "value": 12815872
+   },
+   {
+    "timestamp": 1765324800,
+    "value": 13835444
+   },
+   {
+    "timestamp": 1765411200,
+    "value": 13295301
+   },
+   {
+    "timestamp": 1765497600,
+    "value": 12405411
+   },
+   {
+    "timestamp": 1765584000,
+    "value": 12026109
+   },
+   {
+    "timestamp": 1765670400,
+    "value": 11986055
+   },
+   {
+    "timestamp": 1765756800,
+    "value": 11581717
+   },
+   {
+    "timestamp": 1765843200,
+    "value": 11250202
+   },
+   {
+    "timestamp": 1765929600,
+    "value": 11254062
+   },
+   {
+    "timestamp": 1766016000,
+    "value": 10703432
+   },
+   {
+    "timestamp": 1766102400,
+    "value": 10250223
+   },
+   {
+    "timestamp": 1766188800,
+    "value": 11021603
+   },
+   {
+    "timestamp": 1766275200,
+    "value": 11074055
+   },
+   {
+    "timestamp": 1766361600,
+    "value": 10984328
+   },
+   {
+    "timestamp": 1766448000,
+    "value": 11011973
+   },
+   {
+    "timestamp": 1766534400,
+    "value": 10769387
+   },
+   {
+    "timestamp": 1766620800,
+    "value": 10564815
+   },
+   {
+    "timestamp": 1766707200,
+    "value": 10192537
+   },
+   {
+    "timestamp": 1766793600,
+    "value": 10367535
+   },
+   {
+    "timestamp": 1766880000,
+    "value": 10847488
+   },
+   {
+    "timestamp": 1766966400,
+    "value": 10836076
+   },
+   {
+    "timestamp": 1767052800,
+    "value": 10318568
+   },
+   {
+    "timestamp": 1767139200,
+    "value": 10262115
+   },
+   {
+    "timestamp": 1767225600,
+    "value": 9702272
+   },
+   {
+    "timestamp": 1767312000,
+    "value": 10340802
+   },
+   {
+    "timestamp": 1767398400,
+    "value": 11348145
+   },
+   {
+    "timestamp": 1767484800,
+    "value": 11318461
+   },
+   {
+    "timestamp": 1767571200,
+    "value": 11468327
+   },
+   {
+    "timestamp": 1767657600,
+    "value": 11993739
+   },
+   {
+    "timestamp": 1767744000,
+    "value": 11824781
+   },
+   {
+    "timestamp": 1767830400,
+    "value": 11449968
+   },
+   {
+    "timestamp": 1767916800,
+    "value": 11287271
+   },
+   {
+    "timestamp": 1768003200,
+    "value": 11149609
+   },
+   {
+    "timestamp": 1768089600,
+    "value": 11062231
+   },
+   {
+    "timestamp": 1768176000,
+    "value": 11103772
+   },
+   {
+    "timestamp": 1768262400,
+    "value": 11017025
+   },
+   {
+    "timestamp": 1768348800,
+    "value": 12043976
+   },
+   {
+    "timestamp": 1768435200,
+    "value": 11785891
+   },
+   {
+    "timestamp": 1768521600,
+    "value": 11239286
+   },
+   {
+    "timestamp": 1768608000,
+    "value": 11291560
+   },
+   {
+    "timestamp": 1768694400,
+    "value": 11356384
+   },
+   {
+    "timestamp": 1768780800,
+    "value": 10269859
+   },
+   {
+    "timestamp": 1768867200,
+    "value": 10514260
+   },
+   {
+    "timestamp": 1768953600,
+    "value": 10240426
+   },
+   {
+    "timestamp": 1769040000,
+    "value": 10490239
+   },
+   {
+    "timestamp": 1769126400,
+    "value": 10302152
+   },
+   {
+    "timestamp": 1769212800,
+    "value": 10306055
+   },
+   {
+    "timestamp": 1769299200,
+    "value": 10261458
+   },
+   {
+    "timestamp": 1769385600,
+    "value": 9693728
+   },
+   {
+    "timestamp": 1769472000,
+    "value": 10083652
+   },
+   {
+    "timestamp": 1769558400,
+    "value": 10294018
+   },
+   {
+    "timestamp": 1769644800,
+    "value": 10253688
+   },
+   {
+    "timestamp": 1769731200,
+    "value": 9607359
+   },
+   {
+    "timestamp": 1769817600,
+    "value": 8533072
+   },
+   {
+    "timestamp": 1769904000,
+    "value": 7946259
+   },
+   {
+    "timestamp": 1769990400,
+    "value": 7629859
+   },
+   {
+    "timestamp": 1770076800,
+    "value": 7953740
+   },
+   {
+    "timestamp": 1770163200,
+    "value": 7783677
+   },
+   {
+    "timestamp": 1770249600,
+    "value": 7556995
+   },
+   {
+    "timestamp": 1770336000,
+    "value": 6424632
+   },
+   {
+    "timestamp": 1770422400,
+    "value": 7380886
+   },
+   {
+    "timestamp": 1770508800,
+    "value": 7238956
+   },
+   {
+    "timestamp": 1770595200,
+    "value": 7177800
+   },
+   {
+    "timestamp": 1770681600,
+    "value": 7137175
+   },
+   {
+    "timestamp": 1770768000,
+    "value": 6869237
+   },
+   {
+    "timestamp": 1770854400,
+    "value": 6793837
+   },
+   {
+    "timestamp": 1770940800,
+    "value": 6890397
+   },
+   {
+    "timestamp": 1771027200,
+    "value": 7157751
+   },
+   {
+    "timestamp": 1771113600,
+    "value": 7761759
+   },
+   {
+    "timestamp": 1771200000,
+    "value": 7362914
+   },
+   {
+    "timestamp": 1771286400,
+    "value": 7464871
+   },
+   {
+    "timestamp": 1771372800,
+    "value": 7349268
+   },
+   {
+    "timestamp": 1771459200,
+    "value": 7119146
+   },
+   {
+    "timestamp": 1771545600,
+    "value": 7136387
+   },
+   {
+    "timestamp": 1771632000,
+    "value": 7397187
+   },
+   {
+    "timestamp": 1771718400,
+    "value": 7251179
+   },
+   {
+    "timestamp": 1771804800,
+    "value": 7043795
+   },
+   {
+    "timestamp": 1771891200,
+    "value": 6904453
+   },
+   {
+    "timestamp": 1771977600,
+    "value": 6820222
+   },
+   {
+    "timestamp": 1772064000,
+    "value": 7873336
+   },
+   {
+    "timestamp": 1772150400,
+    "value": 7536619
+   },
+   {
+    "timestamp": 1772236800,
+    "value": 7390929
+   },
+   {
+    "timestamp": 1772323200,
+    "value": 7443569
+   },
+   {
+    "timestamp": 1772409600,
+    "value": 7275911
+   },
+   {
+    "timestamp": 1772496000,
+    "value": 7353948
+   },
+   {
+    "timestamp": 1772582400,
+    "value": 6991686
+   },
+   {
+    "timestamp": 1772668800,
+    "value": 7333007
+   },
+   {
+    "timestamp": 1772755200,
+    "value": 7176142
+   },
+   {
+    "timestamp": 1772841600,
+    "value": 6924804
+   },
+   {
+    "timestamp": 1772928000,
+    "value": 6811957
+   },
+   {
+    "timestamp": 1773014400,
+    "value": 6588532
+   },
+   {
+    "timestamp": 1773100800,
+    "value": 6792832
+   },
+   {
+    "timestamp": 1773187200,
+    "value": 6930142
+   },
+   {
+    "timestamp": 1773273600,
+    "value": 6954495
+   },
+   {
+    "timestamp": 1773360000,
+    "value": 7136151
+   },
+   {
+    "timestamp": 1773446400,
+    "value": 7009768
+   },
+   {
+    "timestamp": 1773532800,
+    "value": 6877304
+   },
+   {
+    "timestamp": 1773619200,
+    "value": 7094047
+   },
+   {
+    "timestamp": 1773705600,
+    "value": 7616767
+   },
+   {
+    "timestamp": 1773792000,
+    "value": 7574533
+   },
+   {
+    "timestamp": 1773878400,
+    "value": 7181236
+   },
+   {
+    "timestamp": 1773964800,
+    "value": 7022026
+   },
+   {
+    "timestamp": 1774051200,
+    "value": 6950616
+   },
+   {
+    "timestamp": 1774137600,
+    "value": 6731675
+   },
+   {
+    "timestamp": 1774224000,
+    "value": 6553098
+   },
+   {
+    "timestamp": 1774310400,
+    "value": 6788249
+   },
+   {
+    "timestamp": 1774396800,
+    "value": 6960225
+   },
+   {
+    "timestamp": 1774483200,
+    "value": 7007185
+   },
+   {
+    "timestamp": 1774569600,
+    "value": 6605177
+   },
+   {
+    "timestamp": 1774656000,
+    "value": 6425475
+   },
+   {
+    "timestamp": 1774742400,
+    "value": 6406417
+   },
+   {
+    "timestamp": 1774828800,
+    "value": 6295671
+   },
+   {
+    "timestamp": 1774915200,
+    "value": 6381706
+   },
+   {
+    "timestamp": 1775001600,
+    "value": 6369362
+   },
+   {
+    "timestamp": 1775088000,
+    "value": 6390855
+   },
+   {
+    "timestamp": 1775174400,
+    "value": 6155387
+   },
+   {
+    "timestamp": 1775260800,
+    "value": 6333337
+   },
+   {
+    "timestamp": 1775347200,
+    "value": 6399705
+   },
+   {
+    "timestamp": 1775433600,
+    "value": 6559678
+   },
+   {
+    "timestamp": 1775520000,
+    "value": 6322780
+   },
+   {
+    "timestamp": 1775606400,
+    "value": 6785897
+   },
+   {
+    "timestamp": 1775692800,
+    "value": 6441577
+   },
+   {
+    "timestamp": 1775779200,
+    "value": 6537592
+   },
+   {
+    "timestamp": 1775865600,
+    "value": 6566183
+   },
+   {
+    "timestamp": 1775952000,
+    "value": 6432700
+   },
+   {
+    "timestamp": 1776038400,
+    "value": 6135315
+   },
+   {
+    "timestamp": 1776124800,
+    "value": 6323087
+   },
+   {
+    "timestamp": 1776211200,
+    "value": 6175158
+   },
+   {
+    "timestamp": 1776297600,
+    "value": 6397317
+   },
+   {
+    "timestamp": 1776384000,
+    "value": 6744683
+   },
+   {
+    "timestamp": 1776470400,
+    "value": 6725870
+   },
+   {
+    "timestamp": 1776556800,
+    "value": 6501164
+   },
+   {
+    "timestamp": 1776643200,
+    "value": 6337950
+   },
+   {
+    "timestamp": 1776729600,
+    "value": 6479357
+   },
+   {
+    "timestamp": 1776816000,
+    "value": 6533510
+   },
+   {
+    "timestamp": 1776902400,
+    "value": 6482012
+   },
+   {
+    "timestamp": 1776988800,
+    "value": 6559819
+   },
+   {
+    "timestamp": 1777075200,
+    "value": 6522706
+   },
+   {
+    "timestamp": 1777161600,
+    "value": 6478154
+   },
+   {
+    "timestamp": 1777248000,
+    "value": 6546825
+   },
+   {
+    "timestamp": 1777334400,
+    "value": 6432409
+   },
+   {
+    "timestamp": 1777420800,
+    "value": 6411216
+   },
+   {
+    "timestamp": 1777507200,
+    "value": 6407865
+   },
+   {
+    "timestamp": 1777593600,
+    "value": 6418587
+   },
+   {
+    "timestamp": 1777680000,
+    "value": 6466613
+   },
+   {
+    "timestamp": 1777766400,
+    "value": 6552261
+   },
+   {
+    "timestamp": 1777852800,
+    "value": 6544580
+   },
+   {
+    "timestamp": 1777939200,
+    "value": 6578179
+   },
+   {
+    "timestamp": 1778025600,
+    "value": 6929117
+   },
+   {
+    "timestamp": 1778112000,
+    "value": 7041955
+   },
+   {
+    "timestamp": 1778198400,
+    "value": 6898640
+   },
+   {
+    "timestamp": 1778284800,
+    "value": 7210226
+   },
+   {
+    "timestamp": 1778371200,
+    "value": 7137302
+   },
+   {
+    "timestamp": 1778457600,
+    "value": 7495633
+   },
+   {
+    "timestamp": 1778544000,
+    "value": 7504267
+   },
+   {
+    "timestamp": 1778630400,
+    "value": 7295061
+   },
+   {
+    "timestamp": 1778716800,
+    "value": 7120666
+   },
+   {
+    "timestamp": 1778803200,
+    "value": 7293886
+   },
+   {
+    "timestamp": 1778889600,
+    "value": 7018447
+   },
+   {
+    "timestamp": 1778976000,
+    "value": 6825950
+   },
+   {
+    "timestamp": 1779062400,
+    "value": 6754795
+   },
+   {
+    "timestamp": 1779148800,
+    "value": 6750161
+   },
+   {
+    "timestamp": 1779235200,
+    "value": 6648941
+   },
+   {
+    "timestamp": 1779321600,
+    "value": 6677946
+   },
+   {
+    "timestamp": 1779408000,
+    "value": 6708967
+   },
+   {
+    "timestamp": 1779494400,
+    "value": 6509415
+   },
+   {
+    "timestamp": 1779580800,
+    "value": 6637849
+   },
+   {
+    "timestamp": 1779667200,
+    "value": 6547713
+   },
+   {
+    "timestamp": 1779753600,
+    "value": 6548654
+   },
+   {
+    "timestamp": 1779840000,
+    "value": 6475402
+   },
+   {
+    "timestamp": 1779926400,
+    "value": 6396701
+   },
+   {
+    "timestamp": 1780012800,
+    "value": 6148852
+   },
+   {
+    "timestamp": 1780099200,
+    "value": 6088549
+   },
+   {
+    "timestamp": 1780185600,
+    "value": 6188042
+   },
+   {
+    "timestamp": 1780272000,
+    "value": 6182055
+   },
+   {
+    "timestamp": 1780358400,
+    "value": 6034198
+   },
+   {
+    "timestamp": 1780444800,
+    "value": 5609799
+   },
+   {
+    "timestamp": 1780531200,
+    "value": 5297865
+   },
+   {
+    "timestamp": 1780617600,
+    "value": 4239339
+   },
+   {
+    "timestamp": 1780704000,
+    "value": 3523410
+   },
+   {
+    "timestamp": 1780790400,
+    "value": 3564208
+   },
+   {
+    "timestamp": 1780876800,
+    "value": 3768509
+   },
+   {
+    "timestamp": 1780963200,
+    "value": 3332724
+   },
+   {
+    "timestamp": 1781049600,
+    "value": 3296477
+   },
+   {
+    "timestamp": 1781136000,
+    "value": 3231145
+   },
+   {
+    "timestamp": 1781222400,
+    "value": 3425521
+   },
+   {
+    "timestamp": 1781308800,
+    "value": 3445196
+   },
+   {
+    "timestamp": 1781395200,
+    "value": 3551644
+   },
+   {
+    "timestamp": 1781481600,
+    "value": 3794571
+   },
+   {
+    "timestamp": 1781568000,
+    "value": 3684899
+   },
+   {
+    "timestamp": 1781654400,
+    "value": 3552652
+   },
+   {
+    "timestamp": 1781740800,
+    "value": 3454826
+   },
+   {
+    "timestamp": 1781827200,
+    "value": 3404043
+   },
+   {
+    "timestamp": 1781913600,
+    "value": 3395051
+   },
+   {
+    "timestamp": 1782000000,
+    "value": 3402929
+   },
+   {
+    "timestamp": 1782086400,
+    "value": 3389052
+   },
+   {
+    "timestamp": 1782172800,
+    "value": 3249688
+   },
+   {
+    "timestamp": 1782259200,
+    "value": 3219910
+   },
+   {
+    "timestamp": 1782345600,
+    "value": 3137339
+   },
+   {
+    "timestamp": 1782432000,
+    "value": 3044949
+   },
+   {
+    "timestamp": 1782518400,
+    "value": 3174137
+   },
+   {
+    "timestamp": 1782604800,
+    "value": 3130076
+   },
+   {
+    "timestamp": 1782691200,
+    "value": 3100629
+   },
+   {
+    "timestamp": 1782777600,
+    "value": 3401716
+   },
+   {
+    "timestamp": 1782864000,
+    "value": 3384062
+   },
+   {
+    "timestamp": 1782950400,
+    "value": 3589960
+   },
+   {
+    "timestamp": 1783036800,
+    "value": 3771542
+   },
+   {
+    "timestamp": 1783123200,
+    "value": 4167359
+   },
+   {
+    "timestamp": 1783209600,
+    "value": 4463036
+   },
+   {
+    "timestamp": 1783296000,
+    "value": 4358378
+   },
+   {
+    "timestamp": 1783382400,
+    "value": 4281805
+   },
+   {
+    "timestamp": 1783468800,
+    "value": 4068141
+   },
+   {
+    "timestamp": 1783555200,
+    "value": 3904584
+   },
+   {
+    "timestamp": 1783641600,
+    "value": 3915828
+   },
+   {
+    "timestamp": 1783728000,
+    "value": 3926296
+   },
+   {
+    "timestamp": 1783814400,
+    "value": 3883264
+   },
+   {
+    "timestamp": 1783900800,
+    "value": 3837122
+   },
+   {
+    "timestamp": 1783987200,
+    "value": 3732935
+   },
+   {
+    "timestamp": 1784073600,
+    "value": 3918376
+   },
+   {
+    "timestamp": 1784160000,
+    "value": 3918128
+   },
+   {
+    "timestamp": 1784246400,
+    "value": 3826534
+   },
+   {
+    "timestamp": 1784332800,
+    "value": 3964116
+   },
+   {
+    "timestamp": 1784419200,
+    "value": 3945931
+   },
+   {
+    "timestamp": 1784505600,
+    "value": 4006855
+   },
+   {
+    "timestamp": 1784592000,
+    "value": 3821368
+   },
+   {
+    "timestamp": 1784678400,
+    "value": 3871027
+   },
+   {
+    "timestamp": 1784764800,
+    "value": 3907391
+   },
+   {
+    "timestamp": 1784851200,
+    "value": 3788742
+   },
+   {
+    "timestamp": 1784937600,
+    "value": 3726422
+   },
+   {
+    "timestamp": 1785024000,
+    "value": 3847740
+   },
+   {
+    "timestamp": 1785110400,
+    "value": 3874972
+   },
+   {
+    "timestamp": 1785196800,
+    "value": 3662531
+   },
+   {
+    "timestamp": 1785283200,
+    "value": 3815507
+   },
+   {
+    "timestamp": 1785369600,
+    "value": 3814767
+   },
+   {
+    "timestamp": 1785456000,
+    "value": 3992311
+   },
+   {
+    "timestamp": 1785542400,
+    "value": 3986714
+   },
+   {
+    "timestamp": 1785628800,
+    "value": 4118386
+   },
+   {
+    "timestamp": 1785715200,
+    "value": 4417303
+   },
+   {
+    "timestamp": 1785801600,
+    "value": 4566628
+   },
+   {
+    "timestamp": 1785888000,
+    "value": 4555065
+   },
+   {
+    "timestamp": 1785974400,
+    "value": 4519665
+   },
+   {
+    "timestamp": 1786060800,
+    "value": 4315286
+   },
+   {
+    "timestamp": 1786147200,
+    "value": 4282133
+   },
+   {
+    "timestamp": 1786233600,
+    "value": 4254377
+   },
+   {
+    "timestamp": 1786320000,
+    "value": 4192616
+   },
+   {
+    "timestamp": 1786406400,
+    "value": 4073368
+   },
+   {
+    "timestamp": 1786492800,
+    "value": 3986060
+   },
+   {
+    "timestamp": 1786579200,
+    "value": 3913422
+   },
+   {
+    "timestamp": 1786665600,
+    "value": 3913312
+   },
+   {
+    "timestamp": 1786752000,
+    "value": 3870366
+   },
+   {
+    "timestamp": 1786838400,
+    "value": 3793632
+   },
+   {
+    "timestamp": 1786924800,
+    "value": 3750798
+   },
+   {
+    "timestamp": 1787011200,
+    "value": 3745443
+   },
+   {
+    "timestamp": 1787097600,
+    "value": 3752790
+   },
+   {
+    "timestamp": 1787184000,
+    "value": 4010500
+   },
+   {
+    "timestamp": 1787270400,
+    "value": 4365342
+   },
+   {
+    "timestamp": 1787356800,
+    "value": 4843665
+   },
+   {
+    "timestamp": 1787443200,
+    "value": 4703382
+   },
+   {
+    "timestamp": 1787529600,
+    "value": 4660181
+   },
+   {
+    "timestamp": 1787616000,
+    "value": 4590989
+   },
+   {
+    "timestamp": 1787702400,
+    "value": 4310021
+   },
+   {
+    "timestamp": 1787788800,
+    "value": 4355303
+   },
+   {
+    "timestamp": 1787875200,
+    "value": 4412456
+   },
+   {
+    "timestamp": 1787961600,
+    "value": 4099985
+   },
+   {
+    "timestamp": 1788048000,
+    "value": 4071647
+   },
+   {
+    "timestamp": 1788134400,
+    "value": 3931525
+   },
+   {
+    "timestamp": 1788220800,
+    "value": 4027874
+   },
+   {
+    "timestamp": 1788307200,
+    "value": 3973370
+   },
+   {
+    "timestamp": 1788393600,
+    "value": 4049078
+   },
+   {
+    "timestamp": 1788480000,
+    "value": 4450928
+   },
+   {
+    "timestamp": 1788566400,
+    "value": 4268904
+   },
+   {
+    "timestamp": 1788652800,
+    "value": 4430402
+   },
+   {
+    "timestamp": 1788739200,
+    "value": 4520035
+   },
+   {
+    "timestamp": 1788825600,
+    "value": 4443367
+   },
+   {
+    "timestamp": 1788912000,
+    "value": 4448065
+   },
+   {
+    "timestamp": 1788998400,
+    "value": 4270597
+   },
+   {
+    "timestamp": 1789084800,
+    "value": 3967531
+   },
+   {
+    "timestamp": 1789171200,
+    "value": 3974549
+   },
+   {
+    "timestamp": 1789257600,
+    "value": 4010085
+   },
+   {
+    "timestamp": 1789344000,
+    "value": 3945874
+   },
+   {
+    "timestamp": 1789430400,
+    "value": 3989153
+   },
+   {
+    "timestamp": 1789516800,
+    "value": 3747902
+   },
+   {
+    "timestamp": 1789603200,
+    "value": 3760771
+   },
+   {
+    "timestamp": 1789689600,
+    "value": 3704508
+   },
+   {
+    "timestamp": 1789776000,
+    "value": 4129494
+   },
+   {
+    "timestamp": 1789862400,
+    "value": 4122567
+   },
+   {
+    "timestamp": 1789948800,
+    "value": 4128507
+   },
+   {
+    "timestamp": 1790035200,
+    "value": 4397740
+   },
+   {
+    "timestamp": 1790121600,
+    "value": 4560882
+   },
+   {
+    "timestamp": 1790208000,
+    "value": 4243277
+   },
+   {
+    "timestamp": 1790294400,
+    "value": 4445914
+   },
+   {
+    "timestamp": 1790380800,
+    "value": 4605417
+   },
+   {
+    "timestamp": 1790467200,
+    "value": 4497676
+   },
+   {
+    "timestamp": 1790553600,
+    "value": 4522843
+   },
+   {
+    "timestamp": 1790640000,
+    "value": 4411234
+   },
+   {
+    "timestamp": 1790726400,
+    "value": 4359659
+   },
+   {
+    "timestamp": 1790812800,
+    "value": 4387739
+   },
+   {
+    "timestamp": 1790899200,
+    "value": 4413540
+   },
+   {
+    "timestamp": 1790985600,
+    "value": 4377450
+   },
+   {
+    "timestamp": 1791072000,
+    "value": 4361281
+   },
+   {
+    "timestamp": 1791158400,
+    "value": 4629363
+   },
+   {
+    "timestamp": 1791244800,
+    "value": 4830072
+   },
+   {
+    "timestamp": 1791331200,
+    "value": 4748452
+   },
+   {
+    "timestamp": 1791417600,
+    "value": 4485069
+   },
+   {
+    "timestamp": 1791504000,
+    "value": 4037242
+   },
+   {
+    "timestamp": 1791590400,
+    "value": 4213373
+   },
+   {
+    "timestamp": 1791676800,
+    "value": 4269052
+   },
+   {
+    "timestamp": 1791763200,
+    "value": 4308326
+   },
+   {
+    "timestamp": 1791849600,
+    "value": 3971700
+   },
+   {
+    "timestamp": 1791936000,
+    "value": 4060296
+   },
+   {
+    "timestamp": 1792022400,
+    "value": 3933183
+   },
+   {
+    "timestamp": 1792108800,
+    "value": 3948415
+   },
+   {
+    "timestamp": 1792195200,
+    "value": 3863166
+   },
+   {
+    "timestamp": 1792281600,
+    "value": 3794246
+   },
+   {
+    "timestamp": 1792368000,
+    "value": 3807274
+   },
+   {
+    "timestamp": 1792454400,
+    "value": 3658992
+   },
+   {
+    "timestamp": 1792540800,
+    "value": 3794965
+   },
+   {
+    "timestamp": 1792627200,
+    "value": 3828847
+   },
+   {
+    "timestamp": 1792713600,
+    "value": 3583786
+   },
+   {
+    "timestamp": 1792800000,
+    "value": 3552229
+   },
+   {
+    "timestamp": 1792886400,
+    "value": 3530781
+   },
+   {
+    "timestamp": 1792972800,
+    "value": 3456766
+   },
+   {
+    "timestamp": 1793059200,
+    "value": 3491712
+   },
+   {
+    "timestamp": 1793145600,
+    "value": 3466394
+   },
+   {
+    "timestamp": 1793232000,
+    "value": 3467629
+   },
+   {
+    "timestamp": 1793318400,
+    "value": 3122423
+   },
+   {
+    "timestamp": 1793404800,
+    "value": 3297423
+   },
+   {
+    "timestamp": 1793491200,
+    "value": 3262383
+   },
+   {
+    "timestamp": 1793577600,
+    "value": 3270473
+   },
+   {
+    "timestamp": 1793664000,
+    "value": 3208073
+   },
+   {
+    "timestamp": 1793750400,
+    "value": 3175309
+   },
+   {
+    "timestamp": 1793836800,
+    "value": 3337837
+   },
+   {
+    "timestamp": 1793923200,
+    "value": 3084687
+   },
+   {
+    "timestamp": 1794009600,
+    "value": 3115548
+   },
+   {
+    "timestamp": 1794096000,
+    "value": 3068193
+   },
+   {
+    "timestamp": 1794182400,
+    "value": 2979721
+   },
+   {
+    "timestamp": 1794268800,
+    "value": 2964405
+   },
+   {
+    "timestamp": 1794355200,
+    "value": 2922922
+   },
+   {
+    "timestamp": 1794441600,
+    "value": 2978184
+   },
+   {
+    "timestamp": 1794528000,
+    "value": 2995312
+   },
+   {
+    "timestamp": 1794614400,
+    "value": 2886086
+   },
+   {
+    "timestamp": 1794700800,
+    "value": 2240516
+   },
+   {
+    "timestamp": 1794787200,
+    "value": 2318145
+   },
+   {
+    "timestamp": 1794873600,
+    "value": 2275128
+   },
+   {
+    "timestamp": 1794960000,
+    "value": 2307948
+   },
+   {
+    "timestamp": 1795046400,
+    "value": 2288530
+   },
+   {
+    "timestamp": 1795132800,
+    "value": 2306049
+   },
+   {
+    "timestamp": 1795219200,
+    "value": 2251559
+   },
+   {
+    "timestamp": 1795305600,
+    "value": 2283650
+   },
+   {
+    "timestamp": 1795392000,
+    "value": 2288881
+   },
+   {
+    "timestamp": 1795478400,
+    "value": 2345273
+   },
+   {
+    "timestamp": 1795564800,
+    "value": 2269900
+   },
+   {
+    "timestamp": 1795651200,
+    "value": 2311933
+   },
+   {
+    "timestamp": 1795737600,
+    "value": 2350001
+   },
+   {
+    "timestamp": 1795824000,
+    "value": 2344888
+   },
+   {
+    "timestamp": 1795910400,
+    "value": 2287275
+   },
+   {
+    "timestamp": 1795996800,
+    "value": 2271647
+   },
+   {
+    "timestamp": 1796083200,
+    "value": 2327545
+   },
+   {
+    "timestamp": 1796169600,
+    "value": 2354691
+   },
+   {
+    "timestamp": 1796256000,
+    "value": 2303229
+   },
+   {
+    "timestamp": 1796342400,
+    "value": 2164378
+   },
+   {
+    "timestamp": 1796428800,
+    "value": 1735753
+   },
+   {
+    "timestamp": 1796515200,
+    "value": 1731201
+   },
+   {
+    "timestamp": 1796601600,
+    "value": 1720956
+   },
+   {
+    "timestamp": 1796688000,
+    "value": 2460657
+   },
+   {
+    "timestamp": 1796774400,
+    "value": 2435549
+   },
+   {
+    "timestamp": 1796860800,
+    "value": 2498258
+   },
+   {
+    "timestamp": 1796947200,
+    "value": 2395393
+   },
+   {
+    "timestamp": 1797033600,
+    "value": 2398529
+   },
+   {
+    "timestamp": 1797120000,
+    "value": 2407711
+   },
+   {
+    "timestamp": 1797206400,
+    "value": 2396144
+   },
+   {
+    "timestamp": 1797292800,
+    "value": 2298346
+   },
+   {
+    "timestamp": 1797379200,
+    "value": 2368763
+   },
+   {
+    "timestamp": 1797465600,
+    "value": 2414071
+   },
+   {
+    "timestamp": 1797552000,
+    "value": 2559337
+   },
+   {
+    "timestamp": 1797638400,
+    "value": 2588141
+   },
+   {
+    "timestamp": 1797696503,
+    "value": 2682787
+   }
+  ],
+  "stakingUsd": [
+   {
+    "timestamp": 1698278400,
+    "value": 8611541
+   },
+   {
+    "timestamp": 1698364800,
+    "value": 9124848
+   },
+   {
+    "timestamp": 1698451200,
+    "value": 9109881
+   },
+   {
+    "timestamp": 1698537600,
+    "value": 9460498
+   },
+   {
+    "timestamp": 1698624000,
+    "value": 9318103
+   },
+   {
+    "timestamp": 1698710400,
+    "value": 10514192
+   },
+   {
+    "timestamp": 1698796800,
+    "value": 9318665
+   },
+   {
+    "timestamp": 1698883200,
+    "value": 9776138
+   },
+   {
+    "timestamp": 1698969600,
+    "value": 10710565
+   },
+   {
+    "timestamp": 1699056000,
+    "value": 10533108
+   },
+   {
+    "timestamp": 1699142400,
+    "value": 10879720
+   },
+   {
+    "timestamp": 1699228800,
+    "value": 11953911
+   },
+   {
+    "timestamp": 1699315200,
+    "value": 12397346
+   },
+   {
+    "timestamp": 1699401600,
+    "value": 11321502
+   },
+   {
+    "timestamp": 1699488000,
+    "value": 11538359
+   },
+   {
+    "timestamp": 1699574400,
+    "value": 11893869
+   },
+   {
+    "timestamp": 1699660800,
+    "value": 11806129
+   },
+   {
+    "timestamp": 1699747200,
+    "value": 12093167
+   },
+   {
+    "timestamp": 1699833600,
+    "value": 11489386
+   },
+   {
+    "timestamp": 1699920000,
+    "value": 10485187
+   },
+   {
+    "timestamp": 1700006400,
+    "value": 10244392
+   },
+   {
+    "timestamp": 1700092800,
+    "value": 11761099
+   },
+   {
+    "timestamp": 1700179200,
+    "value": 11109738
+   },
+   {
+    "timestamp": 1700265600,
+    "value": 11007927
+   },
+   {
+    "timestamp": 1700352000,
+    "value": 11337241
+   },
+   {
+    "timestamp": 1700438400,
+    "value": 12108582
+   },
+   {
+    "timestamp": 1700524800,
+    "value": 11976350
+   },
+   {
+    "timestamp": 1700611200,
+    "value": 11158206
+   },
+   {
+    "timestamp": 1700697600,
+    "value": 11737715
+   },
+   {
+    "timestamp": 1700784000,
+    "value": 12289148
+   },
+   {
+    "timestamp": 1700870400,
+    "value": 12044290
+   },
+   {
+    "timestamp": 1700956800,
+    "value": 12548363
+   },
+   {
+    "timestamp": 1701043200,
+    "value": 12322536
+   },
+   {
+    "timestamp": 1701129600,
+    "value": 11706532
+   },
+   {
+    "timestamp": 1701216000,
+    "value": 11452925
+   },
+   {
+    "timestamp": 1701302400,
+    "value": 11512205
+   },
+   {
+    "timestamp": 1701388800,
+    "value": 10985242
+   },
+   {
+    "timestamp": 1701475200,
+    "value": 11061261
+   },
+   {
+    "timestamp": 1701561600,
+    "value": 11225100
+   },
+   {
+    "timestamp": 1701648000,
+    "value": 11077948
+   },
+   {
+    "timestamp": 1701734400,
+    "value": 11650114
+   },
+   {
+    "timestamp": 1701820800,
+    "value": 11673433
+   },
+   {
+    "timestamp": 1701907200,
+    "value": 12193132
+   },
+   {
+    "timestamp": 1701993600,
+    "value": 13085894
+   },
+   {
+    "timestamp": 1702080000,
+    "value": 16662404
+   },
+   {
+    "timestamp": 1702166400,
+    "value": 17578445
+   },
+   {
+    "timestamp": 1702252800,
+    "value": 16792404
+   },
+   {
+    "timestamp": 1702339200,
+    "value": 16465068
+   },
+   {
+    "timestamp": 1702425600,
+    "value": 16348170
+   },
+   {
+    "timestamp": 1702512000,
+    "value": 18566461
+   },
+   {
+    "timestamp": 1702598400,
+    "value": 17473261
+   },
+   {
+    "timestamp": 1702684800,
+    "value": 15047469
+   },
+   {
+    "timestamp": 1702771200,
+    "value": 14893925
+   },
+   {
+    "timestamp": 1702857600,
+    "value": 14099033
+   },
+   {
+    "timestamp": 1702944000,
+    "value": 14340132
+   },
+   {
+    "timestamp": 1703030400,
+    "value": 15132909
+   },
+   {
+    "timestamp": 1703116800,
+    "value": 15475606
+   },
+   {
+    "timestamp": 1703203200,
+    "value": 15180401
+   },
+   {
+    "timestamp": 1703289600,
+    "value": 16102748
+   },
+   {
+    "timestamp": 1703376000,
+    "value": 14951603
+   },
+   {
+    "timestamp": 1703462400,
+    "value": 14876658
+   },
+   {
+    "timestamp": 1703548800,
+    "value": 16704639
+   },
+   {
+    "timestamp": 1703635200,
+    "value": 15846713
+   },
+   {
+    "timestamp": 1703721600,
+    "value": 16287503
+   },
+   {
+    "timestamp": 1703808000,
+    "value": 16070020
+   },
+   {
+    "timestamp": 1703894400,
+    "value": 15792008
+   },
+   {
+    "timestamp": 1703980800,
+    "value": 15744716
+   },
+   {
+    "timestamp": 1704067200,
+    "value": 15302435
+   },
+   {
+    "timestamp": 1704153600,
+    "value": 15803488
+   },
+   {
+    "timestamp": 1704240000,
+    "value": 15356179
+   },
+   {
+    "timestamp": 1704326400,
+    "value": 14314052
+   },
+   {
+    "timestamp": 1704412800,
+    "value": 15029166
+   },
+   {
+    "timestamp": 1704499200,
+    "value": 14370599
+   },
+   {
+    "timestamp": 1704585600,
+    "value": 14234672
+   },
+   {
+    "timestamp": 1704672000,
+    "value": 15570673
+   },
+   {
+    "timestamp": 1704758400,
+    "value": 16185960
+   },
+   {
+    "timestamp": 1704844800,
+    "value": 15981869
+   },
+   {
+    "timestamp": 1704931200,
+    "value": 17236945
+   },
+   {
+    "timestamp": 1705017600,
+    "value": 17243783
+   },
+   {
+    "timestamp": 1705104000,
+    "value": 16421523
+   },
+   {
+    "timestamp": 1705190400,
+    "value": 16926669
+   },
+   {
+    "timestamp": 1705276800,
+    "value": 18473018
+   },
+   {
+    "timestamp": 1705363200,
+    "value": 18870600
+   },
+   {
+    "timestamp": 1705449600,
+    "value": 18773904
+   },
+   {
+    "timestamp": 1705536000,
+    "value": 18150973
+   },
+   {
+    "timestamp": 1705622400,
+    "value": 15669451
+   },
+   {
+    "timestamp": 1705708800,
+    "value": 15438802
+   },
+   {
+    "timestamp": 1705795200,
+    "value": 16247034
+   },
+   {
+    "timestamp": 1705881600,
+    "value": 15407400
+   },
+   {
+    "timestamp": 1705968000,
+    "value": 14507219
+   },
+   {
+    "timestamp": 1706054400,
+    "value": 13983882
+   },
+   {
+    "timestamp": 1706140800,
+    "value": 14250940
+   },
+   {
+    "timestamp": 1706227200,
+    "value": 13685045
+   },
+   {
+    "timestamp": 1706313600,
+    "value": 13781359
+   },
+   {
+    "timestamp": 1706400000,
+    "value": 14075721
+   },
+   {
+    "timestamp": 1706486400,
+    "value": 13891938
+   },
+   {
+    "timestamp": 1706572800,
+    "value": 15164592
+   },
+   {
+    "timestamp": 1706659200,
+    "value": 14345153
+   },
+   {
+    "timestamp": 1706745600,
+    "value": 13587106
+   },
+   {
+    "timestamp": 1706832000,
+    "value": 14126075
+   },
+   {
+    "timestamp": 1706918400,
+    "value": 14299111
+   },
+   {
+    "timestamp": 1707004800,
+    "value": 14433781
+   },
+   {
+    "timestamp": 1707091200,
+    "value": 14400948
+   },
+   {
+    "timestamp": 1707177600,
+    "value": 14817522
+   },
+   {
+    "timestamp": 1707264000,
+    "value": 15546547
+   },
+   {
+    "timestamp": 1707350400,
+    "value": 15303730
+   },
+   {
+    "timestamp": 1707436800,
+    "value": 15388611
+   },
+   {
+    "timestamp": 1707523200,
+    "value": 15903274
+   },
+   {
+    "timestamp": 1707609600,
+    "value": 15723490
+   },
+   {
+    "timestamp": 1707696000,
+    "value": 15345941
+   },
+   {
+    "timestamp": 1707782400,
+    "value": 15711789
+   },
+   {
+    "timestamp": 1707868800,
+    "value": 15401953
+   },
+   {
+    "timestamp": 1707955200,
+    "value": 17240593
+   },
+   {
+    "timestamp": 1708041600,
+    "value": 17055475
+   },
+   {
+    "timestamp": 1708128000,
+    "value": 16645707
+   },
+   {
+    "timestamp": 1708214400,
+    "value": 16714790
+   },
+   {
+    "timestamp": 1708300800,
+    "value": 16704425
+   },
+   {
+    "timestamp": 1708387200,
+    "value": 16355057
+   },
+   {
+    "timestamp": 1708473600,
+    "value": 15870887
+   },
+   {
+    "timestamp": 1708560000,
+    "value": 14260270
+   },
+   {
+    "timestamp": 1708646400,
+    "value": 14288528
+   },
+   {
+    "timestamp": 1708732800,
+    "value": 12718481
+   },
+   {
+    "timestamp": 1708819200,
+    "value": 13630086
+   },
+   {
+    "timestamp": 1708905600,
+    "value": 13411578
+   },
+   {
+    "timestamp": 1708992000,
+    "value": 13660546
+   },
+   {
+    "timestamp": 1709078400,
+    "value": 13797431
+   },
+   {
+    "timestamp": 1709164800,
+    "value": 13985578
+   },
+   {
+    "timestamp": 1709251200,
+    "value": 13991248
+   },
+   {
+    "timestamp": 1709337600,
+    "value": 13267988
+   },
+   {
+    "timestamp": 1709424000,
+    "value": 16308361
+   },
+   {
+    "timestamp": 1709510400,
+    "value": 17604757
+   },
+   {
+    "timestamp": 1709596800,
+    "value": 18010569
+   },
+   {
+    "timestamp": 1709683200,
+    "value": 15377136
+   },
+   {
+    "timestamp": 1709769600,
+    "value": 16284368
+   },
+   {
+    "timestamp": 1709856000,
+    "value": 16531398
+   },
+   {
+    "timestamp": 1709942400,
+    "value": 16123200
+   },
+   {
+    "timestamp": 1710028800,
+    "value": 17707695
+   },
+   {
+    "timestamp": 1710115200,
+    "value": 16721817
+   },
+   {
+    "timestamp": 1710201600,
+    "value": 17997108
+   },
+   {
+    "timestamp": 1710288000,
+    "value": 18429692
+   },
+   {
+    "timestamp": 1710374400,
+    "value": 18557278
+   },
+   {
+    "timestamp": 1710460800,
+    "value": 18022680
+   },
+   {
+    "timestamp": 1710547200,
+    "value": 17212832
+   },
+   {
+    "timestamp": 1710633600,
+    "value": 15265425
+   },
+   {
+    "timestamp": 1710720000,
+    "value": 15851586
+   },
+   {
+    "timestamp": 1710806400,
+    "value": 15220796
+   },
+   {
+    "timestamp": 1710892800,
+    "value": 13065226
+   },
+   {
+    "timestamp": 1710979200,
+    "value": 14545626
+   },
+   {
+    "timestamp": 1711065600,
+    "value": 14179419
+   },
+   {
+    "timestamp": 1711152000,
+    "value": 13638369
+   },
+   {
+    "timestamp": 1711238400,
+    "value": 14054805
+   },
+   {
+    "timestamp": 1711324800,
+    "value": 13908997
+   },
+   {
+    "timestamp": 1711411200,
+    "value": 14622222
+   },
+   {
+    "timestamp": 1711497600,
+    "value": 14747935
+   },
+   {
+    "timestamp": 1711584000,
+    "value": 14202918
+   },
+   {
+    "timestamp": 1711670400,
+    "value": 14671499
+   },
+   {
+    "timestamp": 1711756800,
+    "value": 15679671
+   },
+   {
+    "timestamp": 1711843200,
+    "value": 16350328
+   },
+   {
+    "timestamp": 1711929600,
+    "value": 16442675
+   },
+   {
+    "timestamp": 1712016000,
+    "value": 15872513
+   },
+   {
+    "timestamp": 1712102400,
+    "value": 14776987
+   },
+   {
+    "timestamp": 1712188800,
+    "value": 18250687
+   },
+   {
+    "timestamp": 1712275200,
+    "value": 17793083
+   },
+   {
+    "timestamp": 1712361600,
+    "value": 16789809
+   },
+   {
+    "timestamp": 1712448000,
+    "value": 17137173
+   },
+   {
+    "timestamp": 1712534400,
+    "value": 18050830
+   },
+   {
+    "timestamp": 1712620800,
+    "value": 19932522
+   },
+   {
+    "timestamp": 1712707200,
+    "value": 19406501
+   },
+   {
+    "timestamp": 1712793600,
+    "value": 18005048
+   },
+   {
+    "timestamp": 1712880000,
+    "value": 17748799
+   },
+   {
+    "timestamp": 1712966400,
+    "value": 14552733
+   },
+   {
+    "timestamp": 1713052800,
+    "value": 11747580
+   },
+   {
+    "timestamp": 1713139200,
+    "value": 13030249
+   },
+   {
+    "timestamp": 1713225600,
+    "value": 12999113
+   },
+   {
+    "timestamp": 1713312000,
+    "value": 13335535
+   },
+   {
+    "timestamp": 1713398400,
+    "value": 13044875
+   },
+   {
+    "timestamp": 1713484800,
+    "value": 13297832
+   },
+   {
+    "timestamp": 1713571200,
+    "value": 13793856
+   },
+   {
+    "timestamp": 1713657600,
+    "value": 14439283
+   },
+   {
+    "timestamp": 1713744000,
+    "value": 14718725
+   },
+   {
+    "timestamp": 1713830400,
+    "value": 0
+   },
+   {
+    "timestamp": 1713916800,
+    "value": 0
+   },
+   {
+    "timestamp": 1714003200,
+    "value": 0
+   },
+   {
+    "timestamp": 1714089600,
+    "value": 0
+   },
+   {
+    "timestamp": 1714176000,
+    "value": 0
+   },
+   {
+    "timestamp": 1714262400,
+    "value": 13717760
+   },
+   {
+    "timestamp": 1714348800,
+    "value": 13148261
+   },
+   {
+    "timestamp": 1714435200,
+    "value": 11615723
+   },
+   {
+    "timestamp": 1714521600,
+    "value": 11609610
+   },
+   {
+    "timestamp": 1714608000,
+    "value": 11622769
+   },
+   {
+    "timestamp": 1714694400,
+    "value": 12176734
+   },
+   {
+    "timestamp": 1714780800,
+    "value": 11923772
+   },
+   {
+    "timestamp": 1714867200,
+    "value": 11718987
+   },
+   {
+    "timestamp": 1714953600,
+    "value": 11888506
+   },
+   {
+    "timestamp": 1715040000,
+    "value": 11357140
+   },
+   {
+    "timestamp": 1715126400,
+    "value": 11221192
+   },
+   {
+    "timestamp": 1715212800,
+    "value": 11871183
+   },
+   {
+    "timestamp": 1715299200,
+    "value": 11770405
+   },
+   {
+    "timestamp": 1715385600,
+    "value": 11369009
+   },
+   {
+    "timestamp": 1715472000,
+    "value": 11320191
+   },
+   {
+    "timestamp": 1715558400,
+    "value": 11241680
+   },
+   {
+    "timestamp": 1715644800,
+    "value": 11104367
+   },
+   {
+    "timestamp": 1715731200,
+    "value": 10727922
+   },
+   {
+    "timestamp": 1715817600,
+    "value": 11448369
+   },
+   {
+    "timestamp": 1715904000,
+    "value": 11567608
+   },
+   {
+    "timestamp": 1715990400,
+    "value": 11861563
+   },
+   {
+    "timestamp": 1716076800,
+    "value": 11625443
+   },
+   {
+    "timestamp": 1716163200,
+    "value": 11224541
+   },
+   {
+    "timestamp": 1716249600,
+    "value": 11607855
+   },
+   {
+    "timestamp": 1716336000,
+    "value": 11623247
+   },
+   {
+    "timestamp": 1716422400,
+    "value": 11658002
+   },
+   {
+    "timestamp": 1716508800,
+    "value": 11305870
+   },
+   {
+    "timestamp": 1716595200,
+    "value": 11065106
+   },
+   {
+    "timestamp": 1716681600,
+    "value": 11215378
+   },
+   {
+    "timestamp": 1716768000,
+    "value": 11249728
+   },
+   {
+    "timestamp": 1716854400,
+    "value": 11180044
+   },
+   {
+    "timestamp": 1716940800,
+    "value": 10966554
+   },
+   {
+    "timestamp": 1717027200,
+    "value": 10947540
+   },
+   {
+    "timestamp": 1717113600,
+    "value": 10621509
+   },
+   {
+    "timestamp": 1717200000,
+    "value": 10632216
+   },
+   {
+    "timestamp": 1717286400,
+    "value": 10629916
+   },
+   {
+    "timestamp": 1717372800,
+    "value": 10238464
+   },
+   {
+    "timestamp": 1717459200,
+    "value": 10497367
+   },
+   {
+    "timestamp": 1717545600,
+    "value": 10353725
+   },
+   {
+    "timestamp": 1717632000,
+    "value": 10274024
+   },
+   {
+    "timestamp": 1717718400,
+    "value": 10278061
+   },
+   {
+    "timestamp": 1717804800,
+    "value": 10485797
+   },
+   {
+    "timestamp": 1717891200,
+    "value": 10414671
+   },
+   {
+    "timestamp": 1717977600,
+    "value": 10355623
+   },
+   {
+    "timestamp": 1718064000,
+    "value": 10362885
+   },
+   {
+    "timestamp": 1718150400,
+    "value": 9759630
+   },
+   {
+    "timestamp": 1718236800,
+    "value": 10028743
+   },
+   {
+    "timestamp": 1718323200,
+    "value": 9392015
+   },
+   {
+    "timestamp": 1718409600,
+    "value": 9123477
+   },
+   {
+    "timestamp": 1718496000,
+    "value": 9246177
+   },
+   {
+    "timestamp": 1718582400,
+    "value": 9291080
+   },
+   {
+    "timestamp": 1718668800,
+    "value": 8812852
+   },
+   {
+    "timestamp": 1718755200,
+    "value": 8449410
+   },
+   {
+    "timestamp": 1718841600,
+    "value": 8270672
+   },
+   {
+    "timestamp": 1718928000,
+    "value": 8219387
+   },
+   {
+    "timestamp": 1719014400,
+    "value": 7679175
+   },
+   {
+    "timestamp": 1719100800,
+    "value": 7966773
+   },
+   {
+    "timestamp": 1719187200,
+    "value": 7826734
+   },
+   {
+    "timestamp": 1719273600,
+    "value": 7409262
+   },
+   {
+    "timestamp": 1719360000,
+    "value": 7740646
+   },
+   {
+    "timestamp": 1719446400,
+    "value": 7215620
+   },
+   {
+    "timestamp": 1719532800,
+    "value": 7213141
+   },
+   {
+    "timestamp": 1719619200,
+    "value": 7256675
+   },
+   {
+    "timestamp": 1719705600,
+    "value": 6789035
+   },
+   {
+    "timestamp": 1719792000,
+    "value": 6678987
+   },
+   {
+    "timestamp": 1719878400,
+    "value": 6629838
+   },
+   {
+    "timestamp": 1719964800,
+    "value": 6937104
+   },
+   {
+    "timestamp": 1720051200,
+    "value": 6697200
+   },
+   {
+    "timestamp": 1720137600,
+    "value": 6192271
+   },
+   {
+    "timestamp": 1720224000,
+    "value": 5508213
+   },
+   {
+    "timestamp": 1720310400,
+    "value": 5861333
+   },
+   {
+    "timestamp": 1720396800,
+    "value": 5645555
+   },
+   {
+    "timestamp": 1720483200,
+    "value": 5782291
+   },
+   {
+    "timestamp": 1720569600,
+    "value": 5945711
+   },
+   {
+    "timestamp": 1720656000,
+    "value": 5984377
+   },
+   {
+    "timestamp": 1720742400,
+    "value": 6174007
+   },
+   {
+    "timestamp": 1720828800,
+    "value": 6328208
+   },
+   {
+    "timestamp": 1720915200,
+    "value": 6549113
+   },
+   {
+    "timestamp": 1721001600,
+    "value": 6438328
+   },
+   {
+    "timestamp": 1721088000,
+    "value": 6655572
+   },
+   {
+    "timestamp": 1721174400,
+    "value": 6657452
+   },
+   {
+    "timestamp": 1721260800,
+    "value": 6657079
+   },
+   {
+    "timestamp": 1721347200,
+    "value": 6349908
+   },
+   {
+    "timestamp": 1721433600,
+    "value": 6650929
+   },
+   {
+    "timestamp": 1721520000,
+    "value": 6589944
+   },
+   {
+    "timestamp": 1721606400,
+    "value": 6566161
+   },
+   {
+    "timestamp": 1721692800,
+    "value": 6669953
+   },
+   {
+    "timestamp": 1721779200,
+    "value": 6292577
+   },
+   {
+    "timestamp": 1721865600,
+    "value": 6273944
+   },
+   {
+    "timestamp": 1721952000,
+    "value": 5971203
+   },
+   {
+    "timestamp": 1722038400,
+    "value": 6373284
+   },
+   {
+    "timestamp": 1722124800,
+    "value": 6408053
+   },
+   {
+    "timestamp": 1722211200,
+    "value": 6221007
+   },
+   {
+    "timestamp": 1722297600,
+    "value": 6356406
+   },
+   {
+    "timestamp": 1722384000,
+    "value": 6195694
+   },
+   {
+    "timestamp": 1722470400,
+    "value": 5900369
+   },
+   {
+    "timestamp": 1722556800,
+    "value": 5667936
+   },
+   {
+    "timestamp": 1722643200,
+    "value": 5374242
+   },
+   {
+    "timestamp": 1722729600,
+    "value": 5118474
+   },
+   {
+    "timestamp": 1722816000,
+    "value": 4961040
+   },
+   {
+    "timestamp": 1722902400,
+    "value": 4145044
+   },
+   {
+    "timestamp": 1722988800,
+    "value": 4594042
+   },
+   {
+    "timestamp": 1723075200,
+    "value": 4363407
+   },
+   {
+    "timestamp": 1723161600,
+    "value": 4571527
+   },
+   {
+    "timestamp": 1723248000,
+    "value": 4398698
+   },
+   {
+    "timestamp": 1723334400,
+    "value": 4297045
+   },
+   {
+    "timestamp": 1723420800,
+    "value": 4041969
+   },
+   {
+    "timestamp": 1723507200,
+    "value": 4136298
+   },
+   {
+    "timestamp": 1723593600,
+    "value": 4292580
+   },
+   {
+    "timestamp": 1723680000,
+    "value": 4038855
+   },
+   {
+    "timestamp": 1723766400,
+    "value": 4024379
+   },
+   {
+    "timestamp": 1723852800,
+    "value": 4062719
+   },
+   {
+    "timestamp": 1723939200,
+    "value": 4191385
+   },
+   {
+    "timestamp": 1724025600,
+    "value": 4266293
+   },
+   {
+    "timestamp": 1724112000,
+    "value": 4297318
+   },
+   {
+    "timestamp": 1724198400,
+    "value": 4561163
+   },
+   {
+    "timestamp": 1724284800,
+    "value": 5030073
+   },
+   {
+    "timestamp": 1724371200,
+    "value": 5184478
+   },
+   {
+    "timestamp": 1724457600,
+    "value": 5203380
+   },
+   {
+    "timestamp": 1724544000,
+    "value": 5121079
+   },
+   {
+    "timestamp": 1724630400,
+    "value": 5036583
+   },
+   {
+    "timestamp": 1724716800,
+    "value": 4696339
+   },
+   {
+    "timestamp": 1724803200,
+    "value": 4447990
+   },
+   {
+    "timestamp": 1724889600,
+    "value": 4362692
+   },
+   {
+    "timestamp": 1724976000,
+    "value": 4518947
+   },
+   {
+    "timestamp": 1725062400,
+    "value": 4389097
+   },
+   {
+    "timestamp": 1725148800,
+    "value": 4395543
+   },
+   {
+    "timestamp": 1725235200,
+    "value": 4142030
+   },
+   {
+    "timestamp": 1725321600,
+    "value": 4135326
+   },
+   {
+    "timestamp": 1725408000,
+    "value": 3934437
+   },
+   {
+    "timestamp": 1725494400,
+    "value": 4026258
+   },
+   {
+    "timestamp": 1725580800,
+    "value": 3998800
+   },
+   {
+    "timestamp": 1725667200,
+    "value": 3875682
+   },
+   {
+    "timestamp": 1725753600,
+    "value": 4061635
+   },
+   {
+    "timestamp": 1725840000,
+    "value": 4101164
+   },
+   {
+    "timestamp": 1725926400,
+    "value": 4295922
+   },
+   {
+    "timestamp": 1726012800,
+    "value": 4218578
+   },
+   {
+    "timestamp": 1726099200,
+    "value": 4236116
+   },
+   {
+    "timestamp": 1726185600,
+    "value": 4307205
+   },
+   {
+    "timestamp": 1726272000,
+    "value": 3935776
+   },
+   {
+    "timestamp": 1726358400,
+    "value": 3843349
+   },
+   {
+    "timestamp": 1726444800,
+    "value": 3711384
+   },
+   {
+    "timestamp": 1726531200,
+    "value": 3330065
+   },
+   {
+    "timestamp": 1726617600,
+    "value": 3436037
+   },
+   {
+    "timestamp": 1726704000,
+    "value": 3361119
+   },
+   {
+    "timestamp": 1726790400,
+    "value": 3531449
+   },
+   {
+    "timestamp": 1726876800,
+    "value": 3582846
+   },
+   {
+    "timestamp": 1726963200,
+    "value": 3579062
+   },
+   {
+    "timestamp": 1727049600,
+    "value": 3452178
+   },
+   {
+    "timestamp": 1727136000,
+    "value": 3569086
+   },
+   {
+    "timestamp": 1727222400,
+    "value": 3958472
+   },
+   {
+    "timestamp": 1727308800,
+    "value": 3912103
+   },
+   {
+    "timestamp": 1727395200,
+    "value": 4798358
+   },
+   {
+    "timestamp": 1727481600,
+    "value": 5229270
+   },
+   {
+    "timestamp": 1727568000,
+    "value": 5177172
+   },
+   {
+    "timestamp": 1727654400,
+    "value": 5206268
+   },
+   {
+    "timestamp": 1727740800,
+    "value": 5166942
+   },
+   {
+    "timestamp": 1727827200,
+    "value": 4604611
+   },
+   {
+    "timestamp": 1727913600,
+    "value": 4357406
+   },
+   {
+    "timestamp": 1728000000,
+    "value": 4723392
+   },
+   {
+    "timestamp": 1728086400,
+    "value": 4933886
+   },
+   {
+    "timestamp": 1728172800,
+    "value": 5882049
+   },
+   {
+    "timestamp": 1728259200,
+    "value": 6001789
+   },
+   {
+    "timestamp": 1728345600,
+    "value": 5877586
+   },
+   {
+    "timestamp": 1728432000,
+    "value": 5915298
+   },
+   {
+    "timestamp": 1728518400,
+    "value": 6112398
+   },
+   {
+    "timestamp": 1728604800,
+    "value": 6034641
+   },
+   {
+    "timestamp": 1728691200,
+    "value": 6147236
+   },
+   {
+    "timestamp": 1728777600,
+    "value": 6211202
+   },
+   {
+    "timestamp": 1728864000,
+    "value": 6304146
+   },
+   {
+    "timestamp": 1728950400,
+    "value": 6616194
+   },
+   {
+    "timestamp": 1729036800,
+    "value": 6424545
+   },
+   {
+    "timestamp": 1729123200,
+    "value": 6326846
+   },
+   {
+    "timestamp": 1729209600,
+    "value": 6126443
+   },
+   {
+    "timestamp": 1729296000,
+    "value": 6080346
+   },
+   {
+    "timestamp": 1729382400,
+    "value": 6281529
+   },
+   {
+    "timestamp": 1729468800,
+    "value": 6370876
+   },
+   {
+    "timestamp": 1729555200,
+    "value": 6382567
+   },
+   {
+    "timestamp": 1729641600,
+    "value": 6485648
+   },
+   {
+    "timestamp": 1729728000,
+    "value": 6271097
+   },
+   {
+    "timestamp": 1729814400,
+    "value": 6225435
+   },
+   {
+    "timestamp": 1729900800,
+    "value": 6138639
+   },
+   {
+    "timestamp": 1729987200,
+    "value": 6170525
+   },
+   {
+    "timestamp": 1730073600,
+    "value": 7256593
+   },
+   {
+    "timestamp": 1730160000,
+    "value": 7640304
+   },
+   {
+    "timestamp": 1730246400,
+    "value": 7940697
+   },
+   {
+    "timestamp": 1730332800,
+    "value": 7889875
+   },
+   {
+    "timestamp": 1730419200,
+    "value": 7516363
+   },
+   {
+    "timestamp": 1730505600,
+    "value": 8229071
+   },
+   {
+    "timestamp": 1730592000,
+    "value": 7850672
+   },
+   {
+    "timestamp": 1730678400,
+    "value": 8183054
+   },
+   {
+    "timestamp": 1730764800,
+    "value": 7969294
+   },
+   {
+    "timestamp": 1730851200,
+    "value": 8469916
+   },
+   {
+    "timestamp": 1730937600,
+    "value": 9695456
+   },
+   {
+    "timestamp": 1731024000,
+    "value": 11991521
+   },
+   {
+    "timestamp": 1731110400,
+    "value": 12504149
+   },
+   {
+    "timestamp": 1731196800,
+    "value": 15795218
+   },
+   {
+    "timestamp": 1731283200,
+    "value": 17816635
+   },
+   {
+    "timestamp": 1731369600,
+    "value": 16664847
+   },
+   {
+    "timestamp": 1731456000,
+    "value": 16918449
+   },
+   {
+    "timestamp": 1731542400,
+    "value": 17605441
+   },
+   {
+    "timestamp": 1731628800,
+    "value": 17817981
+   },
+   {
+    "timestamp": 1731715200,
+    "value": 20372396
+   },
+   {
+    "timestamp": 1731801600,
+    "value": 20319885
+   },
+   {
+    "timestamp": 1731888000,
+    "value": 18154389
+   },
+   {
+    "timestamp": 1731974400,
+    "value": 18823918
+   },
+   {
+    "timestamp": 1732060800,
+    "value": 18326851
+   },
+   {
+    "timestamp": 1732147200,
+    "value": 20923809
+   },
+   {
+    "timestamp": 1732233600,
+    "value": 21374306
+   },
+   {
+    "timestamp": 1732320000,
+    "value": 25298506
+   },
+   {
+    "timestamp": 1732406400,
+    "value": 24751952
+   },
+   {
+    "timestamp": 1732492800,
+    "value": 24928100
+   },
+   {
+    "timestamp": 1732579200,
+    "value": 24257211
+   },
+   {
+    "timestamp": 1732665600,
+    "value": 24527648
+   },
+   {
+    "timestamp": 1732752000,
+    "value": 26739716
+   },
+   {
+    "timestamp": 1732838400,
+    "value": 29556496
+   },
+   {
+    "timestamp": 1732924800,
+    "value": 30508450
+   },
+   {
+    "timestamp": 1733011200,
+    "value": 32025715
+   },
+   {
+    "timestamp": 1733097600,
+    "value": 31854422
+   },
+   {
+    "timestamp": 1733184000,
+    "value": 33099964
+   },
+   {
+    "timestamp": 1733270400,
+    "value": 32622465
+   },
+   {
+    "timestamp": 1733356800,
+    "value": 31323562
+   },
+   {
+    "timestamp": 1733443200,
+    "value": 30293612
+   },
+   {
+    "timestamp": 1733529600,
+    "value": 29426734
+   },
+   {
+    "timestamp": 1733616000,
+    "value": 28506518
+   },
+   {
+    "timestamp": 1733702400,
+    "value": 28378003
+   },
+   {
+    "timestamp": 1733788800,
+    "value": 23303258
+   },
+   {
+    "timestamp": 1733875200,
+    "value": 23696734
+   },
+   {
+    "timestamp": 1733961600,
+    "value": 23178369
+   },
+   {
+    "timestamp": 1734048000,
+    "value": 24524691
+   },
+   {
+    "timestamp": 1734134400,
+    "value": 24431570
+   },
+   {
+    "timestamp": 1734220800,
+    "value": 22437745
+   },
+   {
+    "timestamp": 1734307200,
+    "value": 23439899
+   },
+   {
+    "timestamp": 1734393600,
+    "value": 22109560
+   },
+   {
+    "timestamp": 1734480000,
+    "value": 21599061
+   },
+   {
+    "timestamp": 1734566400,
+    "value": 20252997
+   },
+   {
+    "timestamp": 1734652800,
+    "value": 18366985
+   },
+   {
+    "timestamp": 1734739200,
+    "value": 19210240
+   },
+   {
+    "timestamp": 1734825600,
+    "value": 19601707
+   },
+   {
+    "timestamp": 1734912000,
+    "value": 18926669
+   },
+   {
+    "timestamp": 1734998400,
+    "value": 19574435
+   },
+   {
+    "timestamp": 1735084800,
+    "value": 20604238
+   },
+   {
+    "timestamp": 1735171200,
+    "value": 19998861
+   },
+   {
+    "timestamp": 1735257600,
+    "value": 18636584
+   },
+   {
+    "timestamp": 1735344000,
+    "value": 19073162
+   },
+   {
+    "timestamp": 1735430400,
+    "value": 19505805
+   },
+   {
+    "timestamp": 1735516800,
+    "value": 18476674
+   },
+   {
+    "timestamp": 1735603200,
+    "value": 18132322
+   },
+   {
+    "timestamp": 1735689600,
+    "value": 17493379
+   },
+   {
+    "timestamp": 1735776000,
+    "value": 18619310
+   },
+   {
+    "timestamp": 1735862400,
+    "value": 19507389
+   },
+   {
+    "timestamp": 1735948800,
+    "value": 21704478
+   },
+   {
+    "timestamp": 1736035200,
+    "value": 21040492
+   },
+   {
+    "timestamp": 1736121600,
+    "value": 21349539
+   },
+   {
+    "timestamp": 1736208000,
+    "value": 20778390
+   },
+   {
+    "timestamp": 1736294400,
+    "value": 18701909
+   },
+   {
+    "timestamp": 1736380800,
+    "value": 17958406
+   },
+   {
+    "timestamp": 1736467200,
+    "value": 17072612
+   },
+   {
+    "timestamp": 1736553600,
+    "value": 17316682
+   },
+   {
+    "timestamp": 1736640000,
+    "value": 18763087
+   },
+   {
+    "timestamp": 1736726400,
+    "value": 17783926
+   },
+   {
+    "timestamp": 1736812800,
+    "value": 17193566
+   },
+   {
+    "timestamp": 1736899200,
+    "value": 17743877
+   },
+   {
+    "timestamp": 1736985600,
+    "value": 18900575
+   },
+   {
+    "timestamp": 1737072000,
+    "value": 18943930
+   },
+   {
+    "timestamp": 1737158400,
+    "value": 19177891
+   },
+   {
+    "timestamp": 1737244800,
+    "value": 17966008
+   },
+   {
+    "timestamp": 1737331200,
+    "value": 16720438
+   },
+   {
+    "timestamp": 1737417600,
+    "value": 16815602
+   },
+   {
+    "timestamp": 1737504000,
+    "value": 16858324
+   },
+   {
+    "timestamp": 1737590400,
+    "value": 15936380
+   },
+   {
+    "timestamp": 1737676800,
+    "value": 16292169
+   },
+   {
+    "timestamp": 1737763200,
+    "value": 16327184
+   },
+   {
+    "timestamp": 1737849600,
+    "value": 16593965
+   },
+   {
+    "timestamp": 1737936000,
+    "value": 16254652
+   },
+   {
+    "timestamp": 1738022400,
+    "value": 15500032
+   },
+   {
+    "timestamp": 1738108800,
+    "value": 16614457
+   },
+   {
+    "timestamp": 1738195200,
+    "value": 16539521
+   },
+   {
+    "timestamp": 1738281600,
+    "value": 16636879
+   },
+   {
+    "timestamp": 1738368000,
+    "value": 16045771
+   },
+   {
+    "timestamp": 1738454400,
+    "value": 14942575
+   },
+   {
+    "timestamp": 1738540800,
+    "value": 12480555
+   },
+   {
+    "timestamp": 1738627200,
+    "value": 12669344
+   },
+   {
+    "timestamp": 1738713600,
+    "value": 11773304
+   },
+   {
+    "timestamp": 1738800000,
+    "value": 11401281
+   },
+   {
+    "timestamp": 1738886400,
+    "value": 10999515
+   },
+   {
+    "timestamp": 1738972800,
+    "value": 10822233
+   },
+   {
+    "timestamp": 1739059200,
+    "value": 10597640
+   },
+   {
+    "timestamp": 1739145600,
+    "value": 10360584
+   },
+   {
+    "timestamp": 1739232000,
+    "value": 10634002
+   },
+   {
+    "timestamp": 1739318400,
+    "value": 11385227
+   },
+   {
+    "timestamp": 1739404800,
+    "value": 11657208
+   },
+   {
+    "timestamp": 1739491200,
+    "value": 11817797
+   },
+   {
+    "timestamp": 1739577600,
+    "value": 11627855
+   },
+   {
+    "timestamp": 1739664000,
+    "value": 11394171
+   },
+   {
+    "timestamp": 1739750400,
+    "value": 11235987
+   },
+   {
+    "timestamp": 1739836800,
+    "value": 13444564
+   },
+   {
+    "timestamp": 1739923200,
+    "value": 12443665
+   },
+   {
+    "timestamp": 1740009600,
+    "value": 12759129
+   },
+   {
+    "timestamp": 1740096000,
+    "value": 15275790
+   },
+   {
+    "timestamp": 1740182400,
+    "value": 14839104
+   },
+   {
+    "timestamp": 1740268800,
+    "value": 16310081
+   },
+   {
+    "timestamp": 1740355200,
+    "value": 15446386
+   },
+   {
+    "timestamp": 1740441600,
+    "value": 12788787
+   },
+   {
+    "timestamp": 1740528000,
+    "value": 12711517
+   },
+   {
+    "timestamp": 1740614400,
+    "value": 12261572
+   },
+   {
+    "timestamp": 1740700800,
+    "value": 12551694
+   },
+   {
+    "timestamp": 1740787200,
+    "value": 11486827
+   },
+   {
+    "timestamp": 1740873600,
+    "value": 11999320
+   },
+   {
+    "timestamp": 1740960000,
+    "value": 19987066
+   },
+   {
+    "timestamp": 1741046400,
+    "value": 15079694
+   },
+   {
+    "timestamp": 1741132800,
+    "value": 16728941
+   },
+   {
+    "timestamp": 1741219200,
+    "value": 16841787
+   },
+   {
+    "timestamp": 1741305600,
+    "value": 15824324
+   },
+   {
+    "timestamp": 1741392000,
+    "value": 14156477
+   },
+   {
+    "timestamp": 1741478400,
+    "value": 14070616
+   },
+   {
+    "timestamp": 1741564800,
+    "value": 12576445
+   },
+   {
+    "timestamp": 1741651200,
+    "value": 11567259
+   },
+   {
+    "timestamp": 1741737600,
+    "value": 12383923
+   },
+   {
+    "timestamp": 1741824000,
+    "value": 12481010
+   },
+   {
+    "timestamp": 1741910400,
+    "value": 11699889
+   },
+   {
+    "timestamp": 1741996800,
+    "value": 11630609
+   },
+   {
+    "timestamp": 1742083200,
+    "value": 11680032
+   },
+   {
+    "timestamp": 1742169600,
+    "value": 11064921
+   },
+   {
+    "timestamp": 1742256000,
+    "value": 11008381
+   },
+   {
+    "timestamp": 1742342400,
+    "value": 11664582
+   },
+   {
+    "timestamp": 1742428800,
+    "value": 12225697
+   },
+   {
+    "timestamp": 1742515200,
+    "value": 11865972
+   },
+   {
+    "timestamp": 1742601600,
+    "value": 11481481
+   },
+   {
+    "timestamp": 1742688000,
+    "value": 11367565
+   },
+   {
+    "timestamp": 1742774400,
+    "value": 11316508
+   },
+   {
+    "timestamp": 1742860800,
+    "value": 11677075
+   },
+   {
+    "timestamp": 1742947200,
+    "value": 11851734
+   },
+   {
+    "timestamp": 1743033600,
+    "value": 11351249
+   },
+   {
+    "timestamp": 1743120000,
+    "value": 11583334
+   },
+   {
+    "timestamp": 1743206400,
+    "value": 10983366
+   },
+   {
+    "timestamp": 1743292800,
+    "value": 9877757
+   },
+   {
+    "timestamp": 1743379200,
+    "value": 10024959
+   },
+   {
+    "timestamp": 1743465600,
+    "value": 9832590
+   },
+   {
+    "timestamp": 1743552000,
+    "value": 9965494
+   },
+   {
+    "timestamp": 1743638400,
+    "value": 9389702
+   },
+   {
+    "timestamp": 1743724800,
+    "value": 9425988
+   },
+   {
+    "timestamp": 1743811200,
+    "value": 9462847
+   },
+   {
+    "timestamp": 1743897600,
+    "value": 9345915
+   },
+   {
+    "timestamp": 1743984000,
+    "value": 8269986
+   },
+   {
+    "timestamp": 1744070400,
+    "value": 8439305
+   },
+   {
+    "timestamp": 1744156800,
+    "value": 7877614
+   },
+   {
+    "timestamp": 1744243200,
+    "value": 8605285
+   },
+   {
+    "timestamp": 1744329600,
+    "value": 8174335
+   },
+   {
+    "timestamp": 1744416000,
+    "value": 8286864
+   },
+   {
+    "timestamp": 1744502400,
+    "value": 9063622
+   },
+   {
+    "timestamp": 1744588800,
+    "value": 9045915
+   },
+   {
+    "timestamp": 1744675200,
+    "value": 8998101
+   },
+   {
+    "timestamp": 1744761600,
+    "value": 8472693
+   },
+   {
+    "timestamp": 1744848000,
+    "value": 8368984
+   },
+   {
+    "timestamp": 1744934400,
+    "value": 8754787
+   },
+   {
+    "timestamp": 1745020800,
+    "value": 8751258
+   },
+   {
+    "timestamp": 1745107200,
+    "value": 8792417
+   },
+   {
+    "timestamp": 1745193600,
+    "value": 8739687
+   },
+   {
+    "timestamp": 1745280000,
+    "value": 8776856
+   },
+   {
+    "timestamp": 1745366400,
+    "value": 9734052
+   },
+   {
+    "timestamp": 1745452800,
+    "value": 9942576
+   },
+   {
+    "timestamp": 1745539200,
+    "value": 10279504
+   },
+   {
+    "timestamp": 1745625600,
+    "value": 10077160
+   },
+   {
+    "timestamp": 1745712000,
+    "value": 10203213
+   },
+   {
+    "timestamp": 1745798400,
+    "value": 10659756
+   },
+   {
+    "timestamp": 1745884800,
+    "value": 11002986
+   },
+   {
+    "timestamp": 1745971200,
+    "value": 10121016
+   },
+   {
+    "timestamp": 1746057600,
+    "value": 9940844
+   },
+   {
+    "timestamp": 1746144000,
+    "value": 10314322
+   },
+   {
+    "timestamp": 1746230400,
+    "value": 10067824
+   },
+   {
+    "timestamp": 1746316800,
+    "value": 10009215
+   },
+   {
+    "timestamp": 1746403200,
+    "value": 9821679
+   },
+   {
+    "timestamp": 1746489600,
+    "value": 9551667
+   },
+   {
+    "timestamp": 1746576000,
+    "value": 9702695
+   },
+   {
+    "timestamp": 1746662400,
+    "value": 9679988
+   },
+   {
+    "timestamp": 1746748800,
+    "value": 10794390
+   },
+   {
+    "timestamp": 1746835200,
+    "value": 11211386
+   },
+   {
+    "timestamp": 1746921600,
+    "value": 11880020
+   },
+   {
+    "timestamp": 1747008000,
+    "value": 11190934
+   },
+   {
+    "timestamp": 1747094400,
+    "value": 11828683
+   },
+   {
+    "timestamp": 1747180800,
+    "value": 11915092
+   },
+   {
+    "timestamp": 1747267200,
+    "value": 11499529
+   },
+   {
+    "timestamp": 1747353600,
+    "value": 11151873
+   },
+   {
+    "timestamp": 1747440000,
+    "value": 10752690
+   },
+   {
+    "timestamp": 1747526400,
+    "value": 10533828
+   },
+   {
+    "timestamp": 1747612800,
+    "value": 10694594
+   },
+   {
+    "timestamp": 1747699200,
+    "value": 10499155
+   },
+   {
+    "timestamp": 1747785600,
+    "value": 10350720
+   },
+   {
+    "timestamp": 1747872000,
+    "value": 11116606
+   },
+   {
+    "timestamp": 1747958400,
+    "value": 11325385
+   },
+   {
+    "timestamp": 1748044800,
+    "value": 10466603
+   },
+   {
+    "timestamp": 1748131200,
+    "value": 10182160
+   },
+   {
+    "timestamp": 1748217600,
+    "value": 10511339
+   },
+   {
+    "timestamp": 1748304000,
+    "value": 10469739
+   },
+   {
+    "timestamp": 1748390400,
+    "value": 10476349
+   },
+   {
+    "timestamp": 1748476800,
+    "value": 10359515
+   },
+   {
+    "timestamp": 1748563200,
+    "value": 10383440
+   },
+   {
+    "timestamp": 1748649600,
+    "value": 10005431
+   },
+   {
+    "timestamp": 1748736000,
+    "value": 10150663
+   },
+   {
+    "timestamp": 1748822400,
+    "value": 10865402
+   },
+   {
+    "timestamp": 1748908800,
+    "value": 11554875
+   },
+   {
+    "timestamp": 1748995200,
+    "value": 11494801
+   },
+   {
+    "timestamp": 1749081600,
+    "value": 11138269
+   },
+   {
+    "timestamp": 1749168000,
+    "value": 10819754
+   },
+   {
+    "timestamp": 1749254400,
+    "value": 11219714
+   },
+   {
+    "timestamp": 1749340800,
+    "value": 11292055
+   },
+   {
+    "timestamp": 1749427200,
+    "value": 11378523
+   },
+   {
+    "timestamp": 1749513600,
+    "value": 11549507
+   },
+   {
+    "timestamp": 1749600000,
+    "value": 11678129
+   },
+   {
+    "timestamp": 1749686400,
+    "value": 12291505
+   },
+   {
+    "timestamp": 1749772800,
+    "value": 11863901
+   },
+   {
+    "timestamp": 1749859200,
+    "value": 11546104
+   },
+   {
+    "timestamp": 1749945600,
+    "value": 11654656
+   },
+   {
+    "timestamp": 1750032000,
+    "value": 12534641
+   },
+   {
+    "timestamp": 1750118400,
+    "value": 12246295
+   },
+   {
+    "timestamp": 1750204800,
+    "value": 11446352
+   },
+   {
+    "timestamp": 1750291200,
+    "value": 10930928
+   },
+   {
+    "timestamp": 1750377600,
+    "value": 10806264
+   },
+   {
+    "timestamp": 1750464000,
+    "value": 10178115
+   },
+   {
+    "timestamp": 1750550400,
+    "value": 9491990
+   },
+   {
+    "timestamp": 1750636800,
+    "value": 8931375
+   },
+   {
+    "timestamp": 1750723200,
+    "value": 9869266
+   },
+   {
+    "timestamp": 1750809600,
+    "value": 9768214
+   },
+   {
+    "timestamp": 1750896000,
+    "value": 9441179
+   },
+   {
+    "timestamp": 1750982400,
+    "value": 9120232
+   },
+   {
+    "timestamp": 1751068800,
+    "value": 9405330
+   },
+   {
+    "timestamp": 1751155200,
+    "value": 9522375
+   },
+   {
+    "timestamp": 1751241600,
+    "value": 9479636
+   },
+   {
+    "timestamp": 1751328000,
+    "value": 10276623
+   },
+   {
+    "timestamp": 1751414400,
+    "value": 9718690
+   },
+   {
+    "timestamp": 1751500800,
+    "value": 9992548
+   },
+   {
+    "timestamp": 1751587200,
+    "value": 10667806
+   },
+   {
+    "timestamp": 1751673600,
+    "value": 9374482
+   },
+   {
+    "timestamp": 1751760000,
+    "value": 9387488
+   },
+   {
+    "timestamp": 1751846400,
+    "value": 9497779
+   },
+   {
+    "timestamp": 1751932800,
+    "value": 9485223
+   },
+   {
+    "timestamp": 1752019200,
+    "value": 9562189
+   },
+   {
+    "timestamp": 1752105600,
+    "value": 10044461
+   },
+   {
+    "timestamp": 1752192000,
+    "value": 11126481
+   },
+   {
+    "timestamp": 1752278400,
+    "value": 11433451
+   },
+   {
+    "timestamp": 1752364800,
+    "value": 11357753
+   },
+   {
+    "timestamp": 1752451200,
+    "value": 11719001
+   },
+   {
+    "timestamp": 1752537600,
+    "value": 11585775
+   },
+   {
+    "timestamp": 1752624000,
+    "value": 12002055
+   },
+   {
+    "timestamp": 1752710400,
+    "value": 12104363
+   },
+   {
+    "timestamp": 1752796800,
+    "value": 12892637
+   },
+   {
+    "timestamp": 1752883200,
+    "value": 12682551
+   },
+   {
+    "timestamp": 1752969600,
+    "value": 12461440
+   },
+   {
+    "timestamp": 1753056000,
+    "value": 13010689
+   },
+   {
+    "timestamp": 1753142400,
+    "value": 13452155
+   },
+   {
+    "timestamp": 1753228800,
+    "value": 13563041
+   },
+   {
+    "timestamp": 1753315200,
+    "value": 12576997
+   },
+   {
+    "timestamp": 1753401600,
+    "value": 12710435
+   },
+   {
+    "timestamp": 1753488000,
+    "value": 12826494
+   },
+   {
+    "timestamp": 1753574400,
+    "value": 12717246
+   },
+   {
+    "timestamp": 1753660800,
+    "value": 12941437
+   },
+   {
+    "timestamp": 1753747200,
+    "value": 12376495
+   },
+   {
+    "timestamp": 1753833600,
+    "value": 11905674
+   },
+   {
+    "timestamp": 1753920000,
+    "value": 11952440
+   },
+   {
+    "timestamp": 1754006400,
+    "value": 11527359
+   },
+   {
+    "timestamp": 1754092800,
+    "value": 10691672
+   },
+   {
+    "timestamp": 1754179200,
+    "value": 10849115
+   },
+   {
+    "timestamp": 1754265600,
+    "value": 11242882
+   },
+   {
+    "timestamp": 1754352000,
+    "value": 11469798
+   },
+   {
+    "timestamp": 1754438400,
+    "value": 10851306
+   },
+   {
+    "timestamp": 1754524800,
+    "value": 11409423
+   },
+   {
+    "timestamp": 1754611200,
+    "value": 11871874
+   },
+   {
+    "timestamp": 1754697600,
+    "value": 12568895
+   },
+   {
+    "timestamp": 1754784000,
+    "value": 12450742
+   },
+   {
+    "timestamp": 1754870400,
+    "value": 12784135
+   },
+   {
+    "timestamp": 1754956800,
+    "value": 12157652
+   },
+   {
+    "timestamp": 1755043200,
+    "value": 13006952
+   },
+   {
+    "timestamp": 1755129600,
+    "value": 13593422
+   },
+   {
+    "timestamp": 1755216000,
+    "value": 14905692
+   },
+   {
+    "timestamp": 1755302400,
+    "value": 17602849
+   },
+   {
+    "timestamp": 1755388800,
+    "value": 16658720
+   },
+   {
+    "timestamp": 1755475200,
+    "value": 17564995
+   },
+   {
+    "timestamp": 1755561600,
+    "value": 16771522
+   },
+   {
+    "timestamp": 1755648000,
+    "value": 14780137
+   },
+   {
+    "timestamp": 1755734400,
+    "value": 16493351
+   },
+   {
+    "timestamp": 1755820800,
+    "value": 15269535
+   },
+   {
+    "timestamp": 1755907200,
+    "value": 16609498
+   },
+   {
+    "timestamp": 1755993600,
+    "value": 16392310
+   },
+   {
+    "timestamp": 1756080000,
+    "value": 16285998
+   },
+   {
+    "timestamp": 1756166400,
+    "value": 15314522
+   },
+   {
+    "timestamp": 1756252800,
+    "value": 15964750
+   },
+   {
+    "timestamp": 1756339200,
+    "value": 15403860
+   },
+   {
+    "timestamp": 1756425600,
+    "value": 14795411
+   },
+   {
+    "timestamp": 1756512000,
+    "value": 14341358
+   },
+   {
+    "timestamp": 1756598400,
+    "value": 14111812
+   },
+   {
+    "timestamp": 1756684800,
+    "value": 14092773
+   },
+   {
+    "timestamp": 1756771200,
+    "value": 14091402
+   },
+   {
+    "timestamp": 1756857600,
+    "value": 14090787
+   },
+   {
+    "timestamp": 1756944000,
+    "value": 13631783
+   },
+   {
+    "timestamp": 1757030400,
+    "value": 13866170
+   },
+   {
+    "timestamp": 1757116800,
+    "value": 14084827
+   },
+   {
+    "timestamp": 1757203200,
+    "value": 13639229
+   },
+   {
+    "timestamp": 1757289600,
+    "value": 14790406
+   },
+   {
+    "timestamp": 1757376000,
+    "value": 14826194
+   },
+   {
+    "timestamp": 1757462400,
+    "value": 15202726
+   },
+   {
+    "timestamp": 1757548800,
+    "value": 15235591
+   },
+   {
+    "timestamp": 1757635200,
+    "value": 15124720
+   },
+   {
+    "timestamp": 1757721600,
+    "value": 15929438
+   },
+   {
+    "timestamp": 1757808000,
+    "value": 15809375
+   },
+   {
+    "timestamp": 1757894400,
+    "value": 15148208
+   },
+   {
+    "timestamp": 1757980800,
+    "value": 14707534
+   },
+   {
+    "timestamp": 1758067200,
+    "value": 15048096
+   },
+   {
+    "timestamp": 1758153600,
+    "value": 15270489
+   },
+   {
+    "timestamp": 1758240000,
+    "value": 15536174
+   },
+   {
+    "timestamp": 1758326400,
+    "value": 14960951
+   },
+   {
+    "timestamp": 1758412800,
+    "value": 15192597
+   },
+   {
+    "timestamp": 1758499200,
+    "value": 14884289
+   },
+   {
+    "timestamp": 1758585600,
+    "value": 14304320
+   },
+   {
+    "timestamp": 1758672000,
+    "value": 13852466
+   },
+   {
+    "timestamp": 1758758400,
+    "value": 13846536
+   },
+   {
+    "timestamp": 1758844800,
+    "value": 12718588
+   },
+   {
+    "timestamp": 1758931200,
+    "value": 13159662
+   },
+   {
+    "timestamp": 1759017600,
+    "value": 12937206
+   },
+   {
+    "timestamp": 1759104000,
+    "value": 13170979
+   },
+   {
+    "timestamp": 1759190400,
+    "value": 13284504
+   },
+   {
+    "timestamp": 1759276800,
+    "value": 13293537
+   },
+   {
+    "timestamp": 1759363200,
+    "value": 13869146
+   },
+   {
+    "timestamp": 1759449600,
+    "value": 13937756
+   },
+   {
+    "timestamp": 1759536000,
+    "value": 13896131
+   },
+   {
+    "timestamp": 1759622400,
+    "value": 13252016
+   },
+   {
+    "timestamp": 1759708800,
+    "value": 13312991
+   },
+   {
+    "timestamp": 1759795200,
+    "value": 13963127
+   },
+   {
+    "timestamp": 1759881600,
+    "value": 12854110
+   },
+   {
+    "timestamp": 1759968000,
+    "value": 13185739
+   },
+   {
+    "timestamp": 1760054400,
+    "value": 12882161
+   },
+   {
+    "timestamp": 1760140800,
+    "value": 10229284
+   },
+   {
+    "timestamp": 1760227200,
+    "value": 10080357
+   },
+   {
+    "timestamp": 1760313600,
+    "value": 11579235
+   },
+   {
+    "timestamp": 1760400000,
+    "value": 12176579
+   },
+   {
+    "timestamp": 1760486400,
+    "value": 11371718
+   },
+   {
+    "timestamp": 1760572800,
+    "value": 10523852
+   },
+   {
+    "timestamp": 1760659200,
+    "value": 10458736
+   },
+   {
+    "timestamp": 1760745600,
+    "value": 9993462
+   },
+   {
+    "timestamp": 1760832000,
+    "value": 10201140
+   },
+   {
+    "timestamp": 1760918400,
+    "value": 10603040
+   },
+   {
+    "timestamp": 1761004800,
+    "value": 10546159
+   },
+   {
+    "timestamp": 1761091200,
+    "value": 10054903
+   },
+   {
+    "timestamp": 1761177600,
+    "value": 9951558
+   },
+   {
+    "timestamp": 1761264000,
+    "value": 9968998
+   },
+   {
+    "timestamp": 1761350400,
+    "value": 10150364
+   },
+   {
+    "timestamp": 1761436800,
+    "value": 10160669
+   },
+   {
+    "timestamp": 1761523200,
+    "value": 10061404
+   },
+   {
+    "timestamp": 1761609600,
+    "value": 9880924
+   },
+   {
+    "timestamp": 1761696000,
+    "value": 9875384
+   },
+   {
+    "timestamp": 1761782400,
+    "value": 9685023
+   },
+   {
+    "timestamp": 1761868800,
+    "value": 8732302
+   },
+   {
+    "timestamp": 1761955200,
+    "value": 8062187
+   },
+   {
+    "timestamp": 1762041600,
+    "value": 8115928
+   },
+   {
+    "timestamp": 1762128000,
+    "value": 7781357
+   },
+   {
+    "timestamp": 1762214400,
+    "value": 6519419
+   },
+   {
+    "timestamp": 1762300800,
+    "value": 5847667
+   },
+   {
+    "timestamp": 1762387200,
+    "value": 6340697
+   },
+   {
+    "timestamp": 1762473600,
+    "value": 6173351
+   },
+   {
+    "timestamp": 1762560000,
+    "value": 6682028
+   },
+   {
+    "timestamp": 1762646400,
+    "value": 6517329
+   },
+   {
+    "timestamp": 1762732800,
+    "value": 6722248
+   },
+   {
+    "timestamp": 1762819200,
+    "value": 6980954
+   },
+   {
+    "timestamp": 1762905600,
+    "value": 6704286
+   },
+   {
+    "timestamp": 1762992000,
+    "value": 6909742
+   },
+   {
+    "timestamp": 1763078400,
+    "value": 6671135
+   },
+   {
+    "timestamp": 1763164800,
+    "value": 6095801
+   },
+   {
+    "timestamp": 1763251200,
+    "value": 5936558
+   },
+   {
+    "timestamp": 1763337600,
+    "value": 5706533
+   },
+   {
+    "timestamp": 1763424000,
+    "value": 5554225
+   },
+   {
+    "timestamp": 1763510400,
+    "value": 5335156
+   },
+   {
+    "timestamp": 1763596800,
+    "value": 5240321
+   },
+   {
+    "timestamp": 1763683200,
+    "value": 4840876
+   },
+   {
+    "timestamp": 1763769600,
+    "value": 4366894
+   },
+   {
+    "timestamp": 1763856000,
+    "value": 4392020
+   },
+   {
+    "timestamp": 1763942400,
+    "value": 4449342
+   },
+   {
+    "timestamp": 1764028800,
+    "value": 4500618
+   },
+   {
+    "timestamp": 1764115200,
+    "value": 4549504
+   },
+   {
+    "timestamp": 1764201600,
+    "value": 4822938
+   },
+   {
+    "timestamp": 1764288000,
+    "value": 4979365
+   },
+   {
+    "timestamp": 1764374400,
+    "value": 4705017
+   },
+   {
+    "timestamp": 1764460800,
+    "value": 4673636
+   },
+   {
+    "timestamp": 1764547200,
+    "value": 4472542
+   },
+   {
+    "timestamp": 1764633600,
+    "value": 4527794
+   },
+   {
+    "timestamp": 1764720000,
+    "value": 5478540
+   },
+   {
+    "timestamp": 1764806400,
+    "value": 5541349
+   },
+   {
+    "timestamp": 1764892800,
+    "value": 5472255
+   },
+   {
+    "timestamp": 1764979200,
+    "value": 5135326
+   },
+   {
+    "timestamp": 1765065600,
+    "value": 5096095
+   },
+   {
+    "timestamp": 1765152000,
+    "value": 5472378
+   },
+   {
+    "timestamp": 1765238400,
+    "value": 5570374
+   },
+   {
+    "timestamp": 1765324800,
+    "value": 5553879
+   },
+   {
+    "timestamp": 1765411200,
+    "value": 4309881
+   },
+   {
+    "timestamp": 1765497600,
+    "value": 3891223
+   },
+   {
+    "timestamp": 1765584000,
+    "value": 3897116
+   },
+   {
+    "timestamp": 1765670400,
+    "value": 3948764
+   },
+   {
+    "timestamp": 1765756800,
+    "value": 3947643
+   },
+   {
+    "timestamp": 1765843200,
+    "value": 3890679
+   },
+   {
+    "timestamp": 1765929600,
+    "value": 3708776
+   },
+   {
+    "timestamp": 1766016000,
+    "value": 3491326
+   },
+   {
+    "timestamp": 1766102400,
+    "value": 3356014
+   },
+   {
+    "timestamp": 1766188800,
+    "value": 3683091
+   },
+   {
+    "timestamp": 1766275200,
+    "value": 3277016
+   },
+   {
+    "timestamp": 1766361600,
+    "value": 3208444
+   },
+   {
+    "timestamp": 1766448000,
+    "value": 3372089
+   },
+   {
+    "timestamp": 1766534400,
+    "value": 3470276
+   },
+   {
+    "timestamp": 1766620800,
+    "value": 3567662
+   },
+   {
+    "timestamp": 1766707200,
+    "value": 3083676
+   },
+   {
+    "timestamp": 1766793600,
+    "value": 3354271
+   },
+   {
+    "timestamp": 1766880000,
+    "value": 3641274
+   },
+   {
+    "timestamp": 1766966400,
+    "value": 3588661
+   },
+   {
+    "timestamp": 1767052800,
+    "value": 3458032
+   },
+   {
+    "timestamp": 1767139200,
+    "value": 3423060
+   },
+   {
+    "timestamp": 1767225600,
+    "value": 3249594
+   },
+   {
+    "timestamp": 1767312000,
+    "value": 3315188
+   },
+   {
+    "timestamp": 1767398400,
+    "value": 3592883
+   },
+   {
+    "timestamp": 1767484800,
+    "value": 3590408
+   },
+   {
+    "timestamp": 1767571200,
+    "value": 3631483
+   },
+   {
+    "timestamp": 1767657600,
+    "value": 3838861
+   },
+   {
+    "timestamp": 1767744000,
+    "value": 3960890
+   },
+   {
+    "timestamp": 1767830400,
+    "value": 3799404
+   },
+   {
+    "timestamp": 1767916800,
+    "value": 3793993
+   },
+   {
+    "timestamp": 1768003200,
+    "value": 3935069
+   },
+   {
+    "timestamp": 1768089600,
+    "value": 3625007
+   },
+   {
+    "timestamp": 1768176000,
+    "value": 3624438
+   },
+   {
+    "timestamp": 1768262400,
+    "value": 3563891
+   },
+   {
+    "timestamp": 1768348800,
+    "value": 4012679
+   },
+   {
+    "timestamp": 1768435200,
+    "value": 3784283
+   },
+   {
+    "timestamp": 1768521600,
+    "value": 3589964
+   },
+   {
+    "timestamp": 1768608000,
+    "value": 3599861
+   },
+   {
+    "timestamp": 1768694400,
+    "value": 3554780
+   },
+   {
+    "timestamp": 1768780800,
+    "value": 3476282
+   },
+   {
+    "timestamp": 1768867200,
+    "value": 3296098
+   },
+   {
+    "timestamp": 1768953600,
+    "value": 3253322
+   },
+   {
+    "timestamp": 1769040000,
+    "value": 3310664
+   },
+   {
+    "timestamp": 1769126400,
+    "value": 3202026
+   },
+   {
+    "timestamp": 1769212800,
+    "value": 3218099
+   },
+   {
+    "timestamp": 1769299200,
+    "value": 3169871
+   },
+   {
+    "timestamp": 1769385600,
+    "value": 2923400
+   },
+   {
+    "timestamp": 1769472000,
+    "value": 2908598
+   },
+   {
+    "timestamp": 1769558400,
+    "value": 3033224
+   },
+   {
+    "timestamp": 1769644800,
+    "value": 2951694
+   },
+   {
+    "timestamp": 1769731200,
+    "value": 2731638
+   },
+   {
+    "timestamp": 1769817600,
+    "value": 2621376
+   },
+   {
+    "timestamp": 1769904000,
+    "value": 2439708
+   },
+   {
+    "timestamp": 1769990400,
+    "value": 2458413
+   },
+   {
+    "timestamp": 1770076800,
+    "value": 2626931
+   },
+   {
+    "timestamp": 1770163200,
+    "value": 2558117
+   },
+   {
+    "timestamp": 1770249600,
+    "value": 2444111
+   },
+   {
+    "timestamp": 1770336000,
+    "value": 2302546
+   },
+   {
+    "timestamp": 1770422400,
+    "value": 2530886
+   },
+   {
+    "timestamp": 1770508800,
+    "value": 2585157
+   },
+   {
+    "timestamp": 1770595200,
+    "value": 2637436
+   },
+   {
+    "timestamp": 1770681600,
+    "value": 2655250
+   },
+   {
+    "timestamp": 1770768000,
+    "value": 2582805
+   },
+   {
+    "timestamp": 1770854400,
+    "value": 2623080
+   },
+   {
+    "timestamp": 1770940800,
+    "value": 2693388
+   },
+   {
+    "timestamp": 1771027200,
+    "value": 2692552
+   },
+   {
+    "timestamp": 1771113600,
+    "value": 2861742
+   },
+   {
+    "timestamp": 1771200000,
+    "value": 2929503
+   },
+   {
+    "timestamp": 1771286400,
+    "value": 2947140
+   },
+   {
+    "timestamp": 1771372800,
+    "value": 2881241
+   },
+   {
+    "timestamp": 1771459200,
+    "value": 2844216
+   },
+   {
+    "timestamp": 1771545600,
+    "value": 2736311
+   },
+   {
+    "timestamp": 1771632000,
+    "value": 2771659
+   },
+   {
+    "timestamp": 1771718400,
+    "value": 2674223
+   },
+   {
+    "timestamp": 1771804800,
+    "value": 2501869
+   },
+   {
+    "timestamp": 1771891200,
+    "value": 2497726
+   },
+   {
+    "timestamp": 1771977600,
+    "value": 2434889
+   },
+   {
+    "timestamp": 1772064000,
+    "value": 2730155
+   },
+   {
+    "timestamp": 1772150400,
+    "value": 2645790
+   },
+   {
+    "timestamp": 1772236800,
+    "value": 2547499
+   },
+   {
+    "timestamp": 1772323200,
+    "value": 2586173
+   },
+   {
+    "timestamp": 1772409600,
+    "value": 2550173
+   },
+   {
+    "timestamp": 1772496000,
+    "value": 2594626
+   },
+   {
+    "timestamp": 1772582400,
+    "value": 2495677
+   },
+   {
+    "timestamp": 1772668800,
+    "value": 2606733
+   },
+   {
+    "timestamp": 1772755200,
+    "value": 2572873
+   },
+   {
+    "timestamp": 1772841600,
+    "value": 2446255
+   },
+   {
+    "timestamp": 1772928000,
+    "value": 2391689
+   },
+   {
+    "timestamp": 1773014400,
+    "value": 2369057
+   },
+   {
+    "timestamp": 1773100800,
+    "value": 2411566
+   },
+   {
+    "timestamp": 1773187200,
+    "value": 2459351
+   },
+   {
+    "timestamp": 1773273600,
+    "value": 2465372
+   },
+   {
+    "timestamp": 1773360000,
+    "value": 2487911
+   },
+   {
+    "timestamp": 1773446400,
+    "value": 2545233
+   },
+   {
+    "timestamp": 1773532800,
+    "value": 2616957
+   },
+   {
+    "timestamp": 1773619200,
+    "value": 2718254
+   },
+   {
+    "timestamp": 1773705600,
+    "value": 2803553
+   },
+   {
+    "timestamp": 1773792000,
+    "value": 2794649
+   },
+   {
+    "timestamp": 1773878400,
+    "value": 2598714
+   },
+   {
+    "timestamp": 1773964800,
+    "value": 2552664
+   },
+   {
+    "timestamp": 1774051200,
+    "value": 2545809
+   },
+   {
+    "timestamp": 1774137600,
+    "value": 2429560
+   },
+   {
+    "timestamp": 1774224000,
+    "value": 2283121
+   },
+   {
+    "timestamp": 1774310400,
+    "value": 2092556
+   },
+   {
+    "timestamp": 1774396800,
+    "value": 2333435
+   },
+   {
+    "timestamp": 1774483200,
+    "value": 2281997
+   },
+   {
+    "timestamp": 1774569600,
+    "value": 2066779
+   },
+   {
+    "timestamp": 1774656000,
+    "value": 1984610
+   },
+   {
+    "timestamp": 1774742400,
+    "value": 2111098
+   },
+   {
+    "timestamp": 1774828800,
+    "value": 2012378
+   },
+   {
+    "timestamp": 1774915200,
+    "value": 2061007
+   },
+   {
+    "timestamp": 1775001600,
+    "value": 2011005
+   },
+   {
+    "timestamp": 1775088000,
+    "value": 2030037
+   },
+   {
+    "timestamp": 1775174400,
+    "value": 1998317
+   },
+   {
+    "timestamp": 1775260800,
+    "value": 2049880
+   },
+   {
+    "timestamp": 1775347200,
+    "value": 1993728
+   },
+   {
+    "timestamp": 1775433600,
+    "value": 2009536
+   },
+   {
+    "timestamp": 1775520000,
+    "value": 1972092
+   },
+   {
+    "timestamp": 1775606400,
+    "value": 2086891
+   },
+   {
+    "timestamp": 1775692800,
+    "value": 1931736
+   },
+   {
+    "timestamp": 1775779200,
+    "value": 1915264
+   },
+   {
+    "timestamp": 1775865600,
+    "value": 1974630
+   },
+   {
+    "timestamp": 1775952000,
+    "value": 1942579
+   },
+   {
+    "timestamp": 1776038400,
+    "value": 1867006
+   },
+   {
+    "timestamp": 1776124800,
+    "value": 1938405
+   },
+   {
+    "timestamp": 1776211200,
+    "value": 1783789
+   },
+   {
+    "timestamp": 1776297600,
+    "value": 1849312
+   },
+   {
+    "timestamp": 1776384000,
+    "value": 2002167
+   },
+   {
+    "timestamp": 1776470400,
+    "value": 1987285
+   },
+   {
+    "timestamp": 1776556800,
+    "value": 1893861
+   },
+   {
+    "timestamp": 1776643200,
+    "value": 1791874
+   },
+   {
+    "timestamp": 1776729600,
+    "value": 2041763
+   },
+   {
+    "timestamp": 1776816000,
+    "value": 2023917
+   },
+   {
+    "timestamp": 1776902400,
+    "value": 2000948
+   },
+   {
+    "timestamp": 1776988800,
+    "value": 2035112
+   },
+   {
+    "timestamp": 1777075200,
+    "value": 2000548
+   },
+   {
+    "timestamp": 1777161600,
+    "value": 2023814
+   },
+   {
+    "timestamp": 1777248000,
+    "value": 1983749
+   },
+   {
+    "timestamp": 1777334400,
+    "value": 1879513
+   },
+   {
+    "timestamp": 1777420800,
+    "value": 1819691
+   },
+   {
+    "timestamp": 1777507200,
+    "value": 1820992
+   },
+   {
+    "timestamp": 1777593600,
+    "value": 1763079
+   },
+   {
+    "timestamp": 1777680000,
+    "value": 1838443
+   },
+   {
+    "timestamp": 1777766400,
+    "value": 1849872
+   },
+   {
+    "timestamp": 1777852800,
+    "value": 1843128
+   },
+   {
+    "timestamp": 1777939200,
+    "value": 1838407
+   },
+   {
+    "timestamp": 1778025600,
+    "value": 1876405
+   },
+   {
+    "timestamp": 1778112000,
+    "value": 1929761
+   },
+   {
+    "timestamp": 1778198400,
+    "value": 1879938
+   },
+   {
+    "timestamp": 1778284800,
+    "value": 1963741
+   },
+   {
+    "timestamp": 1778371200,
+    "value": 2073576
+   },
+   {
+    "timestamp": 1778457600,
+    "value": 2156357
+   },
+   {
+    "timestamp": 1778544000,
+    "value": 2106424
+   },
+   {
+    "timestamp": 1778630400,
+    "value": 2039686
+   },
+   {
+    "timestamp": 1778716800,
+    "value": 2002583
+   },
+   {
+    "timestamp": 1778803200,
+    "value": 2065304
+   },
+   {
+    "timestamp": 1778889600,
+    "value": 2000069
+   },
+   {
+    "timestamp": 1778976000,
+    "value": 1950174
+   },
+   {
+    "timestamp": 1779062400,
+    "value": 1875383
+   },
+   {
+    "timestamp": 1779148800,
+    "value": 1889857
+   },
+   {
+    "timestamp": 1779235200,
+    "value": 1859035
+   },
+   {
+    "timestamp": 1779321600,
+    "value": 1826594
+   },
+   {
+    "timestamp": 1779408000,
+    "value": 1863464
+   },
+   {
+    "timestamp": 1779494400,
+    "value": 1735003
+   },
+   {
+    "timestamp": 1779580800,
+    "value": 1779154
+   },
+   {
+    "timestamp": 1779667200,
+    "value": 1767654
+   },
+   {
+    "timestamp": 1779753600,
+    "value": 1764747
+   },
+   {
+    "timestamp": 1779840000,
+    "value": 1881350
+   },
+   {
+    "timestamp": 1779926400,
+    "value": 1942886
+   },
+   {
+    "timestamp": 1780012800,
+    "value": 0
+   },
+   {
+    "timestamp": 1780099200,
+    "value": 1967477
+   },
+   {
+    "timestamp": 1780185600,
+    "value": 1918701
+   },
+   {
+    "timestamp": 1780272000,
+    "value": 1861937
+   },
+   {
+    "timestamp": 1780358400,
+    "value": 1775584
+   },
+   {
+    "timestamp": 1780444800,
+    "value": 1674066
+   },
+   {
+    "timestamp": 1780531200,
+    "value": 1577337
+   },
+   {
+    "timestamp": 1780617600,
+    "value": 1045160
+   },
+   {
+    "timestamp": 1780704000,
+    "value": 1036559
+   },
+   {
+    "timestamp": 1780790400,
+    "value": 1199580
+   },
+   {
+    "timestamp": 1780876800,
+    "value": 1265011
+   },
+   {
+    "timestamp": 1780963200,
+    "value": 1364556
+   },
+   {
+    "timestamp": 1781049600,
+    "value": 1389499
+   },
+   {
+    "timestamp": 1781136000,
+    "value": 1383553
+   },
+   {
+    "timestamp": 1781222400,
+    "value": 1475427
+   },
+   {
+    "timestamp": 1781308800,
+    "value": 1492983
+   },
+   {
+    "timestamp": 1781395200,
+    "value": 1516266
+   },
+   {
+    "timestamp": 1781481600,
+    "value": 1578737
+   },
+   {
+    "timestamp": 1781568000,
+    "value": 1586907
+   },
+   {
+    "timestamp": 1781654400,
+    "value": 1483436
+   },
+   {
+    "timestamp": 1781740800,
+    "value": 1451719
+   },
+   {
+    "timestamp": 1781827200,
+    "value": 1420627
+   },
+   {
+    "timestamp": 1781913600,
+    "value": 1384025
+   },
+   {
+    "timestamp": 1782000000,
+    "value": 1410220
+   },
+   {
+    "timestamp": 1782086400,
+    "value": 1366095
+   },
+   {
+    "timestamp": 1782172800,
+    "value": 1384109
+   },
+   {
+    "timestamp": 1782259200,
+    "value": 1300430
+   },
+   {
+    "timestamp": 1782345600,
+    "value": 1212493
+   },
+   {
+    "timestamp": 1782432000,
+    "value": 1172065
+   },
+   {
+    "timestamp": 1782518400,
+    "value": 1254839
+   },
+   {
+    "timestamp": 1782604800,
+    "value": 1225137
+   },
+   {
+    "timestamp": 1782691200,
+    "value": 1201674
+   },
+   {
+    "timestamp": 1782777600,
+    "value": 1204508
+   },
+   {
+    "timestamp": 1782864000,
+    "value": 1191963
+   },
+   {
+    "timestamp": 1782950400,
+    "value": 1263137
+   },
+   {
+    "timestamp": 1783036800,
+    "value": 1316517
+   },
+   {
+    "timestamp": 1783123200,
+    "value": 1413025
+   },
+   {
+    "timestamp": 1783209600,
+    "value": 1479006
+   },
+   {
+    "timestamp": 1783296000,
+    "value": 1466695
+   },
+   {
+    "timestamp": 1783382400,
+    "value": 1383533
+   },
+   {
+    "timestamp": 1783468800,
+    "value": 1318643
+   },
+   {
+    "timestamp": 1783555200,
+    "value": 1161383
+   },
+   {
+    "timestamp": 1783641600,
+    "value": 1272412
+   },
+   {
+    "timestamp": 1783728000,
+    "value": 1280678
+   },
+   {
+    "timestamp": 1783814400,
+    "value": 1240967
+   },
+   {
+    "timestamp": 1783900800,
+    "value": 1242982
+   },
+   {
+    "timestamp": 1783987200,
+    "value": 1210608
+   },
+   {
+    "timestamp": 1784073600,
+    "value": 1298032
+   },
+   {
+    "timestamp": 1784160000,
+    "value": 1342093
+   },
+   {
+    "timestamp": 1784246400,
+    "value": 1311361
+   },
+   {
+    "timestamp": 1784332800,
+    "value": 1353710
+   },
+   {
+    "timestamp": 1784419200,
+    "value": 1350055
+   },
+   {
+    "timestamp": 1784505600,
+    "value": 1293988
+   },
+   {
+    "timestamp": 1784592000,
+    "value": 1107419
+   },
+   {
+    "timestamp": 1784678400,
+    "value": 1193166
+   },
+   {
+    "timestamp": 1784764800,
+    "value": 1110705
+   },
+   {
+    "timestamp": 1784851200,
+    "value": 1064813
+   },
+   {
+    "timestamp": 1784937600,
+    "value": 957044
+   },
+   {
+    "timestamp": 1785024000,
+    "value": 957288
+   },
+   {
+    "timestamp": 1785110400,
+    "value": 976606
+   },
+   {
+    "timestamp": 1785196800,
+    "value": 927658
+   },
+   {
+    "timestamp": 1785283200,
+    "value": 938922
+   },
+   {
+    "timestamp": 1785369600,
+    "value": 963581
+   },
+   {
+    "timestamp": 1785456000,
+    "value": 1050220
+   },
+   {
+    "timestamp": 1785542400,
+    "value": 1064835
+   },
+   {
+    "timestamp": 1785628800,
+    "value": 1092246
+   },
+   {
+    "timestamp": 1785715200,
+    "value": 1203642
+   },
+   {
+    "timestamp": 1785801600,
+    "value": 1184608
+   },
+   {
+    "timestamp": 1785888000,
+    "value": 1172159
+   },
+   {
+    "timestamp": 1785974400,
+    "value": 1180881
+   },
+   {
+    "timestamp": 1786060800,
+    "value": 1143370
+   },
+   {
+    "timestamp": 1786147200,
+    "value": 1146203
+   },
+   {
+    "timestamp": 1786233600,
+    "value": 1135821
+   },
+   {
+    "timestamp": 1786320000,
+    "value": 1098423
+   },
+   {
+    "timestamp": 1786406400,
+    "value": 1061188
+   },
+   {
+    "timestamp": 1786492800,
+    "value": 1014262
+   },
+   {
+    "timestamp": 1786579200,
+    "value": 1005177
+   },
+   {
+    "timestamp": 1786665600,
+    "value": 1023288
+   },
+   {
+    "timestamp": 1786752000,
+    "value": 991467
+   },
+   {
+    "timestamp": 1786838400,
+    "value": 975862
+   },
+   {
+    "timestamp": 1786924800,
+    "value": 977738
+   },
+   {
+    "timestamp": 1787011200,
+    "value": 976841
+   },
+   {
+    "timestamp": 1787097600,
+    "value": 1006173
+   },
+   {
+    "timestamp": 1787184000,
+    "value": 1143569
+   },
+   {
+    "timestamp": 1787270400,
+    "value": 1231574
+   },
+   {
+    "timestamp": 1787356800,
+    "value": 1321837
+   },
+   {
+    "timestamp": 1787443200,
+    "value": 1279264
+   },
+   {
+    "timestamp": 1787529600,
+    "value": 1270790
+   },
+   {
+    "timestamp": 1787616000,
+    "value": 1239523
+   },
+   {
+    "timestamp": 1787702400,
+    "value": 1185573
+   },
+   {
+    "timestamp": 1787788800,
+    "value": 1215177
+   },
+   {
+    "timestamp": 1787875200,
+    "value": 1214576
+   },
+   {
+    "timestamp": 1787961600,
+    "value": 1159046
+   },
+   {
+    "timestamp": 1788048000,
+    "value": 1169077
+   },
+   {
+    "timestamp": 1788134400,
+    "value": 1117628
+   },
+   {
+    "timestamp": 1788220800,
+    "value": 1162438
+   },
+   {
+    "timestamp": 1788307200,
+    "value": 1160607
+   },
+   {
+    "timestamp": 1788393600,
+    "value": 1208777
+   },
+   {
+    "timestamp": 1788480000,
+    "value": 1263905
+   },
+   {
+    "timestamp": 1788566400,
+    "value": 1192684
+   },
+   {
+    "timestamp": 1788652800,
+    "value": 1252269
+   },
+   {
+    "timestamp": 1788739200,
+    "value": 1267332
+   },
+   {
+    "timestamp": 1788825600,
+    "value": 1206702
+   },
+   {
+    "timestamp": 1788912000,
+    "value": 1199634
+   },
+   {
+    "timestamp": 1788998400,
+    "value": 1147341
+   },
+   {
+    "timestamp": 1789084800,
+    "value": 1125282
+   },
+   {
+    "timestamp": 1789171200,
+    "value": 1134116
+   },
+   {
+    "timestamp": 1789257600,
+    "value": 1149445
+   },
+   {
+    "timestamp": 1789344000,
+    "value": 1136924
+   },
+   {
+    "timestamp": 1789430400,
+    "value": 953365
+   },
+   {
+    "timestamp": 1789516800,
+    "value": 988029
+   },
+   {
+    "timestamp": 1789603200,
+    "value": 1031608
+   },
+   {
+    "timestamp": 1789689600,
+    "value": 1057300
+   },
+   {
+    "timestamp": 1789776000,
+    "value": 1172901
+   },
+   {
+    "timestamp": 1789862400,
+    "value": 1135882
+   },
+   {
+    "timestamp": 1789948800,
+    "value": 1125198
+   },
+   {
+    "timestamp": 1790035200,
+    "value": 1348586
+   },
+   {
+    "timestamp": 1790121600,
+    "value": 1448607
+   },
+   {
+    "timestamp": 1790208000,
+    "value": 1357186
+   },
+   {
+    "timestamp": 1790294400,
+    "value": 1527084
+   },
+   {
+    "timestamp": 1790380800,
+    "value": 1555790
+   },
+   {
+    "timestamp": 1790467200,
+    "value": 1523773
+   },
+   {
+    "timestamp": 1790553600,
+    "value": 1471088
+   },
+   {
+    "timestamp": 1790640000,
+    "value": 1416485
+   },
+   {
+    "timestamp": 1790726400,
+    "value": 1378920
+   },
+   {
+    "timestamp": 1790812800,
+    "value": 1353330
+   },
+   {
+    "timestamp": 1790899200,
+    "value": 1336579
+   },
+   {
+    "timestamp": 1790985600,
+    "value": 1533178
+   },
+   {
+    "timestamp": 1791072000,
+    "value": 1492792
+   },
+   {
+    "timestamp": 1791158400,
+    "value": 1574401
+   },
+   {
+    "timestamp": 1791244800,
+    "value": 1668333
+   },
+   {
+    "timestamp": 1791331200,
+    "value": 1674960
+   },
+   {
+    "timestamp": 1791417600,
+    "value": 1567568
+   },
+   {
+    "timestamp": 1791504000,
+    "value": 1376176
+   },
+   {
+    "timestamp": 1791590400,
+    "value": 1468758
+   },
+   {
+    "timestamp": 1791676800,
+    "value": 1449515
+   },
+   {
+    "timestamp": 1791763200,
+    "value": 1438982
+   },
+   {
+    "timestamp": 1791849600,
+    "value": 1383404
+   },
+   {
+    "timestamp": 1791936000,
+    "value": 1441154
+   },
+   {
+    "timestamp": 1792022400,
+    "value": 1401410
+   },
+   {
+    "timestamp": 1792108800,
+    "value": 1401732
+   },
+   {
+    "timestamp": 1792195200,
+    "value": 1323036
+   },
+   {
+    "timestamp": 1792281600,
+    "value": 1295488
+   },
+   {
+    "timestamp": 1792368000,
+    "value": 1301431
+   },
+   {
+    "timestamp": 1792454400,
+    "value": 1406596
+   },
+   {
+    "timestamp": 1792540800,
+    "value": 1456944
+   },
+   {
+    "timestamp": 1792627200,
+    "value": 1452534
+   },
+   {
+    "timestamp": 1792713600,
+    "value": 1336568
+   },
+   {
+    "timestamp": 1792800000,
+    "value": 1338839
+   },
+   {
+    "timestamp": 1792886400,
+    "value": 1340582
+   },
+   {
+    "timestamp": 1792972800,
+    "value": 1344408
+   },
+   {
+    "timestamp": 1793059200,
+    "value": 1412098
+   },
+   {
+    "timestamp": 1793145600,
+    "value": 1201214
+   },
+   {
+    "timestamp": 1793232000,
+    "value": 1205201
+   },
+   {
+    "timestamp": 1793318400,
+    "value": 1038852
+   },
+   {
+    "timestamp": 1793404800,
+    "value": 1110804
+   },
+   {
+    "timestamp": 1793491200,
+    "value": 1101651
+   },
+   {
+    "timestamp": 1793577600,
+    "value": 1094351
+   },
+   {
+    "timestamp": 1793664000,
+    "value": 1070646
+   },
+   {
+    "timestamp": 1793750400,
+    "value": 1049885
+   },
+   {
+    "timestamp": 1793836800,
+    "value": 1058967
+   },
+   {
+    "timestamp": 1793923200,
+    "value": 964019
+   },
+   {
+    "timestamp": 1794009600,
+    "value": 960225
+   },
+   {
+    "timestamp": 1794096000,
+    "value": 939746
+   },
+   {
+    "timestamp": 1794182400,
+    "value": 946797
+   },
+   {
+    "timestamp": 1794268800,
+    "value": 931449
+   },
+   {
+    "timestamp": 1794355200,
+    "value": 937765
+   },
+   {
+    "timestamp": 1794441600,
+    "value": 960240
+   },
+   {
+    "timestamp": 1794528000,
+    "value": 913898
+   },
+   {
+    "timestamp": 1794614400,
+    "value": 857485
+   },
+   {
+    "timestamp": 1794700800,
+    "value": 726854
+   },
+   {
+    "timestamp": 1794787200,
+    "value": 841438
+   },
+   {
+    "timestamp": 1794873600,
+    "value": 821685
+   },
+   {
+    "timestamp": 1794960000,
+    "value": 887295
+   },
+   {
+    "timestamp": 1795046400,
+    "value": 883476
+   },
+   {
+    "timestamp": 1795132800,
+    "value": 909131
+   },
+   {
+    "timestamp": 1795219200,
+    "value": 902102
+   },
+   {
+    "timestamp": 1795305600,
+    "value": 904295
+   },
+   {
+    "timestamp": 1795392000,
+    "value": 927158
+   },
+   {
+    "timestamp": 1795478400,
+    "value": 946361
+   },
+   {
+    "timestamp": 1795564800,
+    "value": 947031
+   },
+   {
+    "timestamp": 1795651200,
+    "value": 973272
+   },
+   {
+    "timestamp": 1795737600,
+    "value": 995989
+   },
+   {
+    "timestamp": 1795824000,
+    "value": 967289
+   },
+   {
+    "timestamp": 1795910400,
+    "value": 946499
+   },
+   {
+    "timestamp": 1795996800,
+    "value": 937166
+   },
+   {
+    "timestamp": 1796083200,
+    "value": 933239
+   },
+   {
+    "timestamp": 1796169600,
+    "value": 952235
+   },
+   {
+    "timestamp": 1796256000,
+    "value": 924009
+   },
+   {
+    "timestamp": 1796342400,
+    "value": 1041212
+   },
+   {
+    "timestamp": 1796428800,
+    "value": 921701
+   },
+   {
+    "timestamp": 1796515200,
+    "value": 921844
+   },
+   {
+    "timestamp": 1796601600,
+    "value": 967312
+   },
+   {
+    "timestamp": 1796688000,
+    "value": 946712
+   },
+   {
+    "timestamp": 1796774400,
+    "value": 952408
+   },
+   {
+    "timestamp": 1796860800,
+    "value": 1033112
+   },
+   {
+    "timestamp": 1796947200,
+    "value": 1088342
+   },
+   {
+    "timestamp": 1797033600,
+    "value": 1094016
+   },
+   {
+    "timestamp": 1797120000,
+    "value": 1049957
+   },
+   {
+    "timestamp": 1797206400,
+    "value": 1080382
+   },
+   {
+    "timestamp": 1797292800,
+    "value": 995680
+   },
+   {
+    "timestamp": 1797379200,
+    "value": 1067805
+   },
+   {
+    "timestamp": 1797465600,
+    "value": 1056822
+   },
+   {
+    "timestamp": 1797552000,
+    "value": 1133228
+   },
+   {
+    "timestamp": 1797638400,
+    "value": 1187364
+   },
+   {
+    "timestamp": 1797696503,
+    "value": 1229945
+   }
+  ]
+ },
+ "status": "ok"
+}

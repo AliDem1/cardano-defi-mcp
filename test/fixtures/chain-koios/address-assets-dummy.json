@@ -1,0 +1,15 @@
+{
+ "source": "live",
+ "method": "POST",
+ "url": "/api/v1/address_assets",
+ "request": {
+  "address": "addr1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9m6rh"
+ },
+ "recordedAt": "2026-12-19T17:53:45.763Z",
+ "response": {
+  "__truncated": false,
+  "totalItems": 0,
+  "items": []
+ },
+ "status": "ok"
+}

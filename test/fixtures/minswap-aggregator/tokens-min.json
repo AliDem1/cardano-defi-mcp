@@ -1,0 +1,45 @@
+{
+ "source": "live",
+ "method": "POST",
+ "url": "/tokens",
+ "request": {
+  "query": "MIN"
+ },
+ "recordedAt": "2026-12-19T17:53:17.262Z",
+ "response": {
+  "tokens": [
+   {
+    "token_id": "29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c64d494e",
+    "logo": "https://static.minswap.org/coin-logo/3cc3603603362473a85d1c39f71968a5afe387bb45c6d51a791fa2bb632bde6f.png",
+    "ticker": "MIN",
+    "is_verified": true,
+    "price_by_ada": 0.018551452890901057,
+    "price_by_usd": 0.00245992265333348,
+    "project_name": "Minswap",
+    "decimals": 6
+   },
+   {
+    "token_id": "29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c64d494e74",
+    "logo": "https://static.minswap.org/coin-logo/deee0e944d44de29a04a69b17b5c4c1d31d4d49f3c18a978a180027ff0e3993a.png",
+    "ticker": "MINt",
+    "is_verified": true,
+    "price_by_ada": 0.0007545397338727784,
+    "price_by_usd": 0.00010005196871153042,
+    "project_name": "Minswap MINt",
+    "decimals": 6
+   },
+   {
+    "token_id": "af65a4734e8a22f43128913567566d2dde30d3b3298306d6317570f60014df104d494e20496e7465726e",
+    "logo": "https://static.minswap.org/coin-logo/1c1fb79f6e067f206b147ba7c9d40d023611666c237fc13a161aadbb18c10c17.png",
+    "ticker": "Minswap Intern",
+    "is_verified": true,
+    "price_by_ada": 0,
+    "price_by_usd": 0,
+    "project_name": "Minswap Intern",
+    "decimals": 6
+   }
+  ],
+  "search_after": []
+ },
+ "status": "ok"
+}

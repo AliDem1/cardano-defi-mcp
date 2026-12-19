@@ -1,0 +1,106 @@
+{
+ "post": {
+  "summary": "Search and filter token information with pagination",
+  "description": "Search for tokens with optional filtering and pagination support. Results can be filtered\nto only show verified tokens, specific token IDs, or tokens matching a search query.\n",
+  "requestBody": {
+   "required": true,
+   "content": {
+    "application/json": {
+     "schema": {
+      "type": "object",
+      "required": [
+       "query",
+       "only_verified"
+      ],
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "Search query string to match against:\n- Token name (e.g., \"Minswap\")\n- Token ticker (e.g., \"MIN\")\n- Policy ID\nEmpty string returns all tokens (subject to other filters)\n",
+        "example": "min"
+       },
+       "only_verified": {
+        "type": "boolean",
+        "description": "When true, returns only tokens verified by Minswap\n- true: Only verified tokens\n- false: All tokens including unverified ones\n",
+        "example": true
+       },
+       "assets": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Optional list of specific token_ids to fetch (at most 100)\nFormat: Array of \"<policyId><tokenName>\" strings\nExample: [\"29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c64d494e\"]\n",
+        "maxItems": 100,
+        "example": [
+         "29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c64d494e"
+        ]
+       },
+       "search_after": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Pagination cursor from previous response\nEach page holds up to 20 tokens\n"
+       }
+      }
+     }
+    }
+   }
+  },
+  "responses": {
+   "200": {
+    "description": "Token search results with pagination information",
+    "content": {
+     "application/json": {
+      "schema": {
+       "type": "object",
+       "properties": {
+        "tokens": {
+         "type": "array",
+         "description": "Array of tokens matching the search criteria.\nMay be empty if no tokens match or all are filtered out.\n",
+         "items": {
+          "$ref": "#/components/schemas/Asset"
+         }
+        },
+        "search_after": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "Pagination cursor for the next page\nEmpty when there are no more results\n"
+        }
+       }
+      }
+     }
+    }
+   },
+   "400": {
+    "description": "Invalid request body",
+    "content": {
+     "application/json": {
+      "schema": {
+       "type": "object",
+       "properties": {
+        "statusCode": {
+         "type": "number",
+         "example": 400
+        },
+        "code": {
+         "type": "string",
+         "example": ""
+        },
+        "error": {
+         "type": "string",
+         "example": "Bad Request"
+        },
+        "message": {
+         "type": "string",
+         "example": "only_verified is required"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

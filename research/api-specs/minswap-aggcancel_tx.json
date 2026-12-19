@@ -1,0 +1,63 @@
+{
+ "post": {
+  "summary": "Build transaction to cancel pending orders",
+  "description": "Builds an unsigned transaction that cancels pending swap orders.\nThis is useful when:\n- A swap transaction is stuck or pending\n- You want to reclaim tokens from an unfilled order\n- You want to cancel multiple orders at once\n\nSupports cancelling orders across multiple DEX protocols\nCan cancel up to 6 orders in a single transaction\n",
+  "requestBody": {
+   "required": true,
+   "content": {
+    "application/json": {
+     "schema": {
+      "type": "object",
+      "properties": {
+       "sender": {
+        "type": "string",
+        "description": "Cardano wallet address that:\n- Originally created the orders\n- Will receive refunded tokens\n\nMust be in bech32 format\nExample: \"addr1...\"\n"
+       },
+       "orders": {
+        "type": "array",
+        "description": "List of orders to cancel\nEach order must belong to the sender\nOrders are processed in the given order\n",
+        "minItems": 1,
+        "maxItems": 6,
+        "items": {
+         "type": "object",
+         "description": "Individual order cancellation details",
+         "properties": {
+          "tx_in": {
+           "type": "string",
+           "description": "Transaction input pointer (TxHash#Index) for the order\nFormat: \"<transaction_hash>#<output_index>\"\nExample: \"1abc...#0\"\n"
+          }
+         },
+         "required": [
+          "tx_in"
+         ]
+        }
+       }
+      },
+      "required": [
+       "sender",
+       "orders"
+      ]
+     }
+    }
+   }
+  },
+  "responses": {
+   "200": {
+    "description": "Successfully built unsigned cancellation transaction\nThe returned CBOR can be signed by the sender's wallet\n",
+    "content": {
+     "application/json": {
+      "schema": {
+       "type": "object",
+       "properties": {
+        "cbor": {
+         "type": "string",
+         "description": "Unsigned transaction in CBOR format\nThis can be:\n1. Signed using the sender's wallet\n2. Submitted to /finalize-and-submit-tx with witness data\n\nExample: \"84a400...\" (hex-encoded CBOR)\n"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

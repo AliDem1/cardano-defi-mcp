@@ -1,0 +1,117 @@
+{
+ "source": "live",
+ "method": "GET",
+ "url": "/v1/pools/f5808c2c990d86da54bfc97d89cee6efa20cd8461616359478d96b4ce74c52975908a612d5ce68327040d449aae99f8b463bb6de046a1b23c5713169/volume/timeseries",
+ "request": {
+  "poolId": "f5808c2c990d86da54bfc97d89cee6efa20cd8461616359478d96b4ce74c52975908a612d5ce68327040d449aae99f8b463bb6de046a1b23c5713169",
+  "period": "1d"
+ },
+ "recordedAt": "2026-12-19T17:53:15.363Z",
+ "response": {
+  "__truncated": false,
+  "totalItems": 25,
+  "items": [
+   {
+    "value": 59066,
+    "timestamp": 1797613200000
+   },
+   {
+    "value": 78196,
+    "timestamp": 1797616800000
+   },
+   {
+    "value": 73054,
+    "timestamp": 1797620400000
+   },
+   {
+    "value": 34061,
+    "timestamp": 1797624000000
+   },
+   {
+    "value": 44594,
+    "timestamp": 1797627600000
+   },
+   {
+    "value": 73824,
+    "timestamp": 1797631200000
+   },
+   {
+    "value": 22927,
+    "timestamp": 1797634800000
+   },
+   {
+    "value": 177438,
+    "timestamp": 1797638400000
+   },
+   {
+    "value": 121092,
+    "timestamp": 1797642000000
+   },
+   {
+    "value": 59461,
+    "timestamp": 1797645600000
+   },
+   {
+    "value": 49150,
+    "timestamp": 1797649200000
+   },
+   {
+    "value": 82138,
+    "timestamp": 1797652800000
+   },
+   {
+    "value": 178812,
+    "timestamp": 1797656400000
+   },
+   {
+    "value": 168663,
+    "timestamp": 1797660000000
+   },
+   {
+    "value": 70426,
+    "timestamp": 1797663600000
+   },
+   {
+    "value": 107736,
+    "timestamp": 1797667200000
+   },
+   {
+    "value": 47396,
+    "timestamp": 1797670800000
+   },
+   {
+    "value": 64259,
+    "timestamp": 1797674400000
+   },
+   {
+    "value": 43775,
+    "timestamp": 1797678000000
+   },
+   {
+    "value": 44680,
+    "timestamp": 1797681600000
+   },
+   {
+    "value": 99261,
+    "timestamp": 1797685200000
+   },
+   {
+    "value": 23291,
+    "timestamp": 1797688800000
+   },
+   {
+    "value": 93398,
+    "timestamp": 1797692400000
+   },
+   {
+    "value": 98592,
+    "timestamp": 1797696000000
+   },
+   {
+    "value": 28665,
+    "timestamp": 1797699600000
+   }
+  ]
+ },
+ "status": "ok"
+}

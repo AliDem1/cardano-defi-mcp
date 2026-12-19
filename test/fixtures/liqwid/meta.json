@@ -1,0 +1,15 @@
+{
+ "source": "live",
+ "method": "POST",
+ "url": "graphql",
+ "request": "{ meta { apiVersion network } }",
+ "recordedAt": "2026-12-19T17:53:19.326Z",
+ "response": {
+  "id": "liqwid",
+  "ok": true,
+  "lastCheck": "2026-12-19T17:53:20.096Z",
+  "version": "18.17.2",
+  "detail": "MAINNET"
+ },
+ "status": "ok"
+}

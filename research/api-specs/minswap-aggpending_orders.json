@@ -1,0 +1,105 @@
+{
+ "get": {
+  "summary": "Get list of pending swap orders for a wallet",
+  "description": "Retrieves all pending swap orders for a given wallet address across different DEX protocols.\nThis endpoint is useful for:\n- Finding orders that need to be cancelled\n- Tracking pending transactions\n\nOrders remain pending until they are either:\n- Filled (swap completed)\n- Cancelled (using /cancel-tx)\n- Expired (if the DEX protocol supports expiration)\n",
+  "parameters": [
+   {
+    "name": "owner_address",
+    "in": "query",
+    "required": true,
+    "schema": {
+     "type": "string"
+    },
+    "description": "Cardano wallet address to query pending orders for\nMust be in bech32 format\nExample: \"addr1...\"\n"
+   },
+   {
+    "name": "amount_in_decimal",
+    "in": "query",
+    "required": false,
+    "schema": {
+     "type": "boolean"
+    },
+    "description": "If true, all token amounts are returned as decimal strings (e.g., \"1.5\" ADA),\nnot the smallest unit (e.g., \"1500000\" lovelace). If false or omitted, amounts are in smallest unit.\n"
+   }
+  ],
+  "responses": {
+   "200": {
+    "description": "Successfully retrieved pending orders\nReturns an empty array if no pending orders exist\n",
+    "content": {
+     "application/json": {
+      "schema": {
+       "type": "object",
+       "properties": {
+        "orders": {
+         "type": "array",
+         "description": "List of pending orders for the wallet\n",
+         "items": {
+          "type": "object",
+          "properties": {
+           "owner_address": {
+            "type": "string",
+            "description": "Wallet address that created the order"
+           },
+           "protocol": {
+            "$ref": "#/components/schemas/Protocol",
+            "description": "DEX protocol where the order was placed"
+           },
+           "token_in": {
+            "$ref": "#/components/schemas/Asset",
+            "description": "Token being sold in this order"
+           },
+           "token_out": {
+            "$ref": "#/components/schemas/Asset",
+            "description": "Token being bought in this order"
+           },
+           "amount_in": {
+            "type": "string",
+            "description": "Amount of input token committed to the order\nExamples:\n- \"1.5\" (with amount_in_decimal=true) means 1.5 ADA \n- \"1000000\" (with amount_in_decimal=false) means 1 ADA\n"
+           },
+           "min_amount_out": {
+            "type": "string",
+            "description": "Minimum amount of output token to receive\nExamples:\n- \"1.5\" (with amount_in_decimal=true) means 1.5 ADA \n- \"1000000\" (with amount_in_decimal=false) means 1 ADA\n"
+           },
+           "created_at": {
+            "type": "number",
+            "description": "Unix timestamp (ms) when the order was created"
+           },
+           "tx_in": {
+            "type": "string",
+            "description": "Transaction input pointer (TxHash#Index) for the order"
+           },
+           "dex_fee": {
+            "type": "string",
+            "description": "DEX protocol fee amount\nExamples:\n- \"1.5\" (with amount_in_decimal=true) means 1.5 ADA \n- \"1000000\" (with amount_in_decimal=false) means 1 ADA\n"
+           },
+           "deposit": {
+            "type": "string",
+            "description": "Required ADA deposit amount\nExamples:\n- \"1.5\" (with amount_in_decimal=true) means 1.5 ADA \n- \"1000000\" (with amount_in_decimal=false) means 1 ADA\n"
+           }
+          },
+          "required": [
+           "owner_address",
+           "protocol",
+           "token_in",
+           "token_out",
+           "amount_in",
+           "min_amount_out",
+           "created_at",
+           "tx_in",
+           "dex_fee",
+           "deposit"
+          ]
+         }
+        },
+        "amount_in_decimal": {
+         "type": "boolean",
+         "description": "Whether amount_in_decimal is enabled or not"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

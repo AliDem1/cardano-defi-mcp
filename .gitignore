@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Environment & secrets — never commit
+.env
+.env.*
+!.env.example
+*.key
+*.skey
+secrets/
+
+# Logs & audit output
+*.log
+audit/
+
+# Test & coverage
+coverage/
+.nyc_output/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Local data stores (job DB, caches)
+*.sqlite
+*.sqlite3
+cache/

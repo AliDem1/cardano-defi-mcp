@@ -1,0 +1,407 @@
+{
+ "source": "live",
+ "method": "POST",
+ "url": "graphql",
+ "request": "adapter.rates()",
+ "recordedAt": "2026-12-19T17:53:20.366Z",
+ "response": {
+  "__truncated": true,
+  "totalItems": 70,
+  "items": [
+   {
+    "protocol": "liqwid",
+    "poolId": "Ada",
+    "asset": "",
+    "assetSymbol": "ADA",
+    "type": "supply",
+    "value": 0.005780099820586332,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": [],
+    "meta": {
+     "usdPrice": 0.13354,
+     "exchangeRate": 0.02111947212907292,
+     "receiptAsset": "a04ce7a52545e5e33c2867e148898d9e667a69602285f6a1298f9d68"
+    }
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "Ada",
+    "asset": "",
+    "assetSymbol": "ADA",
+    "type": "borrow",
+    "value": 0.00723460907,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": []
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "AGIX",
+    "asset": "f43a62fdc3965df486de8a0d32fe800963589c41b38946602a0dc535",
+    "assetSymbol": "AGIX",
+    "type": "supply",
+    "value": 0,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": [
+     "delisting"
+    ],
+    "meta": {
+     "usdPrice": 0.284781,
+     "exchangeRate": 0.020045208472044617,
+     "receiptAsset": "d753e0d193680fe32710379d3a1ec48087ce94f3831505b922c2894b"
+    }
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "AGIX",
+    "asset": "f43a62fdc3965df486de8a0d32fe800963589c41b38946602a0dc535",
+    "assetSymbol": "AGIX",
+    "type": "borrow",
+    "value": 0.0003,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": [
+     "delisting"
+    ]
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "BTC",
+    "asset": "25c5de5f5b286073c593edfd77b48abc7a48e5a4f3d4cd9d428ff935",
+    "assetSymbol": "wanBTC",
+    "type": "supply",
+    "value": 2.27314e-7,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": [
+     "delisting"
+    ],
+    "meta": {
+     "usdPrice": 47186,
+     "exchangeRate": 0.020743288419018673,
+     "receiptAsset": "f72166e9fac8297aeb553c19ffab14f51ae271c2cb26783ba289a3a5"
+    }
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "BTC",
+    "asset": "25c5de5f5b286073c593edfd77b48abc7a48e5a4f3d4cd9d428ff935",
+    "assetSymbol": "wanBTC",
+    "type": "borrow",
+    "value": 0.000009889265,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": [
+     "delisting"
+    ]
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "COPI",
+    "asset": "b6a7467ea1deb012808ef4e87b5ff371e85f7142d7b356a40d9b42a0",
+    "assetSymbol": "COPI",
+    "type": "supply",
+    "value": 0,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": [
+     "delisting"
+    ],
+    "meta": {
+     "usdPrice": 0.008970268734830833,
+     "exchangeRate": 0.02001559625806117,
+     "receiptAsset": "dd55119962ca550cdd4219999b9e6d25fc9128f96c7dcb5e485286eb"
+    }
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "COPI",
+    "asset": "b6a7467ea1deb012808ef4e87b5ff371e85f7142d7b356a40d9b42a0",
+    "assetSymbol": "COPI",
+    "type": "borrow",
+    "value": 0,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": [
+     "delisting"
+    ]
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "DAI",
+    "asset": "25c5de5f5b286073c593edfd77b48abc7a48e5a4f3d4cd9d428ff935",
+    "assetSymbol": "wanDAI",
+    "type": "supply",
+    "value": 5.89757e-7,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": [
+     "delisting"
+    ],
+    "meta": {
+     "usdPrice": 1,
+     "exchangeRate": 0.026383089182403337,
+     "receiptAsset": "8996bb07509defe0be6f0c39845a736b266c85a70d87ebfb66454a78"
+    }
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "DAI",
+    "asset": "25c5de5f5b286073c593edfd77b48abc7a48e5a4f3d4cd9d428ff935",
+    "assetSymbol": "wanDAI",
+    "type": "borrow",
+    "value": 0.000504377514,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": [
+     "delisting"
+    ]
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "DJED",
+    "asset": "8db269c3ec630e06ae29f74bc39edd1f87c819f1056206e879a1cd61",
+    "assetSymbol": "DJED",
+    "type": "supply",
+    "value": 0.009407473319,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": [
+     "delisting"
+    ],
+    "meta": {
+     "usdPrice": 0.98761,
+     "exchangeRate": 0.0335179473316249,
+     "receiptAsset": "6df63e2fdde8b2c3b3396265b0cc824aa4fb999396b1c154280f6b0c"
+    }
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "DJED",
+    "asset": "8db269c3ec630e06ae29f74bc39edd1f87c819f1056206e879a1cd61",
+    "assetSymbol": "DJED",
+    "type": "borrow",
+    "value": 0.01207891185,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": [
+     "delisting"
+    ]
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "ERG",
+    "asset": "04b95368393c821f180deee8229fbd941baaf9bd748ebcdbf7adbb14",
+    "assetSymbol": "rsERG",
+    "type": "supply",
+    "value": 4.3999999999999997e-11,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": [],
+    "meta": {
+     "usdPrice": 0.14635,
+     "exchangeRate": 0.020112460525791215,
+     "receiptAsset": "b122b2fc62557df9c3fd0b5c62a4b2c970a0d711560e0a8dd7b264f3"
+    }
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "ERG",
+    "asset": "04b95368393c821f180deee8229fbd941baaf9bd748ebcdbf7adbb14",
+    "assetSymbol": "rsERG",
+    "type": "borrow",
+    "value": 1.36836e-7,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": []
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "ETH",
+    "asset": "25c5de5f5b286073c593edfd77b48abc7a48e5a4f3d4cd9d428ff935",
+    "assetSymbol": "wanETH",
+    "type": "supply",
+    "value": 0.004219626162,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": [
+     "delisting"
+    ],
+    "meta": {
+     "usdPrice": 1562.1,
+     "exchangeRate": 0.021080758176786632,
+     "receiptAsset": "5f42994532b04f9f5bd4141c69364c5b7d33c85036146ee321799702"
+    }
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "ETH",
+    "asset": "25c5de5f5b286073c593edfd77b48abc7a48e5a4f3d4cd9d428ff935",
+    "assetSymbol": "wanETH",
+    "type": "borrow",
+    "value": 0.005274532702,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": [
+     "delisting"
+    ]
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "EURC",
+    "asset": "25c5de5f5b286073c593edfd77b48abc7a48e5a4f3d4cd9d428ff935",
+    "assetSymbol": "wanEURC",
+    "type": "supply",
+    "value": 0,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": [
+     "delisting"
+    ],
+    "meta": {
+     "usdPrice": 1.0665,
+     "exchangeRate": 0.020407819758655348,
+     "receiptAsset": "85fa65407b5321fa0e2ef9a3ec98e12a00c35871d7a620be3132003c"
+    }
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "EURC",
+    "asset": "25c5de5f5b286073c593edfd77b48abc7a48e5a4f3d4cd9d428ff935",
+    "assetSymbol": "wanEURC",
+    "type": "borrow",
+    "value": 0.0005,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": [
+     "delisting"
+    ]
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "IAG",
+    "asset": "5d16cc1a177b5d9ba9cfa9793b07e60f1fb70fea1f8aef064415d114",
+    "assetSymbol": "IAG",
+    "type": "supply",
+    "value": 3.7326e-8,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": [],
+    "meta": {
+     "usdPrice": 0.024072,
+     "exchangeRate": 0.019844358291490394,
+     "receiptAsset": "f60b7232837203d335cd77494d25c1cc0b218b9a8f3459730c521d13"
+    }
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "IAG",
+    "asset": "5d16cc1a177b5d9ba9cfa9793b07e60f1fb70fea1f8aef064415d114",
+    "assetSymbol": "IAG",
+    "type": "borrow",
+    "value": 0.000004006752,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": []
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "IUSD",
+    "asset": "f66d78b4a3cb3d37afa0ec36461e51ecbde00f26c8f0a68f94b69880",
+    "assetSymbol": "iUSD",
+    "type": "supply",
+    "value": 0.001549191613,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": [],
+    "meta": {
+     "usdPrice": 0.98477,
+     "exchangeRate": 0.02749050610093413,
+     "receiptAsset": "d15c36d6dec655677acb3318294f116ce01d8d9def3cc54cdd78909b"
+    }
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "IUSD",
+    "asset": "f66d78b4a3cb3d37afa0ec36461e51ecbde00f26c8f0a68f94b69880",
+    "assetSymbol": "iUSD",
+    "type": "borrow",
+    "value": 0.002597221738,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": []
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "LQ",
+    "asset": "da8c30857834c6ae7203935b89278c532b3995245295456f993e1d24",
+    "assetSymbol": "LQ",
+    "type": "supply",
+    "value": 0,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": [],
+    "meta": {
+     "usdPrice": 0.045133,
+     "exchangeRate": 0.02000000004158146,
+     "receiptAsset": "3883e3e6a24e092d4c14e757fa8ef5c887853060def087d6cf5603f5"
+    }
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "LQ",
+    "asset": "da8c30857834c6ae7203935b89278c532b3995245295456f993e1d24",
+    "assetSymbol": "LQ",
+    "type": "borrow",
+    "value": 0,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": []
+   },
+   {
+    "protocol": "liqwid",
+    "poolId": "MIN",
+    "asset": "29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c6",
+    "assetSymbol": "MIN",
+    "type": "supply",
+    "value": 0.000135367315,
+    "convention": "apr",
+    "source": "protocol-api",
+    "asOf": "2026-12-19T17:53:20.636Z",
+    "flags": [],
+    "meta": {
+     "usdPrice": 0.0024765,
+     "exchangeRate": 0.018662623920841427,
+     "receiptAsset": "a4430a085f45bca6399bec6bd7514eb8c2fce1ed75c7554739cfc32b"
+    }
+   }
+  ]
+ },
+ "status": "ok"
+}

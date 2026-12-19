@@ -1,0 +1,34 @@
+{
+ "source": "live",
+ "method": "GET",
+ "url": "/v1/assets/0691b2fecca1ac4f53cb6dfb00b7013e561d1f34403b957cbb5af1fa4e49474854/price/candlestick",
+ "request": {
+  "assetId": "0691b2fecca1ac4f53cb6dfb00b7013e561d1f34403b957cbb5af1fa4e49474854",
+  "interval": "1h",
+  "limit": 2
+ },
+ "recordedAt": "2026-12-19T17:53:13.679Z",
+ "response": {
+  "__truncated": false,
+  "totalItems": 2,
+  "items": [
+   {
+    "open": 0.28502756721793576,
+    "high": 0.2969742631020326,
+    "low": 0.28125397246575345,
+    "close": 0.2899858192767654,
+    "volume": 189052,
+    "timestamp": 1797696000000
+   },
+   {
+    "open": 0.2899858192767654,
+    "high": 0.29566341292807946,
+    "low": 0.28644849789198124,
+    "close": 0.2871470224511084,
+    "volume": 82893,
+    "timestamp": 1797699600000
+   }
+  ]
+ },
+ "status": "ok"
+}

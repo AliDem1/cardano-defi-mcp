@@ -1,0 +1,21 @@
+{
+ "source": "live",
+ "method": "POST",
+ "url": "/api/depositLiquidity",
+ "request": {
+  "request": {
+   "poolId": "11c4d519326f161c4436130b0e210d0575b0310f1d383d33fd1f8d5aa42917cc:0",
+   "address": "addr1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9m6rh",
+   "amount": 1000000
+  }
+ },
+ "note": "proves amount is required; dummy address rejected by parser",
+ "recordedAt": "2026-12-19T17:53:35.793Z",
+ "response": {
+  "httpStatus": 500,
+  "body": {
+   "error": "AddressStructure.FromBech32\n└─ Transformation process failure\n   └─ AddressStructure.FromBytes\n      └─ Encoded side transformation failure\n         └─ { Uint8ArrayFromSelf | filter } | { Uint8ArrayFromSelf | filter }\n            ├─ 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 Must be exactly 57 bytes, got 28\n            └─ 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 Must be exactly 29 bytes, got 28"
+  }
+ },
+ "status": "ok"
+}

@@ -1,0 +1,18 @@
+{
+ "source": "live",
+ "method": "GET",
+ "url": "/wallet?address=addr1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9m6rh",
+ "request": {
+  "address": "addr1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9m6rh"
+ },
+ "recordedAt": "2026-12-19T17:53:18.156Z",
+ "status": "error",
+ "error": {
+  "code": "UPSTREAM_ERROR",
+  "message": "minswap-aggregator: HTTP 400 on GET https://agg-api.minswap.org/aggregator/wallet?address=addr1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9m6rh",
+  "details": {
+   "status": 400,
+   "body": "{\"error\":\"InvalidClientInputError\",\"message\":\"Invalid address\",\"details\":{\"field\":\"address\"}}"
+  }
+ }
+}

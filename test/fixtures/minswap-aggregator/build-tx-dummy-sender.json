@@ -1,0 +1,20 @@
+{
+ "source": "live",
+ "method": "POST",
+ "url": "/build-tx",
+ "request": {
+  "sender": "addr1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9m6rh",
+  "note": "error-path probe: dummy sender owns no UTxOs; NOTHING is submitted"
+ },
+ "note": "expect graceful failure — recording error shape for adapter error-mapping",
+ "recordedAt": "2026-12-19T17:53:17.882Z",
+ "status": "error",
+ "error": {
+  "code": "UPSTREAM_ERROR",
+  "message": "minswap-aggregator: HTTP 400 on POST https://agg-api.minswap.org/aggregator/build-tx",
+  "details": {
+   "status": 400,
+   "body": "{\"error\":\"InvalidClientInputError\",\"message\":\"Invalid sender\",\"details\":{\"field\":\"sender\"}}"
+  }
+ }
+}

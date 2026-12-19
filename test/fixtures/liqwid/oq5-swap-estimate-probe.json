@@ -1,0 +1,27 @@
+{
+ "source": "live",
+ "method": "POST",
+ "url": "graphql",
+ "request": "{ swap { estimate { __typename } } }",
+ "recordedAt": "2026-12-19T17:53:23.171Z",
+ "response": {
+  "httpStatus": 200,
+  "body": {
+   "errors": [
+    {
+     "message": "Field \"estimate\" argument \"estimateInput\" of type \"EstimateSwapAggregatorInput!\" is required, but it was not provided.",
+     "locations": [
+      {
+       "line": 1,
+       "column": 10
+      }
+     ],
+     "extensions": {
+      "code": "GRAPHQL_VALIDATION_FAILED"
+     }
+    }
+   ]
+  }
+ },
+ "status": "ok"
+}

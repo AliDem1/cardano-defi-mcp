@@ -1,0 +1,27 @@
+{
+ "source": "live",
+ "method": "POST",
+ "url": "graphql",
+ "request": "{ swap { dexes } }",
+ "recordedAt": "2026-12-19T16:23:57.126Z",
+ "response": {
+  "httpStatus": 200,
+  "body": {
+   "errors": [
+    {
+     "message": "Field \"dexes\" of type \"SwapAggregatorDexes!\" must have a selection of subfields. [Suggestion hidden]",
+     "locations": [
+      {
+       "line": 1,
+       "column": 10
+      }
+     ],
+     "extensions": {
+      "code": "GRAPHQL_VALIDATION_FAILED"
+     }
+    }
+   ]
+  }
+ },
+ "status": "ok"
+}

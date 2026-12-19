@@ -1,0 +1,57 @@
+{
+ "source": "live",
+ "method": "GET",
+ "url": "/v1/pools/f5808c2c990d86da54bfc97d89cee6efa20cd8461616359478d96b4ce74c52975908a612d5ce68327040d449aae99f8b463bb6de046a1b23c5713169/metrics",
+ "request": {
+  "poolId": "f5808c2c990d86da54bfc97d89cee6efa20cd8461616359478d96b4ce74c52975908a612d5ce68327040d449aae99f8b463bb6de046a1b23c5713169"
+ },
+ "recordedAt": "2026-12-19T17:53:14.843Z",
+ "response": {
+  "lp_asset": {
+   "currency_symbol": "f5808c2c990d86da54bfc97d89cee6efa20cd8461616359478d96b4c",
+   "token_name": "e74c52975908a612d5ce68327040d449aae99f8b463bb6de046a1b23c5713169",
+   "is_verified": true
+  },
+  "type": "MinswapV2",
+  "asset_a": {
+   "currency_symbol": "",
+   "token_name": "",
+   "is_verified": true,
+   "metadata": {
+    "name": "Cardano",
+    "ticker": "ADA",
+    "decimals": 6,
+    "logo": "https://static.minswap.org/coin-logo/fff556bd223f42e3a5ef6e01462086d949651fcd351342fbca4550cf7e375795.png"
+   }
+  },
+  "asset_b": {
+   "currency_symbol": "0691b2fecca1ac4f53cb6dfb00b7013e561d1f34403b957cbb5af1fa",
+   "token_name": "4e49474854",
+   "is_verified": true,
+   "metadata": {
+    "name": "NIGHT",
+    "url": "https://midnight.network",
+    "ticker": "NIGHT",
+    "decimals": 6,
+    "description": "NIGHT is Midnight’s utility token whose main function is to generate DUST, the resource used to execute transactions on the Midnight network. It is intended that NIGHT will also be used for block production rewards, ecosystem growth incentives, and on-chain governance in relation to the Midnight network. One unit of NIGHT is further divided into one million subunits called STARs.",
+    "logo": "https://static.minswap.org/coin-logo/ea81e6c835cd8f40dcdf079b25e7f1a43b56c9c0f1551ebe6331849954d7c292.png"
+   }
+  },
+  "trading_fee_tier": [
+   0.3,
+   0.3
+  ],
+  "trading_fee_apr": 29.5,
+  "liquidity": 4812961973467,
+  "liquidity_a": 5242585.321228,
+  "liquidity_b": 18136479.679569,
+  "volume_24h": 252770,
+  "volume_7d": 1712942,
+  "liquidity_currency": 1390334,
+  "liquidity_a_currency": 695167,
+  "liquidity_b_currency": 695167,
+  "trading_fee_24h": 758.31,
+  "trading_fee_7d": 5139
+ },
+ "status": "ok"
+}

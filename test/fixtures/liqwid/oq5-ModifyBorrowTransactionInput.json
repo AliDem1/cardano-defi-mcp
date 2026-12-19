@@ -1,0 +1,46 @@
+{
+ "source": "live",
+ "method": "POST",
+ "url": "graphql",
+ "request": "__type(ModifyBorrowTransactionInput) inputFields",
+ "recordedAt": "2026-12-19T17:53:22.116Z",
+ "response": {
+  "httpStatus": 200,
+  "body": {
+   "data": {
+    "__type": {
+     "inputFields": [
+      {
+       "name": "txId"
+      },
+      {
+       "name": "address"
+      },
+      {
+       "name": "changeAddress"
+      },
+      {
+       "name": "otherAddresses"
+      },
+      {
+       "name": "amount"
+      },
+      {
+       "name": "collaterals"
+      },
+      {
+       "name": "redeemCollateral"
+      },
+      {
+       "name": "utxos"
+      },
+      {
+       "name": "loanPrincipalAndCollateralDeltasDestination"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "status": "ok"
+}

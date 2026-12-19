@@ -1,0 +1,15 @@
+{
+ "source": "live",
+ "method": "POST",
+ "url": "/api/depositLiquidity",
+ "request": {},
+ "note": "LOG L3 quirk: 500 not 400 on invalid input",
+ "recordedAt": "2026-12-19T17:53:32.704Z",
+ "response": {
+  "httpStatus": 500,
+  "body": {
+   "error": "Cannot read properties of undefined (reading 'poolId')"
+  }
+ },
+ "status": "ok"
+}

@@ -1,0 +1,177 @@
+# Research Log — Verification Record
+
+All verification performed **2026-12-19** (Asia/Dubai) against live endpoints, npm registry, and GitHub.
+Provenance markers: **[LIVE]** = successful live call/registry fetch today · **[DOC]** = official documentation · **[X]** = failed/dead/unreachable.
+
+Commands are reproducible with `curl`; artifacts saved under `research/`.
+
+## A. Market data
+
+| # | Target | Method | Result | Artifact |
+|---|--------|--------|--------|----------|
+| A1 | DefiLlama chain TVL | `GET https://api.llama.fi/chains` **[LIVE]** | Cardano chain TVL **$37,102,740** | — |
+| A2 | DefiLlama protocols | `GET https://api.llama.fi/protocols` **[LIVE]** | 85 protocols with Cardano TVL. Top DeFi (ex-CEX/bridge): Minswap $10.4M, SundaeSwap V2+V3+V4 $6.3M, Dano $4.2M, Djed $2.7M, Indigo $2.7M, Surf $2.4M, FluidTokens $2.1M, Strike $1.5M, Liqwid $1.3M, Splash $1.3M, WingRiders $0.64M | — |
+| A3 | CoinGecko free price | `GET https://api.coingecko.com/api/v3/simple/price?ids=cardano&vs_currencies=usd` **[LIVE]** | `{"cardano":{"usd":0.133234}}` — no key required | — |
+
+## B. Minswap
+
+| # | Target | Method | Result | Artifact |
+|---|--------|--------|--------|----------|
+| B1 | Metrics API | `GET https://api-mainnet-prod.minswap.org/v1/assets?limit=1` **[LIVE]** | 200, no auth | — |
+| B2 | Aggregator `/estimate` | `POST https://agg-api.minswap.org/aggregator/estimate` (1.5 ADA→MIN, slippage 0.5, multi-hop) **[LIVE]** | 200. Routed via VyFinance pool; returned `amount_out`, `min_amount_out`, `paths[]`, `aggregator_fee`. ⚠️ Fee fields for tiny quote look inconsistent (`total_dex_fee` > input) — verify units with Minswap (OQ-1) | — |
+| B3 | Aggregator `/ada-price` | `GET .../ada-price?currency=usd` **[LIVE]** | `{"currency":"usd","value":{"change_24h":4.87,"price":0.133}}` — `currency` param required | — |
+| B4 | Aggregator `/tokens` | `POST .../tokens {"query":"MIN","only_verified":true}` **[LIVE]** | 200, token list with `token_id`, prices, decimals | — |
+| B5 | Aggregator OpenAPI | `GET https://raw.githubusercontent.com/minswap/docs/refs/heads/master/openapi/api.yaml` **[LIVE]** | 43,207 bytes. 8 endpoints. **No securitySchemes** (open). Rate limit 100 req/s per IP. Server: production only | `research/api-specs/minswap-aggregator-openapi.yaml` + `minswap-agg*.json` (per-endpoint) |
+| B6 | SDK freshness | npm + GitHub API **[LIVE/REG]** | `@minswap/sdk` 0.5.0 published 2026-03-21; repo last push 2026-03-22; 61★; deps include stale `@spacebudz/lucid` fork | — |
+
+## C. Liqwid
+
+| # | Target | Method | Result | Artifact |
+|---|--------|--------|--------|----------|
+| C1 | Root introspection | `POST https://v2.api.liqwid.finance/graphql` `__schema` query **[LIVE]** | Query roots: `currencyExchangeRate, analytics, meta, liqwid, agora, realfi, historical, lq, swap`. Mutations: `submitTransaction`, `mergeWitnessesAndSubmitTx` | `research/api-specs/liqwid-schema-introspection.json` |
+| C2 | Deep introspection | full `__Type`/fragment query **[X]** | Server rejects nested type introspection ("Cannot query field type on __Type") and hides suggestions | `research/api-specs/liqwid-full-schema.json` (error payload) |
+| C3 | Error-driven probing | bogus-field queries + regex type extraction **[LIVE]** | Full route map (see C4) | `research/api-specs/liqwid-probe-output.txt` |
+| C4 | Route map | via C3 **[LIVE]** | `liqwid.data`: proofOfStakeApy, asset, assets, market, markets, loans, supply, borrow, liquidity, interpolatedDeposits · `liqwid.transactions`: supply, withdraw (documented; CBOR builders) · `liqwid.calculations` · **`swap` (SwapAggregatorRequests): estimate, build, notify, cancel, orders, tokens, tokensMetadata, dexes** · `agora`: data, transactions (undocumented) · `realfi`: data, transactions (undocumented) · `historical`: transactions, yieldEarned, transactionMarketState, transactionMarketParams, transactionOracle · `lq`: totalSupply, circulatingSupply, treasury, staked, price, currencySymbol · `analytics`: overview, markets, marketParamsHistory, marketHistory, fees · `meta`: apiVersion, network · `currencyExchangeRate`: source, target, value, timestamp | — |
+| C5 | Live markets query | documented `GetBasicMarket` (perPage 2) **[LIVE]** | 35 markets; ADA supplyAPY 0.578%, borrowAPY 0.723%, price $0.13334; response includes `__responseCacheId` | — |
+| C6 | Preview env | docs **[DOC]** | `https://v2.api.preview.liqwid.dev/graphql` (testnet) ✓ | — |
+
+## D. Surf (Flow Lending)
+
+| # | Target | Method | Result | Artifact |
+|---|--------|--------|--------|----------|
+| D1 | OpenAPI | `GET https://surflending.org/api/openapi` **[LIVE]** | "Flow Lending V1 API" v1.1.0. 6 read endpoints + 8 action builders (all return CBOR) | `research/api-specs/surf-openapi.json` |
+| D2 | Live read | `GET https://surflending.org/api/getPoolIds` **[LIVE]** | 200, pool outRefs returned | — |
+| D3 | V2 status | `https://v2.surflending.org/developers` **[DOC]** | V2 contracts in Aiken (open-sourcing pending); team explicitly invites aggregator/bot integrations via Discord ticket | — |
+
+## E. FluidTokens
+
+| # | Target | Method | Result | Artifact |
+|---|--------|--------|--------|----------|
+| E1 | Auth check | `GET https://api.fluidtokens.com/providers/token-pairs-info` (no key) **[LIVE]** | **401** — `x-api-key` required, as documented | — |
+| E2 | API surface | `https://api.fluidtokens.com/docs` (OAS 3.1) **[DOC]** | Market data, positions-summary, liquidity by lender address, pool lifecycle (new/borrow/cancel/modify). Access by email: fluidtokens@gmail.com | — |
+
+## F. Indigo
+
+| # | Target | Method | Result | Artifact |
+|---|--------|--------|--------|----------|
+| F1 | Published OpenAPI | `GET https://analytics.indigoprotocol.io/api/docs/v1` **[LIVE]** | Spec exists (19 paths) but declares server `/api/v1` — **stale** | `research/api-specs/indigo-openapi.json`, `research/raw/indigo-openapi-raw.txt` |
+| F2 | `/api/v1/assets` | **[X]** | 404 "route not found" — v1 retired | — |
+| F3 | `/api/assets` | **[LIVE]** | 200 — on-chain iAsset data (hash, slot, version v3, mcr, oracle NFTs…) | — |
+| F4 | `/api/v3/{loans,liquidations,assets,analytics/tvl}` | **[LIVE]** | All 200 — versioned paths are the live API | — |
+| F5 | `/api/aprs`, `/api/liquidations` (unversioned) | **[X]** | 404 — versioned paths required for these | — |
+| F6 | indigo-mcp source | raw GitHub fetch **[LIVE]** | `indexer-client.ts`: base `https://analytics.indigoprotocol.io/api`, `normalizeIndexerUrl()` strips trailing version, documents v1 retirement; `.env.example`: `INDEXER_URL`, Blockfrost key, optional **x402 payments via `https://mcp.openmm.io`** (USDC on Base, EVM payer key — Cardano keys never involved); deps: libsodium (local encryption), undici | `research/raw/indigo-mcp-indexer-client.ts`, `indigo-mcp-sdk-config.ts`, `indigo-mcp-.env.example` |
+| F7 | SDK config | **[LIVE]** | `https://config.indigoprotocol.io/mainnet/mainnet-system-params-v3-0-1.json` | — |
+| F8 | Official MCPs | npm + GitHub **[REG]** | `@indigoprotocol/indigo-mcp` 0.5.1 (2026-11-30, repo push 2026-12-14, 69 tools, write tools return unsigned CBOR, Pyth 280s deadline quirk); `@indigoprotocol/cardano-mcp` 1.0.12 (2026-11-29, push 2026-12-15, 6 wallet tools, `SEED_PHRASE` env — anti-pattern) | — |
+
+## G. Dano (Danogo CLMM)
+
+| # | Target | Method | Result | Artifact |
+|---|--------|--------|--------|----------|
+| G1 | SDK | npm `danogo-clmm` 0.1.6 (2026-04-13); repo push 2026-09-10, 0★, 1 open issue, branch `init-sdk` **[REG]** | `calculateSwapOut` / `submitSwap`, multi-pool routing, `stakingOutRef` needed for first ADA-pool swap per epoch; Kupo+Ogmios provider; examples use mnemonic (⚠️); preprod+mainnet | — |
+| G2 | Dependency mismatch | npm registry **[LIVE]** | README requires `@evolution-sdk/evolution@0.32.2` — **version does not exist** (latest 0.8.0; 63 versions checked) ⚠️ (OQ-9) | — |
+| G3 | Aggregator coverage | Minswap agg enum **[DOC]** | `DanogoCLMMV1` routable via Minswap Aggregator API | — |
+
+## H. Other DEXes / aggregators
+
+| # | Target | Method | Result | Artifact |
+|---|--------|--------|--------|----------|
+| H1 | DexHunter docs | docs.dexhunter.io + partner gitbook **[DOC]** | 15+ DEXes; `X-Partner-Id` auth; self-serve partner signup (app.dexhunter.io/partners → wallet connect → fee % → `partnerCode`); revenue share; build→signTx→`/swap/sign`→submitTx flow; limit orders + DCA; base `https://api-us.dexhunterv3.app` | — |
+| H2 | MuesliSwap API | `GET https://api.muesliswap.com/list` **[X]** | HTTP 000 — unreachable at test time. Docs exist ("incomplete list, subject to change"). Covered via aggregators anyway | — |
+| H3 | WingRiders SDK | GitHub org `wingriders` repo list **[LIVE]** | **No public DEX SDK.** Infra repos: `cab` (@wingriders/cab v2.1.7 app library), `ows-core` (OWS mirror), `dex-serializer`, `dex-blockfrost-adapter` (2023), `dex-v2-contracts` (Haskell). WingRiders/V2/StableV2 all covered by aggregators | — |
+| H4 | Sundae SDK | npm + GitHub **[REG]** | `@sundaeswap/core` 3.8.0 (**2026-12-12, fresh**), `@sundaeswap/yield-farming` 4.0.0, `@sundaeswap/gummiworm` 2.0.16; on `@blaze-cardano/sdk` 0.3.3 + `data` 0.6.11 (2026-10-14); repo push 2026-12-12; Blaze repo push 2026-12-17 | — |
+| H5 | Nexus (GeroWallet) | docs + pricing pages **[DOC]** | Add-ons: Market Data $19 (11 DEXes), Wallet Analytics $15 (FIFO P&L), Transaction Builder $19 (unsigned CBOR, non-custodial), MCP $19 (25+ tools), Tax $49; bundles $19/$19/$29; base $9–$499/mo; networks mainnet/preprod/preview; DEX aggregator: Minswap, WingRiders, Splash, SaturnSwap; OpenAPI `/v3/api-docs`; SDK `@adlabs/nexus` 0.2.0 | — |
+
+## I. Signing / wallet / agent patterns
+
+| # | Target | Method | Result | Artifact |
+|---|--------|--------|--------|----------|
+| I1 | Cardano portal doctrine | developers.cardano.org AI-agents curriculum (updated 2026-09-22) **[DOC]** | "The agent proposes and you sign" — unsigned tx + CIP-30 review boundary; treat any fund-moving server as custodial | — |
+| I2 | CIP-30 | cips.cardano.org/cips/cip30 **[DOC]** | `signTx(tx, partialSign?)` → witness set only; keys never leave device; merge via `Transaction.addVKeyWitnessesHex` | — |
+| I3 | OWS (Open Wallet Standard) | npm + README **[LIVE]** | `@open-wallet-standard/core` 1.4.5 (2026-11-12); **Cardano supported**: Ed25519-BIP32/CIP-1852, `addr1…`, payment `m/1852'/1815'/0'/0/0`, stake `…/0'/2/0`; local encrypted key custody, wipe-after-use; **pre-signing policy engine** (chain allowlists, expiry, custom executables); SDK+CLI+Python; MIT; docs.openwallet.sh | — |
+| I4 | CAB | wingriders/cab README **[LIVE]** | @wingriders/cab v2.1.7 — "Cardano Application Backend": wallet mgmt, CIP-30 connector, Plutus V1/V2 tx planning, UTxO selection; browser+Node | — |
+| I5 | ODATANO pattern | odatano.dev/docs/mcp + npm **[DOC/REG]** | `@odatano/core-mcp` 0.9.0 (2026-12-06): builds return `{id, unsignedTxCbor, fee}`; signing-request handoff → human/CIP-30 signs → verify → submit; "no operator rights"; `@odatano/defi` 0.6.0 = protocol constants + datum decoders (useful lib) | — |
+| I6 | Indigo cardano-mcp signing | README **[DOC]** | `SEED_PHRASE` env + local Lucid Evolution signing — works but custodial pattern; **do not copy**; libsodium used for local encryption | — |
+
+## J. Data / events / oracles
+
+| # | Target | Method | Result | Artifact |
+|---|--------|--------|--------|----------|
+| J1 | DefiLlama API docs | api-docs.defillama.com + llms.txt **[DOC]** | Free (no key): `/protocols`, `/protocol/{slug}`, `/tvl/{p}`, `/v2/historicalChainTvl/{chain}`. **Free yield endpoints `/pools`, `/chart/{pool}` shut down 2026-11-13** → paid `/yields/v1/*`. Pro $300/mo. Official MCP: defillama.com/mcp, 23 tools, requires API plan | — |
+| J2 | AlphaGrowth MCP | repo README **[LIVE]** | Endpoint `https://alphagrowth.io/mcp` (Streamable HTTP, **no auth, free**); **37 read-only tools** (TVL, fees, revenue, DEX volumes, **DeFi yield pools/APYs**, unlocks, treasuries); registry id `io.alphagrowth/data` | — |
+| J3 | cardano.delivery | docs + llms.txt **[LIVE/DOC]** | Free mainnet webhooks. **MCP endpoint `https://cardano.delivery/mcp`** (Streamable HTTP, no auth; tools: create_webhook, poll_events, get_webhook_status, deactivate_webhook). Ephemeral agent webhooks: no account, ≤24h expiry, inbox-poll mode, 5/hr per IP. Permanent: free account, 5 webhooks, API keys. 12 event types (transaction, block, delegation, epoch, proposal, vote, pool, withdrawal, mint, script, drep, account). HMAC-SHA256 `Delivery-Signature: t=…,v1=HMAC(secret,"${t}.${body}")`; 10s timeout; dedupe by `id`. Mainnet only | — |
+| J4 | Yaci Store MCP | store.yaci.xyz docs **[DOC]** | Self-hosted Java indexer v3-beta `mcp-server` module (off by default, unauthenticated `/mcp` — localhost only); analytics SQL (read-only DuckDB) + Cardano utilities; mainnet/preprod/preview/devnet; MIT | — |
+| J5 | Pyth Pro (Cardano) | docs.pyth.network **[DOC]** | Consumer integration: `pyth-lazer-cardano` Aiken lib + Pyth websocket subscription + zero-withdrawal from Pyth withdraw script (on-chain consumption; Indigo uses it) | — |
+| J6 | MCP spec latest | modelcontextprotocol.io/specification/latest **[DOC]** | **Revision 2026-07-28**. JSON-RPC 2.0, stateless, capability negotiation. Server primitives: tools/resources/prompts; client: roots/sampling/elicitation. Extensions: **Tasks** (async long-running ops), Skills, MCP Apps. Security: annotations untrusted unless trusted server; explicit user consent required before tool invocation | — |
+| J7 | MCP TypeScript SDK | GitHub + npm **[REG]** | **v2 line**: `@modelcontextprotocol/server` + `@modelcontextprotocol/client` **2.6.0** (2026-12-17), implements 2026-07-28 spec; `McpServer` + `server.registerTool(name, {description, inputSchema}, handler)`; Standard Schema (Zod v4/Valibot/ArkType); stdio + Streamable HTTP; middleware pkgs (node/express/fastify/hono); Node/Bun/Deno; Apache-2.0. v1 `@modelcontextprotocol/sdk` 1.32.3 legacy (fixes ≥6 months post-v2) | — |
+| J8 | Evolution SDK | npm + GitHub **[REG]** | `@evolution-sdk/evolution` 0.8.0 (2026-10-28), repo **IntersectMBO/evolution-sdk** (IOG official). `lucid-evolution` npm = 404 (renamed). CIP-30 pattern: `Client.make(mainnet).withCip30(walletApi)` | — |
+| J9 | Mesh SDK | npm + GitHub **[REG]** | `@meshsdk/core` 2.0.1 (2026-12-06); MeshJS/mesh push 2026-12-15, 272★; TxBuilder, BrowserWallet/MeshWallet, providers (Blockfrost/Koios/Maestro/Nexus/Ogmios/UTxO-RPC), **TxEmulator** (Scalus-based offline sim), multi-tx plans | — |
+| J10 | Scalus | npm **[REG]** | `scalus` 1.5.0 (2026-11-04) — Plutus V1–V3 emulator, ledger rules + cost models; provider for MeshJS & Evolution | — |
+| J11 | Koios REST | `GET https://api.koios.rest/api/v1/tip` **[LIVE]** | 200 — chain tip returned (epoch 674, Conway era). Official domain is **koios.rest** (mainnet `api.koios.rest`, preprod/preview subdomains); `koios.id` unreachable. Full link-sweep of all 124 doc URLs run same day: 103×200, rest bot-blocked (403) or API-root 404s with working subpaths; 2 real fixes applied (Koios domain, Surf contracts repo private) | — |
+
+## K. Data-gap probes (rates/APY coverage) — 2026-12-19 [LIVE]
+
+| # | Target | Method | Result |
+|---|--------|--------|--------|
+| K1 | Surf rate fields | `GET https://surflending.org/api/getAllPoolInfos` + key scan | Exposes `supplyApy`, `borrowApr`, `supplyApyAdjustment`, `historicalApy`, `totalUnpaidInterest`, `generatedAt` — lending rates are native, no indexing needed |
+| K2 | Indigo rate fields | `GET https://analytics.indigoprotocol.io/api/v3/assets/iUSD` | Exposes `interest.rate` (7.5), `interest.unitaryInterest`, fee percents, `latestUsdPrice`, pyth config; `/api/v3/analytics/assets/iUSD` → 200 (`totalInterestInAsset`); v1-era `/interest-rates` route 404 under v3 (naming TBD, OQ-8/19) |
+| K3 | Dano CLMM APR via Minswap | `POST https://api-mainnet-prod.minswap.org/v1/pools/metrics` (top-100 by liquidity) | 16 `DanogoCLMMV1` pools present with `trading_fee_apr` (e.g. USDC→USDCx @ 1.56); metrics API also spans SundaeSwapV3/V4, WingRidersV2, VyFinance, CswapV1, Splash, MinswapStable — genuine cross-protocol source |
+| K4 | Conclusion | — | Rates for Liqwid/Surf/Indigo/Dano-fees are native; real gaps: Dano *lending* APR, FluidTokens fields (key-gated), Indigo v3 historical-rate route → OQ-19 + ladder in architecture §4.1 |
+
+## L. Roster verification probes (process-contract run) — 2026-12-19 [LIVE]
+
+| # | Target | Method | Result |
+|---|--------|--------|--------|
+| L1 | AlphaGrowth MCP | `POST https://alphagrowth.io/mcp` — MCP `initialize` + `tools/list` (Streamable HTTP) | ✅ Full handshake: protocolVersion 2025-06-18, session-id issued, server instructions + tool schemas with annotations returned (e.g. `find_projects`, `destructiveHint:false`). Free/no-auth confirmed working |
+| L2 | cardano.delivery MCP | `POST https://cardano.delivery/mcp` — MCP `initialize` | ✅ SSE-mode response: serverInfo `cardano-delivery` 1.0.0, protocolVersion 2025-06-18; instructions confirm inbox mode + one-time `manage_token` flow; no session header (stateless) |
+| L3 | Surf builder liveness | `POST https://surflending.org/api/depositLiquidity` with `{}` (invalid body — nothing creatable) | ⚠️ HTTP **500** `{"error":"Cannot read properties of undefined (reading 'poolId')"}` — routing+handler alive, but validation is sloppy (500 not 400). Adapter rule: map Surf errors by **body shape**, not status alone; don't blind-retry 5xx |
+| L4 | **R1 Minswap Metrics API — V2 endpoint sweep** | All 12 documented endpoints called (GET/POST, minimal safe params; real asset id `0691b2…` + real pool id `f5808c…` picked from live data) | ✅ **12/12 responded 200**: `/v1/assets`, `/v1/assets/metrics`, `/v1/assets/:id/metrics`, `…/price/candlestick`, `…/price/timeseries`, `/v1/pools/metrics`, `/v1/pools/:id/metrics`, `…/price/candlestick`, `…/price/timeseries`, `…/volume/timeseries`, `…/tvl/timeseries`, `…/fees/timeseries`. R1 → V2 complete |
+| L5 | Sweep-script bug (process note) | First sweep run reported 0/3 | ⚠️ Script bug (curl `-w` status-code parsing inverted) — fixed and re-run (L4). Lesson recorded: verification tooling itself gets verified; never trust a red/green result without sanity-checking the harness |
+
+## M. Build phase — test suite, bug fixes, verification runs (2026-12-19) [LIVE]
+
+| # | Item | Detail | Result |
+|---|------|--------|--------|
+| M1 | **Test suite built** | 21 files: `test/helpers.ts` + `test/setup.ts` (global isolation) + 12 unit + 7 contract + 1 live-gated | **190/190 passing** (incl. 9 live adapter tests via `RUN_LIVE_TESTS=1`) |
+| M2 | **Bug fix: cbor.ts multiasset parsing** | `parseValue`/`parseMint` only accepted hex-TEXT unit keys; real Conway txs encode units as BYTE-STRING keys (+ nested `{0: coin, 1: {unit: qty}}` maps) → token amounts silently missed in `explain_transaction` (safety-critical) | Fixed (`unitFromKey` helper + nested-map handling); regression tests added; 17 cbor/explain tests green |
+| M3 | **Bug fix: audit/logger.ts verify()** | Old verify never actually checked hashes (candidate-matching logic always fell through to prev-link check) → payload tampering undetected (T12 weakened) | Strict recompute: hash over payload fields + prev-link continuity; tamper regression tests green |
+| M4 | **Bug found by fixture re-record: Surf `getAllPoolInfos`** | Live API returns `{poolInfos: {poolId: PoolInfo}, …}` (map, confirmed by OpenAPI `AllPoolInfosResponse`) — adapter's `Array.isArray` check silently returned `[]` (fixture recorded empty twice) | Adapter unwraps map → array with `poolId` injected; symbol resolved from `asset.ticker`; fixture now records 38 pools with rate fields |
+| M5 | **Surf rate UNITS ambiguity (new)** | OpenAPI documents NO units for `supplyApy`/`borrowApr`. Live ADA pool: supplyApy 0.0498, borrowApr 0.2808, historicalApy 0.3719. Decimal reading ⇒ 28–37% borrow on ADA (implausible); percent reading ⇒ 0.05–0.4% (Liqwid-consistent) | Percent assumed + `meta.units` honesty note in every RateQuote + **OQ-6 extended** (ask Surf team); per docs/03 §4.1 fail-honest rule |
+| M6 | **OQ-5 RESOLVED (Liqwid schema)** | Fixtures `liqwid/oq5-*` (probed live 16:23–16:29 UTC): `LiqwidTransactions` exposes **supply, withdraw, borrow, modifyBorrow, liquidation, mintPreviewTokens**; `swap.dexes` lists routed DEXes (Minswap, MinswapV2, SundaeSwap, …); `swap.estimate/build` input shapes probed | Adapter has `buildBorrowTx` + `rawTransactions`/`swap` passthrough; tests assert discovered builders; follow-up: borrow `collaterals` sub-shape unconfirmed (OQ-5b) |
+| M7 | **Liqwid APY units quirk** | Docs say "decimal form, multiply by 100" but live ADA `supplyAPY: 0.578` is clearly PERCENT (×100 ⇒ 57.8% — absurd); adapter normalizes /100 correctly | Documented in docs/02 §4; test asserts 0.578→0.00578 |
+| M8 | **Liqwid preprod→preview mapping** | Adapter maps `preprod` → preview endpoint (docs list preview only) — test corrected to assert the mapping, not an error | Confirmed by code + test |
+| M9 | **R6 AlphaGrowth MCP inventory** | `tools/list` via MCP handshake: **40 tools** (README says 37 — grew): find_projects, project_metrics, tvl_history, chains, chain_metrics, fees, volumes, token_prices, **yield_pools, yield_pool, borrow_markets**, perp_markets, stablecoins, unlocks, dao_treasuries… | Free APY/yield rung confirmed available; per-tool smoke pending (roster R6 🔶) |
+| M10 | **R9 cardano.delivery FULL lifecycle verified** | MCP `initialize` → `create_webhook {type:block}` (inbox mode: id + `manage_token`, 1h expiry, events_url) → `poll_events {id, manage_token}` → `[]` → `get_webhook_status` (enabled) → `deactivate_webhook` → `{deactivated:true}`. Arg schema: tools take `id` (not `webhook_id`) — validation errors revealed it | Roster R9 → ✅. Budget note: 1 ephemeral webhook used of 5/hr |
+| M11 | **Live verification run** | `RUN_LIVE_TESTS=1 npm test`: 9/9 live adapter tests pass (minswap agg+metrics, liqwid mainnet+preview, surf, indigo, defillama, koios, prices) — one polite call each, read-only | Adapters work against production APIs today |
+| M12 | **Fixture re-record (drift check)** | `npm run record-fixtures`: all 55 fixtures re-recorded OK; surf all-pool-infos fixed (M4); no drift failures in contract tests afterward | Suite green post-re-record |
+| M13 | **Build + smoke** | `npm run build` ✓; `npm run smoke`: MCP stdio handshake, **26 tools** listed with annotations, get_policy reflects config, structured error shape | SMOKE PASS |
+| M14 | **C1/T1 probes — BLOCKED on user approval** | `npx -y @indigoprotocol/indigo-mcp` + `npx @open-wallet-standard/core` execute third-party packages; command was not approved in session | Roster marked "pending user approval"; everything else complete |
+| M15 | **First red suite — process lesson** | 12 initial failures: 5 = module-level HTTP cache leaking across tests (fixed via `test/setup.ts` global isolation), 7 = test-authoring errors (fixture name "Minswap DEX", 25-item truncation cap, float equality 5.2/100, wrong assertions) — all fixed, none masked | `npm run verify` = typecheck+build+test+smoke now the standard gate |
+
+## Saved artifacts index
+
+```
+research/api-specs/surf-openapi.json                     # Surf/Flow Lending OpenAPI (live fetch)
+research/api-specs/liqwid-schema-introspection.json      # Liqwid root schema (live)
+research/api-specs/liqwid-full-schema.json               # (error payload — deep introspection blocked)
+research/api-specs/liqwid-root-types.json                # (partial — superseded by probe output)
+research/api-specs/liqwid-probe-output.txt               # Liqwid full route map (error-driven probing)
+research/api-specs/minswap-aggregator-openapi.yaml       # Minswap Aggregator OpenAPI 3.0 (43 KB)
+research/api-specs/minswap-agg*.json                      # per-endpoint operation details (8 files)
+research/api-specs/indigo-openapi.json                    # Indigo published OpenAPI (STALE v1 — reference only)
+research/raw/minswap-aggregator-api.html                  # Minswap agg docs page (source HTML)
+research/raw/indigo-mcp-indexer-client.ts                 # Indigo MCP indexer client (real API base)
+research/raw/indigo-mcp-sdk-config.ts                     # Indigo on-chain config URL
+research/raw/indigo-mcp-.env.example                      # Indigo MCP env (INDEXER_URL, x402/openmm)
+research/raw/indigo-openapi-raw.txt                       # Indigo OpenAPI raw response
+```
+
+## Known gaps (to close during build, see docs/07-open-questions.md)
+
+- Liqwid `transactions` field list beyond supply/withdraw (borrow? repay? claim?) and `swap.dexes` coverage list — probe commands ready in C3 method.
+- Liqwid `agora` / `realfi` roots — undocumented; probe before use.
+- Minswap agg fee-unit semantics (B2 ⚠️) and preprod availability.
+- DexHunter rate limits / preprod / partner terms (docs don't state).
+- Surf V1 API ↔ V2 pool compatibility.
+- FluidTokens third-party access approval.
+- Indigo full v3 route map (enumerate from indigo-mcp source tools at build time).
+- MuesliSwap API liveness (was unreachable B-test).

@@ -1,0 +1,44 @@
+{
+  "name": "cardano-defi-mcp",
+  "version": "0.1.0",
+  "description": "Universal, policy-gated MCP server for Cardano DeFi — portfolio reads, cross-DEX best-route swaps, lending actions, price triggers. Unsigned transactions by default; the agent proposes, you sign.",
+  "keywords": ["cardano", "defi", "mcp", "model-context-protocol", "ai-agents", "minswap", "liqwid", "dex"],
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.js",
+  "bin": {
+    "cardano-defi-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsx src/index.ts",
+    "daemon": "tsx src/daemon.ts",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "record-fixtures": "tsx scripts/record-fixtures.ts",
+    "smoke": "tsx scripts/smoke.ts",
+    "verify": "npm run typecheck && npm run build && npm run test && npm run smoke"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "bech32": "^2.0.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

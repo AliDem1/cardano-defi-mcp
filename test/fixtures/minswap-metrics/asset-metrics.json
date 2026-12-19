@@ -1,0 +1,44 @@
+{
+ "source": "live",
+ "method": "GET",
+ "url": "/v1/assets/0691b2fecca1ac4f53cb6dfb00b7013e561d1f34403b957cbb5af1fa4e49474854/metrics",
+ "request": {
+  "assetId": "0691b2fecca1ac4f53cb6dfb00b7013e561d1f34403b957cbb5af1fa4e49474854"
+ },
+ "recordedAt": "2026-12-19T17:53:13.422Z",
+ "response": {
+  "asset": {
+   "currency_symbol": "0691b2fecca1ac4f53cb6dfb00b7013e561d1f34403b957cbb5af1fa",
+   "token_name": "4e49474854",
+   "is_verified": true,
+   "metadata": {
+    "name": "NIGHT",
+    "ticker": "NIGHT",
+    "decimals": 6,
+    "logo": "https://static.minswap.org/coin-logo/ea81e6c835cd8f40dcdf079b25e7f1a43b56c9c0f1551ebe6331849954d7c292.png",
+    "url": "https://midnight.network",
+    "description": "NIGHT is Midnight’s utility token whose main function is to generate DUST, the resource used to execute transactions on the Midnight network. It is intended that NIGHT will also be used for block production rewards, ecosystem growth incentives, and on-chain governance in relation to the Midnight network. One unit of NIGHT is further divided into one million subunits called STARs."
+   },
+   "social_links": {
+    "website": "https://midnight.network"
+   }
+  },
+  "price": 0.0383,
+  "price_change_1h": -1.18,
+  "price_change_24h": 12.76,
+  "price_change_7d": -2.23,
+  "volume_1h": 12124,
+  "volume_24h": 627407,
+  "volume_7d": 3501794,
+  "total_supply": 0,
+  "circulating_supply": 0,
+  "liquidity": 1721442,
+  "market_cap": 0,
+  "fully_diluted": 0,
+  "categories": [
+   "Infrastructure"
+  ],
+  "created_at": "2026-11-18T13:39:00.000Z"
+ },
+ "status": "ok"
+}

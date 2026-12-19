@@ -1,0 +1,218 @@
+{
+ "post": {
+  "summary": "Get optimal swap route and price estimation across DEX protocols",
+  "description": "Find the best possible swap route and price estimation by aggregating liquidity\nacross multiple DEX protocols. Supports direct swaps and multi-hop routing.\n",
+  "requestBody": {
+   "required": true,
+   "content": {
+    "application/json": {
+     "schema": {
+      "type": "object",
+      "required": [
+       "amount",
+       "token_in",
+       "token_out",
+       "slippage"
+      ],
+      "properties": {
+       "amount": {
+        "type": "string",
+        "description": "Amount of input token.\n- If amount_in_decimal is true: amount is a decimal string (e.g., \"1.5\" ADA)\n- If amount_in_decimal is false or omitted: amount is in the smallest unit (e.g., \"1500000\" lovelace)\nFor ADA: 1 ADA = 1,000,000 lovelace.\nFor other tokens: amount * (10 ^ decimals).\nExamples:\n- \"1.5\" (with amount_in_decimal=true) means 1.5 ADA or tokens\n- \"1000000\" (with amount_in_decimal=false) means 1 ADA or token with 6 decimals\n"
+       },
+       "token_in": {
+        "type": "string",
+        "description": "Input token identifier:\n- For ADA: use \"lovelace\"\n- For other tokens: use \"<policyId><tokenName>\" format\nExample: \"29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c64d494e\" for MIN token\n",
+        "example": "lovelace"
+       },
+       "token_out": {
+        "type": "string",
+        "description": "Output token identifier:\n- For ADA: use \"lovelace\"\n- For other tokens: use \"<policyId><tokenName>\" format\nMust be different from token_in\n",
+        "example": "29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c64d494e"
+       },
+       "slippage": {
+        "type": "number",
+        "description": "Maximum acceptable slippage percentage:\n- Examples: 0.5 means 0.5% slippage tolerance\n- Used to calculate min_amount_out\n",
+        "example": 0.5
+       },
+       "include_protocols": {
+        "type": "array",
+        "items": {
+         "$ref": "#/components/schemas/Protocol"
+        },
+        "description": "Optional list of DEX protocols to include from routing:\n- Useful for choosing specific DEXs\n- Minswap protocols are always included\n- This overrides exclude_protocols if both are provided\n"
+       },
+       "exclude_protocols": {
+        "type": "array",
+        "items": {
+         "$ref": "#/components/schemas/Protocol"
+        },
+        "description": "Optional list of DEX protocols to exclude from routing:\n- Useful for avoiding specific DEXs\n- Minswap protocols cannot be excluded\n"
+       },
+       "allow_multi_hops": {
+        "type": "boolean",
+        "description": "Control whether multi-hop swaps are allowed:\n- true: Allow routing through multiple pools to find best price\n- false: Only allow direct swaps through a single pool\n\nMulti-hop swaps can often provide better prices by routing through \nintermediate tokens, but may have higher total fees due to multiple swaps.\nExample: ADA -> MIN -> iUSD might be more efficient than direct ADA -> iUSD\n"
+       },
+       "allow_non_atomic_multi_hops": {
+        "type": "boolean",
+        "description": "Control whether routes may chain swap orders across more than one transaction:\nthe output of one swap is sent to the next pool's order contract.\nThese hops are returned in callback_paths.\n"
+       },
+       "partner": {
+        "type": "string",
+        "description": "Partner identifier for tracking and analytics:\n- Optional string to identify the partner integration\n- Used for volume tracking and potential fee sharing programs\n"
+       },
+       "amount_in_decimal": {
+        "type": "boolean",
+        "description": "If true, the amount field is interpreted as a decimal string (e.g., \"1.5\" ADA),\nnot the smallest unit (e.g., \"1500000\" lovelace). If false or omitted, amount is in smallest unit.\nAmount must be greater than 0.\n"
+       }
+      }
+     }
+    }
+   }
+  },
+  "responses": {
+   "200": {
+    "description": "Successful route estimation response containing detailed information about:\n- Token amounts and minimums\n- Fee breakdowns (LP, DEX, and aggregator fees)\n- Price impact\n- Detailed routing paths through different DEX protocols\n",
+    "content": {
+     "application/json": {
+      "schema": {
+       "type": "object",
+       "properties": {
+        "token_in": {
+         "type": "string",
+         "description": "Input token identifier (matches request)\nExample: \"lovelace\" for ADA\n"
+        },
+        "token_out": {
+         "type": "string",
+         "description": "Output token identifier (matches request)\nExample: \"29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c64d494e\" for MIN\n"
+        },
+        "amount_in": {
+         "type": "string",
+         "description": "Total input amount for the swap.\nExamples:\n- \"1.5\" (with amount_in_decimal=true) means 1.5 ADA \n- \"1000000\" (with amount_in_decimal=false) means 1 ADA\n"
+        },
+        "amount_out": {
+         "type": "string",
+         "description": "Expected output amount\nThis is the estimated amount before slippage\nExamples:\n- \"1.5\" (with amount_in_decimal=true) means 1.5 ADA \n- \"1000000\" (with amount_in_decimal=false) means 1 ADA\n"
+        },
+        "min_amount_out": {
+         "type": "string",
+         "description": "Minimum output amount considering slippage\nExamples:\n- \"1.5\" (with amount_in_decimal=true) means 1.5 ADA \n- \"1000000\" (with amount_in_decimal=false) means 1 ADA\n"
+        },
+        "total_lp_fee": {
+         "type": "string",
+         "description": "Total LP fees across all pools in the route\nSum of all lp_fee values from individual paths\nExamples:\n- \"1.5\" (with amount_in_decimal=true) means 1.5 ADA \n- \"1000000\" (with amount_in_decimal=false) means 1 ADA\n"
+        },
+        "total_dex_fee": {
+         "type": "string",
+         "description": "Total DEX protocol fees across all pools in lovelace\nExamples:\n- \"1.5\" (with amount_in_decimal=true) means 1.5 ADA \n- \"1000000\" (with amount_in_decimal=false) means 1 ADA\n"
+        },
+        "deposits": {
+         "type": "string",
+         "description": "Total required ADA deposits for output tokens\nRequired by Cardano protocol for holding native tokens\nExamples:\n- \"1.5\" (with amount_in_decimal=true) means 1.5 ADA \n- \"1000000\" (with amount_in_decimal=false) means 1 ADA\n"
+        },
+        "avg_price_impact": {
+         "type": "number",
+         "description": "Average price impact percentage across all pools\nLower is better, high values indicate significant market impact\nExample: 0.5 means 0.5% price impact\n"
+        },
+        "paths": {
+         "type": "array",
+         "description": "Detailed routing information through DEX pools\nFor multi-hop routes, contains multiple hops\nFor direct swaps, contains a single hop\n",
+         "items": {
+          "type": "array",
+          "description": "Array of hops in the route\nEach array represents one complete path from input to output token\n",
+          "items": {
+           "type": "object",
+           "description": "Individual swap/hop information through a specific pool\n",
+           "properties": {
+            "pool_id": {
+             "type": "string",
+             "description": "Unique identifier for the liquidity pool\nFormat varies by protocol\n"
+            },
+            "protocol": {
+             "$ref": "#/components/schemas/Protocol",
+             "description": "DEX protocol used for this hop\nEach protocol may have different fee structures\n"
+            },
+            "lp_token": {
+             "type": "string",
+             "description": "Liquidity pool token identifier\n"
+            },
+            "token_in": {
+             "type": "string",
+             "description": "Input token for this specific hop\nFor multi-hop routes, may be different from overall token_in\n"
+            },
+            "token_out": {
+             "type": "string",
+             "description": "Output token for this specific hop\nFor multi-hop routes, may be different from overall token_out\n"
+            },
+            "amount_in": {
+             "type": "string",
+             "description": "Input amount for this hop\nFor multi-hop routes, output of previous hop\nExamples:\n- \"1.5\" (with amount_in_decimal=true) means 1.5 ADA \n- \"1000000\" (with amount_in_decimal=false) means 1 ADA\n"
+            },
+            "amount_out": {
+             "type": "string",
+             "description": "Expected output amount for this hop\nFor final hop, contributes to overall amount_out\nExamples:\n- \"1.5\" (with amount_in_decimal=true) means 1.5 ADA \n- \"1000000\" (with amount_in_decimal=false) means 1 ADA\n"
+            },
+            "min_amount_out": {
+             "type": "string",
+             "description": "Minimum output amount for this hop with slippage\nEnsures each hop meets minimum requirements\nExamples:\n- \"1.5\" (with amount_in_decimal=true) means 1.5 ADA \n- \"1000000\" (with amount_in_decimal=false) means 1 ADA\n"
+            },
+            "lp_fee": {
+             "type": "string",
+             "description": "LP fee amount for this hop\nPaid to liquidity providers\nExamples:\n- \"1.5\" (with amount_in_decimal=true) means 1.5 ADA \n- \"1000000\" (with amount_in_decimal=false) means 1 ADA\n"
+            },
+            "dex_fee": {
+             "type": "string",
+             "description": "Protocol fee amount for this hop\nPaid to the DEX protocol\nExamples:\n- \"1.5\" (with amount_in_decimal=true) means 1.5 ADA \n- \"1000000\" (with amount_in_decimal=false) means 1 ADA\n"
+            },
+            "deposits": {
+             "type": "string",
+             "description": "Required ADA deposit for this hop\nExamples:\n- \"1.5\" (with amount_in_decimal=true) means 1.5 ADA \n- \"1000000\" (with amount_in_decimal=false) means 1 ADA\n"
+            },
+            "price_impact": {
+             "type": "number",
+             "description": "Price impact percentage for this specific hop\nLower values indicate better pricing\n"
+            },
+            "pool_out_ref": {
+             "type": "string",
+             "description": "Pool UTxO used for this hop (TxHash#Index), when known\n"
+            },
+            "callback_paths": {
+             "type": "array",
+             "description": "Hops that run after this hop in later transactions\n(only with allow_non_atomic_multi_hops)\nSame shape as paths\n",
+             "items": {
+              "type": "array",
+              "items": {
+               "type": "object"
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "aggregator_fee": {
+         "type": "string",
+         "description": "Aggregator service fee amount\nOmitted when no aggregator fee applies\nExamples:\n- \"1.5\" (with amount_in_decimal=true) means 1.5 ADA \n- \"1000000\" (with amount_in_decimal=false) means 1 ADA\n"
+        },
+        "aggregator_fee_percent": {
+         "type": "number",
+         "description": "Aggregator fee percentage\nExample: 0.5\n"
+        },
+        "tokens": {
+         "type": "object",
+         "description": "Metadata of every token in the route, keyed by token_id\n",
+         "additionalProperties": {
+          "$ref": "#/components/schemas/Asset"
+         }
+        },
+        "amount_in_decimal": {
+         "type": "boolean",
+         "description": "Whether amount_in_decimal is enabled or not"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

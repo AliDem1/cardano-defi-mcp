@@ -1,0 +1,20 @@
+{
+ "source": "live",
+ "method": "POST",
+ "url": "/api/depositLiquidity",
+ "request": {
+  "request": {
+   "poolId": "11c4d519326f161c4436130b0e210d0575b0310f1d383d33fd1f8d5aa42917cc:0",
+   "address": "addr1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9m6rh"
+  }
+ },
+ "note": "dummy address owns no UTxOs — expect validation/coin-selection error; nothing submitted",
+ "recordedAt": "2026-12-19T17:53:33.177Z",
+ "response": {
+  "httpStatus": 400,
+  "body": {
+   "error": "Invalid request: `amount` must be a finite number (received undefined)"
+  }
+ },
+ "status": "ok"
+}

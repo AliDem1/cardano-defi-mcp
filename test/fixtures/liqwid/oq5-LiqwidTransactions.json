@@ -1,0 +1,68 @@
+{
+ "source": "live",
+ "method": "POST",
+ "url": "graphql",
+ "request": "__type(LiqwidTransactions) fields",
+ "note": "builders: supply/withdraw/borrow/modifyBorrow/liquidation/mintPreviewTokens",
+ "recordedAt": "2026-12-19T17:53:20.891Z",
+ "response": {
+  "httpStatus": 200,
+  "body": {
+   "data": {
+    "__type": {
+     "fields": [
+      {
+       "name": "liquidation",
+       "args": [
+        {
+         "name": "input"
+        }
+       ]
+      },
+      {
+       "name": "supply",
+       "args": [
+        {
+         "name": "input"
+        }
+       ]
+      },
+      {
+       "name": "withdraw",
+       "args": [
+        {
+         "name": "input"
+        }
+       ]
+      },
+      {
+       "name": "borrow",
+       "args": [
+        {
+         "name": "input"
+        }
+       ]
+      },
+      {
+       "name": "modifyBorrow",
+       "args": [
+        {
+         "name": "input"
+        }
+       ]
+      },
+      {
+       "name": "mintPreviewTokens",
+       "args": [
+        {
+         "name": "input"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "status": "ok"
+}

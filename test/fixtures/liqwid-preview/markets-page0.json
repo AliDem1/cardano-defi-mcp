@@ -1,0 +1,80 @@
+{
+ "source": "live",
+ "method": "POST",
+ "url": "https://v2.api.preview.liqwid.dev/graphql",
+ "request": {
+  "page": 0,
+  "perPage": 3
+ },
+ "recordedAt": "2026-12-19T17:53:24.197Z",
+ "response": {
+  "markets": [
+   {
+    "id": "Ada",
+    "displayName": "ADA",
+    "supplyAPY": 0.03109411699346807,
+    "borrowAPY": 0.0455894811,
+    "lqSupplyAPY": 0,
+    "batching": false,
+    "private": false,
+    "delisting": false,
+    "exchangeRate": 0.023254042124901803,
+    "receiptAsset": {
+     "currencySymbol": "50e015ec8204db83a4f57aa9ee40ce6ea157e3b7335a149fafe3f370"
+    },
+    "asset": {
+     "logo": "https://public.liqwid.dev/assets/ADA.svg",
+     "decimals": 6,
+     "currencySymbol": "",
+     "hexName": "",
+     "__responseCacheId": "",
+     "price": 0.13333
+    }
+   },
+   {
+    "id": "Ada-USDCx",
+    "displayName": "ADA-USDCx",
+    "supplyAPY": 0.027206121943953006,
+    "borrowAPY": 0.0399835948,
+    "lqSupplyAPY": 0,
+    "batching": false,
+    "private": false,
+    "delisting": false,
+    "exchangeRate": 0.020007150884,
+    "receiptAsset": {
+     "currencySymbol": "99f6e407a28375499cc40632905f4c21749a83fc1e071dc7f2f58fab"
+    },
+    "asset": {
+     "logo": "https://public.liqwid.dev/assets/USDC.svg",
+     "decimals": 6,
+     "currencySymbol": "d8906ca5c7ba124a0407a32dab37b2c82b13b3dcd9111e42940dcea4",
+     "hexName": "5553444378",
+     "price": 1
+    }
+   },
+   {
+    "id": "AGIX",
+    "displayName": "AGIX",
+    "supplyAPY": 0.0004993396,
+    "borrowAPY": 0.0360226447,
+    "lqSupplyAPY": 0,
+    "batching": false,
+    "private": false,
+    "delisting": true,
+    "exchangeRate": 0.020038936980526535,
+    "receiptAsset": {
+     "currencySymbol": "2b8bc2130ecfb913f5293edb08ac5814cee6ad5a7dee977d1c665788"
+    },
+    "asset": {
+     "logo": "https://public.liqwid.dev/assets/AGIX.svg",
+     "decimals": 8,
+     "currencySymbol": "919d4c2c9455016289341b1a14dedf697687af31751170d56a31466e",
+     "hexName": "7441474958",
+     "price": 0.221296
+    }
+   }
+  ],
+  "totalCount": 21
+ },
+ "status": "ok"
+}

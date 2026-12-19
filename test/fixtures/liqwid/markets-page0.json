@@ -1,0 +1,122 @@
+{
+ "source": "live",
+ "method": "POST",
+ "url": "graphql",
+ "request": {
+  "page": 0,
+  "perPage": 5
+ },
+ "recordedAt": "2026-12-19T17:53:20.097Z",
+ "response": {
+  "markets": [
+   {
+    "id": "Ada",
+    "displayName": "ADA",
+    "supplyAPY": 0.5780099820586332,
+    "borrowAPY": 0.723460907,
+    "lqSupplyAPY": 0,
+    "batching": false,
+    "private": false,
+    "delisting": false,
+    "exchangeRate": 0.02111947212907292,
+    "receiptAsset": {
+     "currencySymbol": "a04ce7a52545e5e33c2867e148898d9e667a69602285f6a1298f9d68"
+    },
+    "asset": {
+     "logo": "https://public.liqwid.finance/v6/assets/ADA.svg",
+     "decimals": 6,
+     "currencySymbol": "",
+     "hexName": "",
+     "__responseCacheId": "",
+     "price": 0.13354
+    }
+   },
+   {
+    "id": "AGIX",
+    "displayName": "AGIX",
+    "supplyAPY": 0,
+    "borrowAPY": 0.03,
+    "lqSupplyAPY": 0,
+    "batching": false,
+    "private": false,
+    "delisting": true,
+    "exchangeRate": 0.020045208472044617,
+    "receiptAsset": {
+     "currencySymbol": "d753e0d193680fe32710379d3a1ec48087ce94f3831505b922c2894b"
+    },
+    "asset": {
+     "logo": "https://public.liqwid.finance/v6/assets/AGIX.svg",
+     "decimals": 8,
+     "currencySymbol": "f43a62fdc3965df486de8a0d32fe800963589c41b38946602a0dc535",
+     "hexName": "41474958",
+     "price": 0.284781
+    }
+   },
+   {
+    "id": "BTC",
+    "displayName": "wanBTC",
+    "supplyAPY": 0.0000227314,
+    "borrowAPY": 0.0009889265,
+    "lqSupplyAPY": 0,
+    "batching": false,
+    "private": false,
+    "delisting": true,
+    "exchangeRate": 0.020743288419018673,
+    "receiptAsset": {
+     "currencySymbol": "f72166e9fac8297aeb553c19ffab14f51ae271c2cb26783ba289a3a5"
+    },
+    "asset": {
+     "logo": "https://public.liqwid.finance/v6/assets/wanBTC.svg",
+     "decimals": 8,
+     "currencySymbol": "25c5de5f5b286073c593edfd77b48abc7a48e5a4f3d4cd9d428ff935",
+     "hexName": "425443",
+     "price": 47186
+    }
+   },
+   {
+    "id": "COPI",
+    "displayName": "COPI",
+    "supplyAPY": 0,
+    "borrowAPY": 0,
+    "lqSupplyAPY": 0,
+    "batching": false,
+    "private": false,
+    "delisting": true,
+    "exchangeRate": 0.02001559625806117,
+    "receiptAsset": {
+     "currencySymbol": "dd55119962ca550cdd4219999b9e6d25fc9128f96c7dcb5e485286eb"
+    },
+    "asset": {
+     "logo": "https://public.liqwid.finance/v6/assets/COPI.svg",
+     "decimals": 6,
+     "currencySymbol": "b6a7467ea1deb012808ef4e87b5ff371e85f7142d7b356a40d9b42a0",
+     "hexName": "436f726e75636f70696173205b76696120436861696e506f72742e696f5d",
+     "price": 0.008970268734830833
+    }
+   },
+   {
+    "id": "DAI",
+    "displayName": "wanDAI",
+    "supplyAPY": 0.0000589757,
+    "borrowAPY": 0.0504377514,
+    "lqSupplyAPY": 0,
+    "batching": false,
+    "private": false,
+    "delisting": true,
+    "exchangeRate": 0.026383089182403337,
+    "receiptAsset": {
+     "currencySymbol": "8996bb07509defe0be6f0c39845a736b266c85a70d87ebfb66454a78"
+    },
+    "asset": {
+     "logo": "https://public.liqwid.finance/v6/assets/wanDAI.svg",
+     "decimals": 6,
+     "currencySymbol": "25c5de5f5b286073c593edfd77b48abc7a48e5a4f3d4cd9d428ff935",
+     "hexName": "444149",
+     "price": 1
+    }
+   }
+  ],
+  "totalCount": 35
+ },
+ "status": "ok"
+}

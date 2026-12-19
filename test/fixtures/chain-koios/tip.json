@@ -1,0 +1,17 @@
+{
+ "source": "live",
+ "method": "GET",
+ "url": "/api/v1/tip",
+ "recordedAt": "2026-12-19T17:53:44.636Z",
+ "response": {
+  "hash": "48ee39089514967b6d13645985a862f8c2ee19569c4388f2c40dfb90d404fc39",
+  "epoch_no": 674,
+  "era": "Conway",
+  "abs_slot": 206136524,
+  "epoch_slot": 331724,
+  "block_height": 14350303,
+  "block_no": 14350303,
+  "block_time": 1797702815
+ },
+ "status": "ok"
+}

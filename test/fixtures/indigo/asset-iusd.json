@@ -1,0 +1,139 @@
+{
+ "source": "live",
+ "method": "GET",
+ "url": "/v3/assets/iUSD",
+ "note": "interest.rate live field (LOG K2)",
+ "recordedAt": "2026-12-19T17:53:37.752Z",
+ "response": {
+  "name": "iUSD",
+  "outputHash": "fb6cd010b29b585770cd493e2b65e1c6075ae9601a7a0d2b925a844ea93fe93c",
+  "outputIndex": 0,
+  "debtMintingFeePercent": 0.1,
+  "liquidationProcessingFeePercent": 2,
+  "stabilityPoolWithdrawalFeePercent": 0.05,
+  "redemptionReimbursementPercent": 1,
+  "redemptionProcessingFeePercent": 1,
+  "latestUsdPrice": 0.99983922,
+  "collateralAssets": [
+   {
+    "collateralAsset": "",
+    "iasset": "iUSD",
+    "outputHash": "fb6cd010b29b585770cd493e2b65e1c6075ae9601a7a0d2b925a844ea93fe93c",
+    "outputIndex": 2,
+    "priceInfo": {
+     "DeferredValidation": {
+      "feed_val_hash": "4cb907af98c1ed5ee9f251691a0ec909f2a26b583ed271f2a88a55cb"
+     }
+    },
+    "interestOracleNftUnit": "eedb4a24cea6132d3dae1966217f86900e1d8c6a0d668408ecd7eb1b.695553445f494e544552455354",
+    "redemptionRatioPercent": 150,
+    "maintenanceRatioPercent": 130,
+    "liquidationRatioPercent": 110,
+    "minCollateralAmount": 10000000,
+    "interest": {
+     "outputHash": "d0589b79eb861530e7d2e81f57dfa07f41a43f6d89a1562cf2f8a5c23a6e79dd",
+     "outputIndex": 0,
+     "unitaryInterest": "467982832071315250",
+     "rate": 7.5,
+     "timestamp": 1797007733000
+    },
+    "price": {
+     "price": 7.544305822016,
+     "expiration": 1797706201000,
+     "timestamp": 1797702601,
+     "outputHash": "pyth",
+     "outputIndex": 0
+    },
+    "latestUsdPrice": 0.13255025,
+    "pythConfiguration": {
+     "Inverse": {
+      "value": {
+       "Value": {
+        "configuration": {
+         "priceFeedId": 16
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "collateralAsset": "0691b2fecca1ac4f53cb6dfb00b7013e561d1f34403b957cbb5af1fa.4e49474854",
+    "iasset": "iUSD",
+    "outputHash": "207df4a3aff31c8f14ddb7cfc713cee083e56f515ff5ec0640bb3cd37eb912d9",
+    "outputIndex": 0,
+    "priceInfo": {
+     "DeferredValidation": {
+      "feed_val_hash": "1d4c0f85dcbcc230f1550f30574206c5b9bddff47b7b135edb12de69"
+     }
+    },
+    "interestOracleNftUnit": "969c78b8d5d78c64b27464efae03b4ca54eea1b63a5fbd531ff6f0c1.495553445f4e494748545f494e5445524553545f4f5241434c45",
+    "redemptionRatioPercent": 150,
+    "maintenanceRatioPercent": 150,
+    "liquidationRatioPercent": 120,
+    "minCollateralAmount": 100000000,
+    "interest": {
+     "outputHash": "4cdf2e0c73676a40e803d199046cb6ab7616e70a60996103cf551482545a3919",
+     "outputIndex": 0,
+     "unitaryInterest": "57399394852232361",
+     "rate": 10,
+     "timestamp": 1797007733000
+    },
+    "price": {
+     "price": 26.00118877435,
+     "expiration": 1797706202000,
+     "timestamp": 1797702602,
+     "outputHash": "pyth",
+     "outputIndex": 0
+    },
+    "latestUsdPrice": 0.03845978,
+    "pythConfiguration": {
+     "Inverse": {
+      "value": {
+       "Value": {
+        "configuration": {
+         "priceFeedId": 2970
+        }
+       }
+      }
+     }
+    }
+   }
+  ],
+  "stablePools": [
+   {
+    "outputHash": "9fdc3b65f587298e3a2c92e5f271ae3720a68634444f020ebe66cef4a3b89a95",
+    "outputIndex": 0,
+    "iasset": "iUSD",
+    "collateralAsset": "1f3aec8bfe7ea4fe14c5f121e2a92e301afe414147860d557cac7e34.5553444378",
+    "availableLiquidity": 531273085806,
+    "collateralToIassetRatio": 1,
+    "mintingFeePercent": 0.1,
+    "redemptionFeePercent": 0.5,
+    "mintingEnabled": true,
+    "redemptionEnabled": true,
+    "feeManager": "eae0f4caacc354a92242ab7c2cee2bbbbf70c699196ae911e9642579",
+    "minMintOrderAmount": 10000,
+    "minRedemptionOrderAmount": 10000,
+    "stableswapValHash": "c030d7bb58a661dd82c30fa8af669c11e38fb009442f4acd2e0af178"
+   },
+   {
+    "outputHash": "6149eeddd64b702b26bc610c22c09918bf788b581a28c52a67e9b6a2e2ffa94f",
+    "outputIndex": 0,
+    "iasset": "iUSD",
+    "collateralAsset": "7d9e4a0ee1a3f5d5ff8159ea91a83310cf2795ee7a87170c7aea05ae.55534472",
+    "availableLiquidity": 20414240590,
+    "collateralToIassetRatio": 1,
+    "mintingFeePercent": 0.1,
+    "redemptionFeePercent": 0.5,
+    "mintingEnabled": true,
+    "redemptionEnabled": true,
+    "feeManager": "eae0f4caacc354a92242ab7c2cee2bbbbf70c699196ae911e9642579",
+    "minMintOrderAmount": 10000,
+    "minRedemptionOrderAmount": 10000,
+    "stableswapValHash": "c030d7bb58a661dd82c30fa8af669c11e38fb009442f4acd2e0af178"
+   }
+  ]
+ },
+ "status": "ok"
+}

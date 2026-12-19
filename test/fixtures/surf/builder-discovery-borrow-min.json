@@ -1,0 +1,22 @@
+{
+ "source": "live",
+ "method": "POST",
+ "url": "/api/borrow",
+ "request": {
+  "request": {
+   "poolId": "11c4d519326f161c4436130b0e210d0575b0310f1d383d33fd1f8d5aa42917cc:0",
+   "address": "addr1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9m6rh",
+   "amount": 1000000,
+   "collateralAmount": 1000000
+  }
+ },
+ "note": "business rule surfaced: min 20 ADA borrow; amount in base units",
+ "recordedAt": "2026-12-19T17:53:36.361Z",
+ "response": {
+  "httpStatus": 400,
+  "body": {
+   "error": "Borrowed value must be at least 20 ADA"
+  }
+ },
+ "status": "ok"
+}

@@ -1,0 +1,92 @@
+PROBE { liqwid { bogusField } }... -> type=None | Cannot query field "bogusField" on type "LiqwidQueries".
+PROBE { swap { bogusField } }... -> type=None | Cannot query field "bogusField" on type "SwapAggregatorRequests". [Suggestion hidden]
+PROBE { agora { bogusField } }... -> type=None | Cannot query field "bogusField" on type "AgoraQueries".
+PROBE { realfi { bogusField } }... -> type=None | Cannot query field "bogusField" on type "RealfiQueries".
+PROBE { historical { bogusField } }... -> type=None | Cannot query field "bogusField" on type "HistoricalQueries".
+PROBE { lq { bogusField } }... -> type=None | Cannot query field "bogusField" on type "LQQueries".
+PROBE { analytics { bogusField } }... -> type=None | Cannot query field "bogusField" on type "AnalyticsQueries".
+PROBE { meta { bogusField } }... -> type=None | Cannot query field "bogusField" on type "MetaQueries".
+
+stage3 note: nested-type introspection may fail on this server; using bogus-probe instead
+PROBE { liqwid { data { bogusField } } }... -> type=None | Cannot query field "bogusField" on type "LiqwidData".
+--- ROUND 2: field enumeration (fixed regex) ---
+liqwid. -> LiqwidQueries
+== LiqwidQueries ==
+   data()
+   transactions()
+   calculations()
+liqwid.data -> LiqwidData
+== LiqwidData ==
+   proofOfStakeApy()
+   asset(input)
+   assets(input)
+   market(input)
+   markets(input)
+   loans(input)
+   supply(input)
+   borrow(input)
+   liquidity(input)
+   interpolatedDeposits(input)
+swap. -> SwapAggregatorRequests
+== SwapAggregatorRequests ==
+   estimate(estimateInput)
+   build(buildInput)
+   notify(input)
+   cancel(input)
+   orders(input)
+   tokens(input)
+   tokensMetadata(input)
+   dexes(type)
+agora. -> AgoraQueries
+== AgoraQueries ==
+   data()
+   transactions()
+realfi. -> RealfiQueries
+== RealfiQueries ==
+   data()
+   transactions()
+historical. -> HistoricalQueries
+== HistoricalQueries ==
+   transactions(input)
+   yieldEarned(input)
+   transactionMarketState(input)
+   transactionMarketParams(input)
+   transactionOracle(input)
+lq. -> LQQueries
+== LQQueries ==
+   totalSupply()
+   circulatingSupply()
+   treasury()
+   staked()
+   price(input)
+   currencySymbol()
+analytics. -> AnalyticsQueries
+== AnalyticsQueries ==
+   overview(startDate,endDate)
+   markets(startDate,endDate)
+   marketParamsHistory(marketId,startDate,endDate)
+   marketHistory(marketId,startDate,endDate,interval)
+   fees(startDate,endDate)
+meta. -> MetaQueries
+== MetaQueries ==
+   apiVersion()
+   network()
+currencyExchangeRate. -> CurrencyExchangeRate
+== CurrencyExchangeRate ==
+   source()
+   target()
+   value()
+   timestamp()
+liqwid.data.transactions -> LiqwidData
+== LiqwidData ==
+   proofOfStakeApy()
+   asset(input)
+   assets(input)
+   market(input)
+   markets(input)
+   loans(input)
+   supply(input)
+   borrow(input)
+   liquidity(input)
+   interpolatedDeposits(input)
+swap raw err: {'errors': [{'message': 'Cannot query field "bogusField" on type "SwapAggregatorRequests". [Suggestion hidden]', 'locations': [{'line': 1, 'column': 10}], 'extensions': {'code': 'GRAPHQL_VALIDATION_FA

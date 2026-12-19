@@ -1,0 +1,28 @@
+{
+ "source": "live",
+ "method": "POST",
+ "url": "graphql",
+ "request": "{ liqwid { transactions { bogusField } } }",
+ "note": "error reveals type LiqwidTransactions",
+ "recordedAt": "2026-12-19T17:53:20.891Z",
+ "response": {
+  "httpStatus": 200,
+  "body": {
+   "errors": [
+    {
+     "message": "Cannot query field \"bogusField\" on type \"LiqwidTransactions\".",
+     "locations": [
+      {
+       "line": 1,
+       "column": 27
+      }
+     ],
+     "extensions": {
+      "code": "GRAPHQL_VALIDATION_FAILED"
+     }
+    }
+   ]
+  }
+ },
+ "status": "ok"
+}

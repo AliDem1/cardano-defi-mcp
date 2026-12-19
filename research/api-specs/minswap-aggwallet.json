@@ -1,0 +1,76 @@
+{
+ "get": {
+  "summary": "Query wallet balances and token information",
+  "parameters": [
+   {
+    "name": "address",
+    "in": "query",
+    "required": true,
+    "schema": {
+     "type": "string"
+    },
+    "example": "addr1...",
+    "description": "Cardano wallet address to query\n- Supports both bech32 and hex format addresses\n- Byron (legacy) addresses are not supported\n- Will be normalized to bech32 format in response\n"
+   },
+   {
+    "name": "amount_in_decimal",
+    "in": "query",
+    "required": false,
+    "schema": {
+     "type": "boolean"
+    },
+    "description": "If true, all token balances are returned as decimal strings (e.g., \"1.5\" ADA),\nnot the smallest unit (e.g., \"1500000\" lovelace). If false or omitted, balances are in smallest unit.\n"
+   }
+  ],
+  "responses": {
+   "200": {
+    "description": "Detailed wallet balance information including ADA and native tokens",
+    "content": {
+     "application/json": {
+      "schema": {
+       "type": "object",
+       "properties": {
+        "wallet": {
+         "type": "string",
+         "description": "The wallet address in bech32 format\nExample: \"addr1...\"\n",
+         "example": "addr1..."
+        },
+        "ada": {
+         "type": "string",
+         "description": "ADA balance.\n- 1 ADA = 1,000,000 lovelace\n- Returned as string to handle large numbers accurately\nExamples:\n- \"1.5\" (with amount_in_decimal=true) means 1.5 ADA \n- \"1000000\" (with amount_in_decimal=false) means 1 ADA\n",
+         "example": "5000000"
+        },
+        "minimum_lovelace": {
+         "type": "string",
+         "description": "Minimum required ADA for the wallet.\nThis represents the minimum ADA required to hold native tokens due to the Cardano protocol's UTxO rules.\nExamples:\n- \"1.5\" (with amount_in_decimal=true) means 1.5 ADA \n- \"1000000\" (with amount_in_decimal=false) means 1 ADA\n"
+        },
+        "balance": {
+         "type": "array",
+         "description": "Array of token balances held in the wallet.\nEach entry represents a different token's balance and metadata.\nADA is included as the entry with token_id \"lovelace\".\n",
+         "items": {
+          "type": "object",
+          "description": "Token balance entry with asset information",
+          "properties": {
+           "asset": {
+            "$ref": "#/components/schemas/Asset",
+            "description": "Detailed information about the token"
+           },
+           "amount": {
+            "type": "string",
+            "description": "Token balance\nExamples:\n- \"1.5\" (with amount_in_decimal=true) means 1.5 ADA \n- \"1000000\" (with amount_in_decimal=false) means 1 ADA\nNote: Always returned as string to handle large numbers accurately\n"
+           }
+          }
+         }
+        },
+        "amount_in_decimal": {
+         "type": "boolean",
+         "description": "Whether amount_in_decimal is enabled or not"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "source": "live",
+ "method": "GET",
+ "url": "/tvl/minswap",
+ "recordedAt": "2026-12-19T17:53:43.647Z",
+ "response": 10369896.449190874,
+ "status": "ok"
+}

@@ -1,0 +1,107 @@
+{
+ "source": "live",
+ "method": "POST",
+ "url": "/estimate",
+ "request": {
+  "tokenIn": "lovelace",
+  "tokenOut": "29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c64d494e",
+  "amountBase": "1500000n",
+  "slippageBps": 50,
+  "allowMultiHops": false
+ },
+ "recordedAt": "2026-12-19T17:53:17.882Z",
+ "response": {
+  "adapterId": "minswap-aggregator",
+  "tokenIn": "lovelace",
+  "tokenOut": "29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c64d494e",
+  "amountInBase": "1500000",
+  "amountOutBase": "81416813",
+  "minAmountOutBase": "81011754",
+  "fees": {
+   "lp": "4500",
+   "dex": "1900000",
+   "aggregator": "850000",
+   "deposits": "2000000"
+  },
+  "feeUnitsVerified": false,
+  "priceImpactPct": 0.32851071860028175,
+  "routes": [
+   [
+    {
+     "protocol": "VyFinance",
+     "poolId": "a72dc0efe67f5bba75c782a30ee2f77cf3016b18c1af47942c321f67.567946695f4144412f4d494e5f4c50",
+     "poolOutRef": "18547282ce97a91dd34bf3042de5db811ec438c0b3ff4a1738148d7bc6072284#0",
+     "amountIn": "1500000",
+     "amountOut": "81416813"
+    }
+   ]
+  ],
+  "asOf": "2026-12-19T17:53:17.882Z",
+  "raw": {
+   "body": {
+    "amount": "1500000",
+    "token_in": "lovelace",
+    "token_out": "29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c64d494e",
+    "slippage": 0.5,
+    "allow_multi_hops": false,
+    "allow_non_atomic_multi_hops": false,
+    "amount_in_decimal": false
+   },
+   "response": {
+    "token_in": "lovelace",
+    "token_out": "29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c64d494e",
+    "amount_in": "1500000",
+    "amount_out": "81416813",
+    "min_amount_out": "81011754",
+    "total_lp_fee": "4500",
+    "total_dex_fee": "1900000",
+    "deposits": "2000000",
+    "avg_price_impact": 0.32851071860028175,
+    "paths": [
+     [
+      {
+       "lp_token": "a72dc0efe67f5bba75c782a30ee2f77cf3016b18c1af47942c321f67567946695f4144412f4d494e5f4c50",
+       "token_in": "lovelace",
+       "token_out": "29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c64d494e",
+       "amount_in": "1500000",
+       "amount_out": "81416813",
+       "min_amount_out": "81011754",
+       "lp_fee": "4500",
+       "dex_fee": "1900000",
+       "deposits": "2000000",
+       "price_impact": 0.32851071860028175,
+       "pool_id": "a72dc0efe67f5bba75c782a30ee2f77cf3016b18c1af47942c321f67.567946695f4144412f4d494e5f4c50",
+       "protocol": "VyFinance",
+       "pool_out_ref": "18547282ce97a91dd34bf3042de5db811ec438c0b3ff4a1738148d7bc6072284#0"
+      }
+     ]
+    ],
+    "aggregator_fee": "850000",
+    "aggregator_fee_percent": 0.1,
+    "tokens": {
+     "lovelace": {
+      "token_id": "lovelace",
+      "logo": "https://static.minswap.org/coin-logo/fff556bd223f42e3a5ef6e01462086d949651fcd351342fbca4550cf7e375795.png",
+      "ticker": "ADA",
+      "is_verified": true,
+      "project_name": "Cardano",
+      "price_by_ada": 1,
+      "decimals": 6
+     },
+     "29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c64d494e": {
+      "token_id": "29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c64d494e",
+      "logo": "https://static.minswap.org/coin-logo/3cc3603603362473a85d1c39f71968a5afe387bb45c6d51a791fa2bb632bde6f.png",
+      "ticker": "MIN",
+      "is_verified": true,
+      "price_by_ada": 0.0186,
+      "price_by_usd": 0.0024738,
+      "project_name": "Minswap",
+      "decimals": 6
+     }
+    },
+    "amount_in_decimal": false
+   }
+  }
+ },
+ "status": "ok"
+}

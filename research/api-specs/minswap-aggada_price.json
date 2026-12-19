@@ -1,0 +1,56 @@
+{
+ "get": {
+  "summary": "Get current ADA price in USD",
+  "parameters": [
+   {
+    "name": "currency",
+    "in": "query",
+    "required": true,
+    "schema": {
+     "type": "string",
+     "enum": [
+      "usd"
+     ]
+    },
+    "example": "usd",
+    "description": "Currency code to get ADA price in.\n"
+   }
+  ],
+  "responses": {
+   "200": {
+    "description": "Current ADA price and 24-hour change in USD",
+    "content": {
+     "application/json": {
+      "schema": {
+       "type": "object",
+       "properties": {
+        "currency": {
+         "type": "string",
+         "description": "The requested currency code in lowercase\n",
+         "example": "usd"
+        },
+        "value": {
+         "type": "object",
+         "nullable": true,
+         "description": "Price information (null if price data unavailable)\n",
+         "properties": {
+          "change_24h": {
+           "type": "number",
+           "description": "24-hour price change percentage\n- Positive value: price increased\n- Negative value: price decreased\nExample: -2.34 means price dropped 2.34%\n",
+           "example": -2.34
+          },
+          "price": {
+           "type": "number",
+           "description": "Current price in USD\nExample: 0.75 means 1 ADA = $0.75 USD\n",
+           "example": 0.75
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
