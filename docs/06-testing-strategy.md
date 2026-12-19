@@ -19,6 +19,7 @@
 | L6 Security suite | policy-denial matrix (every rule), prompt-injection fixtures (hostile token metadata/API payloads), webhook-spoofing, stale-price, wrong-network, audit tamper | none | every commit |
 | L7 E2E manual (capped) | documented mainnet procedure with dedicated test wallet: quote→build→sign→submit→explorer verify, per adapter per release | mainnet | release gate |
 | L8 Client compatibility | tools/list + representative calls in Claude Desktop, Cursor, Claude Code (+ any MCP host) | live reads | per release |
+| L9 **Full-feature E2E** | `scripts/e2e-full.ts` — all 26 tools through real MCP stdio against isolated config dirs; daemon ticks (wick-guard fire pipeline); policy-denial + wrong-network + impact-gate matrices; CLI flags; config failure modes; secrets non-leak; audit hash-chain verification; asserts **no tx ever submitted**. 92 checks: `npm run e2e` | live (polite) + isolated dirs | per release + on demand |
 
 ## 2. Network support matrix (verified 2026-12-19; gaps → OQs)
 

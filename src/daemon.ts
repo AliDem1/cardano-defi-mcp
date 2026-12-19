@@ -4,11 +4,15 @@
  * Evaluates armed price triggers, builds action transactions when conditions fire
  * (multi-source + wick-guarded), and queues them for human approval. v1 NEVER
  * auto-signs — pre-authorized execution is a Phase-5+, red-team-gated feature.
+ *
+ * Run directly:        node dist/daemon.js [--once]
+ * Or via main entry:   cardano-defi-mcp --daemon [--once]
  */
+import { pathToFileURL } from 'node:url';
 import { createApp } from './app.js';
 import { SERVER_NAME, SERVER_VERSION } from './server/server.js';
 
-async function main(): Promise<void> {
+export async function runDaemon(): Promise<void> {
   const once = process.argv.includes('--once');
   const deps = createApp();
   deps.audit.log({
@@ -20,7 +24,7 @@ async function main(): Promise<void> {
     mode: deps.cfg.mode,
   });
   process.stderr.write(
-    `${SERVER_NAME} daemon v${SERVER_VERSION} — interval ${deps.cfg.daemonIntervalSeconds}s${once ? ' (single tick)' : ''}, network=${deps.cfg.network}\n`,
+    `${SERVER_NAME} daemon v${SERVER_VERSION} — interval ${deps.cfg.daemonIntervalSeconds}s${once ? ' (single tick)' : ''}, network=${deps.cfg.network} mode=${deps.cfg.mode}\n`,
   );
 
   const tick = async (): Promise<void> => {
@@ -31,7 +35,7 @@ async function main(): Promise<void> {
         process.stderr.write(`[tick] checked=${r.checked} fired=${JSON.stringify(r.fired)} errors=${JSON.stringify(r.errors)}\n`);
       }
     } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e);
+      const msg = e instanceof Error ? (e.stack ?? e.message) : String(e);
       deps.audit.log({ event: 'daemon_tick_error', error: msg });
       process.stderr.write(`[tick error] ${msg}\n`);
     }
@@ -50,7 +54,13 @@ async function main(): Promise<void> {
   process.on('SIGTERM', shutdown);
 }
 
-main().catch((e: unknown) => {
-  process.stderr.write(`fatal: ${e instanceof Error ? (e.stack ?? e.message) : String(e)}\n`);
-  process.exit(1);
-});
+// Direct execution (node dist/daemon.js). When imported (index.ts --daemon branch),
+// the caller invokes runDaemon() — this guard prevents double-start.
+const invokedDirectly =
+  process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (invokedDirectly) {
+  runDaemon().catch((e: unknown) => {
+    process.stderr.write(`fatal: ${e instanceof Error ? (e.stack ?? e.message) : String(e)}\n`);
+    process.exit(1);
+  });
+}

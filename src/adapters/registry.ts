@@ -29,10 +29,15 @@ export class AdapterRegistry {
     return [...this.map.values()];
   }
 
-  /** Adapters implementing a capability, optionally filtered by network support. */
+  /** Adapters implementing a capability, optionally filtered by network support.
+   *  Blocked adapters (blockedReason set — missing key / unverified endpoints) are never
+   *  routed; they stay in list() for honest health/inventory reporting. */
   withCap(cap: Capability, network?: Network): DeFiAdapter[] {
     return this.list().filter(
-      (a) => typeof a[cap] === 'function' && (!network || a.networkSupport.includes(network)),
+      (a) =>
+        !a.blockedReason &&
+        typeof a[cap] === 'function' &&
+        (!network || a.networkSupport.includes(network)),
     );
   }
 }

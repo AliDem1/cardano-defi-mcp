@@ -160,5 +160,13 @@ Research probes (LOG §A–§K) **feed** V1–V4 but never substitute for the ga
 | I2 Evolution / I3 Scalus | ⬜ | Phase 2 — ledger-level simulation upgrade (D16) |
 | I6 Chain provider | ✅ | Decision: **Koios default** (keyless, live ✓); Blockfrost optional via secrets.env |
 
-**Not yet covered by V-gates (honest):** ledger-level simulation · trigger-fire E2E · funded-wallet submit E2E ·
+**Not yet covered by V-gates (honest):** ledger-level simulation · funded-wallet submit happy-path E2E ·
 DexHunter/FluidTokens live · AlphaGrowth per-tool smoke.
+
+**Audit addendum (2026-12-19, LOG §M16–M22):** `scripts/e2e-full.ts` (92 checks, `npm run e2e`) exercises every
+tool through the built server — write paths verified up to the API boundary with typed errors (dummy sender,
+nothing submitted), trigger fire-pipeline verified through 2 daemon ticks (wick guard → fire → honest build
+error → audit), policy/network/impact gates verified live, audit hash-chains verified, secrets proven
+non-leaking. Three product fixes came out of the full-file audit: `--daemon` flag now actually routes to the
+daemon (was advertised but unimplemented); wrong-network build guards (UNSUPPORTED_NETWORK); blocked stub
+adapters no longer routed as quote candidates (withCap filter + `blockedReason` interface field).

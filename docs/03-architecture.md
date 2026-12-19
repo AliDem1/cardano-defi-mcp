@@ -325,10 +325,13 @@ Every error carries: what happened, which adapter/rule, suggested next action, a
 
 ```
 ~/.cardano-defi-mcp/
-├── config.json          # network, policy, adapter toggles, notifier, cache TTLs
-├── secrets.env          # 0600 perms: BLOCKFROST_API_KEY?, DEXHUNTER_PARTNER_ID?, FLUIDTOKENS_KEY?, NEXUS_KEY?
-├── audit/               # append-only JSONL (one file per day)
-└── jobs.sqlite          # trigger jobs + cache
+├── config.json          # network, mode, policy, adapter toggles, notifier, cache TTLs
+├── secrets.env          # 0600: BLOCKFROST_PROJECT_ID, DEXHUNTER_PARTNER_ID, FLUIDTOKENS_API_KEY, NEXUS_API_KEY, NOTIFY_WEBHOOK_URL
+├── audit.jsonl          # append-only hash-chained JSONL (tool calls, policy decisions, builds, triggers)
+├── builds.json          # BuildStore: unsigned CBOR records + expiry + policyCtx (max 100)
+├── triggers.json        # TriggerStore: jobs, pending actions, history
+├── policy-state.json    # daily-budget consumption counters (date-scoped)
+└── proposals/           # policy-change proposals — human-applied, NEVER auto-applied
 ```
 - Secrets only via `secrets.env` (0600) or environment; **never** in config.json, logs, or tool output;
   redaction middleware scrubs known secret shapes from logs/audit.

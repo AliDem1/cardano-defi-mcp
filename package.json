@@ -27,6 +27,7 @@
     "test:watch": "vitest",
     "record-fixtures": "tsx scripts/record-fixtures.ts",
     "smoke": "tsx scripts/smoke.ts",
+    "e2e": "npm run build && tsx scripts/e2e-full.ts",
     "verify": "npm run typecheck && npm run build && npm run test && npm run smoke"
   },
   "dependencies": {

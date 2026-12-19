@@ -51,6 +51,25 @@ describe('AdapterRegistry', () => {
     expect(r.list()).toHaveLength(3);
   });
 
+  it('withCap excludes blocked adapters (key-gated stubs are never routed)', () => {
+    const r = new AdapterRegistry();
+    const blockedStub: DeFiAdapter = {
+      id: 'blocked-stub',
+      displayName: 'blocked stub',
+      networkSupport: ['mainnet'],
+      blockedReason: 'key required (OQ-4)',
+      health: async () => ({ id: 'blocked-stub', ok: false, lastCheck: '', blockedReason: 'key required (OQ-4)' }),
+      quote: async () => {
+        throw new Error('must never be routed');
+      },
+    };
+    r.register(fake('agg', { quote: true }, ['mainnet']));
+    r.register(blockedStub);
+    expect(r.withCap('quote').map((a) => a.id)).toEqual(['agg']);
+    expect(r.get('blocked-stub')).toBeDefined(); // still listed for health/inventory
+    expect(r.list()).toHaveLength(2);
+  });
+
   it('re-registering the same id replaces', () => {
     const r = new AdapterRegistry();
     r.register(fake('dup'));

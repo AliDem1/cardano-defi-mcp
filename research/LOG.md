@@ -147,6 +147,19 @@ Commands are reproducible with `curl`; artifacts saved under `research/`.
 | M14 | **C1/T1 probes — BLOCKED on user approval** | `npx -y @indigoprotocol/indigo-mcp` + `npx @open-wallet-standard/core` execute third-party packages; command was not approved in session | Roster marked "pending user approval"; everything else complete |
 | M15 | **First red suite — process lesson** | 12 initial failures: 5 = module-level HTTP cache leaking across tests (fixed via `test/setup.ts` global isolation), 7 = test-authoring errors (fixture name "Minswap DEX", 25-item truncation cap, float equality 5.2/100, wrong assertions) — all fixed, none masked | `npm run verify` = typecheck+build+test+smoke now the standard gate |
 
+## N. Full-audit phase — every file, every feature (2026-12-19)
+
+| # | Item | Detail | Result |
+|---|------|--------|--------|
+| N1 | **Complete file audit** | Every src/ + scripts/ file read entirely (tools.ts 930 lines, engine, store, handoff, notifier, portfolio, quotes, explain, simulate, cbor, all 11 adapters, config, errors, amounts, http, policy, audit, index, daemon, server, record-fixtures) | Found 2 real bugs + 1 product flaw (N2–N4); everything else verified consistent with docs |
+| N2 | **Bug fix: `--daemon` unimplemented** | index.ts usage advertised `--daemon [--once]` but main() never handled it — would have silently started an MCP server instead of the daemon (README quickstart was wrong) | Fixed: daemon.ts exports `runDaemon()` with direct-execution guard; index.ts routes `--daemon` via dynamic import. E2E-verified (`index.js --daemon --once` exits 0, stderr says daemon) |
+| N3 | **Bug fix: missing wrong-network build guards** | With `network: preprod` config, `build_swap_tx`/`cancel_swap_orders`/agg submit could build/submit MAINNET txs (app maps preprod→mainnet for the aggregator; quote path fail-closed via registry, build path bypassed it) | Fixed: `UNSUPPORTED_NETWORK` guards on build_swap_tx, cancel_swap_orders, submit agg route, build_lending (liqwid effective-net + surf). E2E-verified on preprod dir |
+| N4 | **Product flaw: blocked stubs routed as quote candidates** | DexHunter/FluidTokens stubs expose capability methods (throwing) → `withCap('quote')` counted them → best_swap_quote emitted 2 noise warnings per call and never fired its single-source warning | Fixed: `blockedReason` added to DeFiAdapter interface; stubs expose it publicly; `withCap` skips blocked adapters (they stay in `list()` for honest health). Registry unit test added |
+| N5 | **Docs accuracy fixes** | SECURITY.md said `audit/` dir; actual layout is `audit.jsonl` + `builds.json` + `triggers.json` + `policy-state.json` + `proposals/` | docs/03 §10 + SECURITY.md corrected to match code |
+| N6 | **New: scripts/e2e-full.ts** | 92-check full-feature E2E through the REAL MCP stdio protocol: all 26 tools (live APIs, isolated config dirs), policy-denial matrix, cap/impact gates, wrong-network guards, trigger create/validate/cancel + wick-guard fire pipeline via 2 daemon ticks, CLI flags, invalid/missing config exits, secrets non-leak, audit hash-chain verification, asserts **zero tx_submitted events** | **63 PASS · 29 EXPECTED-FAIL · 0 FAIL**. Added `npm run e2e` |
+| N7 | **Suite totals post-audit** | typecheck ✓ · build ✓ · 182 unit/contract + 9 live = **191/191** ✓ · smoke ✓ (26 tools) · e2e 92 checks ✓ | `npm run verify` green |
+| N8 | **Honest coverage boundaries (unchanged)** | Funded-wallet happy-path (build→sign→submit), DexHunter/FluidTokens live (keys), indigo-mcp composition (C1 — needs user approval for npx), ledger-level simulation (Phase 2), trigger auto-fire with real builds (needs funded sender) | Documented in README limitations + roster §8 |
+
 ## Saved artifacts index
 
 ```

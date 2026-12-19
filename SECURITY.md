@@ -8,7 +8,7 @@
 - **Read-only by default.** Config `mode: "read-only"` ships as the default. Writes require explicit opt-in
   (`gated-writes`) and pass the policy engine **at build AND at submit time**: adapter allowlist, per-asset caps
   (10 ADA default lovelace cap), slippage floor, price-impact max, tx expiry, structural-simulation gate.
-- **Tamper-evident audit.** Append-only, hash-chained JSONL (`~/.cardano-defi-mcp/audit/`) records every tool
+- **Tamper-evident audit.** Append-only, hash-chained JSONL (`~/.cardano-defi-mcp/audit.jsonl`) records every tool
   call, policy decision, build, and trigger event. Strict hash verification detects payload tampering
   (regression-tested — LOG M3).
 - **Secret hygiene.** Redaction middleware masks configured secret values in errors and audit output;

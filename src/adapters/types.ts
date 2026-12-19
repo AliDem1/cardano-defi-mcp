@@ -102,6 +102,9 @@ export interface DeFiAdapter {
   id: string;
   displayName: string;
   readonly networkSupport: readonly Network[];
+  /** When set, the adapter is provisionally blocked (missing key / unverified endpoints):
+   *  capability routing (withCap) skips it until unblocked; health() explains why. */
+  readonly blockedReason?: string;
   health(): Promise<AdapterHealth>;
   rates?(): Promise<RateQuote[]>;
   positions?(owner: string): Promise<Position[]>;

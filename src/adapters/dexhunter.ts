@@ -17,7 +17,8 @@ export class DexHunterAdapter implements DeFiAdapter {
 
   constructor(private partnerId?: string) {}
 
-  private get blocked(): string {
+  /** Public via the interface: capability routing skips blocked adapters. */
+  get blockedReason(): string {
     return this.partnerId
       ? 'DexHunter: partner key present but endpoints are unverified (roster S2 — needs a V-gate run against the live API).'
       : 'DexHunter: X-Partner-Id API key required. Self-serve signup: https://app.dexhunter.io/partners (docs/07 OQ-4).';
@@ -28,13 +29,13 @@ export class DexHunterAdapter implements DeFiAdapter {
       id: this.id,
       ok: false,
       lastCheck: nowIso(),
-      blockedReason: this.blocked,
+      blockedReason: this.blockedReason,
       detail: this.partnerId ? 'key present, endpoints unverified' : 'no partner key configured',
     };
   }
 
   private unavailable(): never {
-    throw new TypedError('ADAPTER_UNAVAILABLE', this.blocked, { docs: 'https://docs.dexhunter.io' });
+    throw new TypedError('ADAPTER_UNAVAILABLE', this.blockedReason, { docs: 'https://docs.dexhunter.io' });
   }
 
   async quote(): Promise<never> { return this.unavailable(); }

@@ -33,6 +33,12 @@ async function main(): Promise<void> {
     process.stdout.write(`${SERVER_VERSION}\n`);
     return;
   }
+  if (args.includes('--daemon')) {
+    // Trigger daemon entry (docs/03 §7): resident tick loop, or single tick with --once.
+    const { runDaemon } = await import('./daemon.js');
+    await runDaemon();
+    return;
+  }
   const deps = createApp();
   const server = createServer(deps);
   const transport = new StdioServerTransport();

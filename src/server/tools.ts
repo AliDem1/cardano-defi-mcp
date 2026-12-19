@@ -460,6 +460,15 @@ export function registerAllTools(server: McpServer, deps: AppDeps): void {
       sender?: string; tokenIn: string; tokenOut: string; amount: string; decimals?: number; slippageBps: number;
       includeProtocols?: string[]; excludeProtocols?: string[];
     }) => {
+      // Wrong-network guard (docs/04 T7): the aggregator is mainnet-only (OQ-2) —
+      // refuse builds on any other configured network instead of silently building mainnet txs.
+      if (!deps.agg.networkSupport.includes(deps.cfg.network)) {
+        throw new TypedError(
+          'UNSUPPORTED_NETWORK',
+          `Minswap Aggregator has no ${deps.cfg.network} endpoint (OQ-2) — swap builds are mainnet-only`,
+          { network: deps.cfg.network, supported: [...deps.agg.networkSupport] },
+        );
+      }
       const sender = requireSender(args, deps);
       const tokenIn = normalizeTokenInput(args.tokenIn);
       const tokenOut = normalizeTokenInput(args.tokenOut);
@@ -545,6 +554,11 @@ export function registerAllTools(server: McpServer, deps: AppDeps): void {
       const warnings: string[] = [];
 
       if (args.protocol === 'liqwid') {
+        // Liqwid has no preprod endpoint — config preprod maps to preview (documented in app.ts).
+        const effNet = network === 'preprod' ? 'preview' : network;
+        if (!deps.liqwid.networkSupport.includes(effNet)) {
+          throw new TypedError('UNSUPPORTED_NETWORK', `Liqwid has no ${network} endpoint`, { network });
+        }
         if (!['supply', 'withdraw', 'borrow'].includes(args.action)) {
           throw new TypedError('NOT_IMPLEMENTED', `Liqwid action "${args.action}" is not wired — verified builders (OQ-5, probed 2026-12-19): supply, withdraw, borrow, modifyBorrow, liquidation (last two via rawTransactions passthrough). Surf covers borrow/repay-style actions today.`, {
             probeMethod: 'research/LOG.md C3 + M-section discovery',
@@ -618,6 +632,9 @@ export function registerAllTools(server: McpServer, deps: AppDeps): void {
       }
 
       // ---- Surf ----
+      if (!(deps.surf.networkSupport as readonly string[]).includes(network)) {
+        throw new TypedError('UNSUPPORTED_NETWORK', `Surf has no ${network} endpoint — lending builds are mainnet-only`, { network });
+      }
       const method = SURF_METHODS[args.action];
       if (!method) throw new TypedError('VALIDATION', `unsupported surf action "${args.action}"`);
       const req: Record<string, unknown> = { ...(args.request ?? {}) };
@@ -674,6 +691,9 @@ export function registerAllTools(server: McpServer, deps: AppDeps): void {
       let txHash: string;
       let raw: unknown;
       if (adapterId === 'minswap-aggregator') {
+        if (!deps.agg.networkSupport.includes(deps.cfg.network)) {
+          throw new TypedError('UNSUPPORTED_NETWORK', `Minswap Aggregator has no ${deps.cfg.network} endpoint — cannot submit`, { network: deps.cfg.network });
+        }
         if (!args.witnessSet) {
           throw new TypedError('VALIDATION', 'minswap-aggregator submission requires witnessSet (CIP-30 signTx output)', { hint: 'wallet.signTx(cbor) → witness set, merged or passed as-is' });
         }
@@ -729,6 +749,9 @@ export function registerAllTools(server: McpServer, deps: AppDeps): void {
     WRITE,
     z.object({ sender: z.string().optional(), orders: z.array(z.any()).min(1) }),
     async (args: { sender?: string; orders: unknown[] }) => {
+      if (!deps.agg.networkSupport.includes(deps.cfg.network)) {
+        throw new TypedError('UNSUPPORTED_NETWORK', `Minswap Aggregator has no ${deps.cfg.network} endpoint — cancel builds are mainnet-only`, { network: deps.cfg.network });
+      }
       const sender = requireSender(args, deps);
       deps.policy.assertWrite({ adapterId: 'minswap-aggregator', network: deps.cfg.network });
       const built = await deps.agg.cancelTx({ sender, orders: args.orders });
