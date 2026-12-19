@@ -180,3 +180,10 @@ New coverage: notifier delivery (real local HTTP server), BuildStore.markSubmitt
 yield_pools/borrow_markets smoke-tested live with real data — 101KB Cardano pool data incl. Indigo IUSD;
 other 38 tools inventoried), **R8 → ✅** (real-address happy path via e2e; free-tier limits not load-tested —
 etiquette documented). Test totals: **200/200** (191 fixture + 9 live).
+
+**Audit round 3 (2026-12-19, LOG §P):** validation hardening via a red→green cycle — zero/negative amounts
+now rejected locally (fail-closed, before any network call; previously a zero-amount `lend_supply` trigger
+could get ARMED), witnessSet/signature get pre-network CBOR structural checks, portfolio ADA display is
+BigInt-safe, +4 Conway explain vectors. E2E de-flaked (deterministic sample-based freshness assertions;
+fire terminal-state conditional on live price agreement — guard fail-closing on rate limits is correct).
+Totals: **204/204 tests** (195 fixture + 9 live) · **E2E 111 checks, 0 fail** · smoke ✓.

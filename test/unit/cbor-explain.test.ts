@@ -170,3 +170,74 @@ describe('explainTx — human-readable output (the pre-signing safety net)', () 
 
 // keep bech32 import used (helpers re-export covers usage; this guards API shape)
 expect(bech32.decode(ADDR_STR).prefix).toBe('addr');
+
+describe('parseCardanoTx — richer Conway shapes (audit round 3)', () => {
+  it('positional body: validity start + reference inputs at documented indices', () => {
+    const refHash = new Uint8Array(32);
+    refHash.fill(0x22);
+    const body: unknown[] = [
+      [[hash32(0x11), 0n]],       // 0 inputs
+      [[ADDR, 1_000_000n]],        // 1 outputs
+      170_000n,                    // 2 fee
+      null,                        // 3 ttl
+      null, null, null, null,      // 4-7 certs/withdrawals/update/adhash
+      555_000n,                    // 8 validity start
+      null,                        // 9 mint
+      null, null,                  // 10-11
+      [[refHash, 1n]],             // 12 reference inputs (parser contract)
+    ];
+    const p = parseCardanoTx(cborHex(body));
+    expect(p.validityStart).toBe(555_000n);
+    expect(p.referenceInputs).toHaveLength(1);
+    expect(p.referenceInputs[0]).toMatchObject({ index: 1 });
+  });
+
+  it('map-bodied tx (Conway ledger encoding) + byte-key mint burn', () => {
+    const body = new Map<unknown, unknown>([
+      [0n, [[hash32(0x11), 0n]]],
+      [1n, [[ADDR, 2_000_000n]]],
+      [2n, 200_000n],
+      [3n, 999n],
+      [8n, 500n],
+      [9n, new Map([[unitBytes(), -3n]])],
+    ]);
+    const p = parseCardanoTx(cborHex([body, new Map([[0n, new Uint8Array(64)]])]));
+    expect(p.kind).toBe('full-tx');
+    expect(p.fee).toBe(200_000n);
+    expect(p.ttl).toBe(999n);
+    expect(p.validityStart).toBe(500n);
+    expect(p.mint).toEqual([{ unit: TOKEN_UNIT, quantity: -3n }]);
+    expect(p.outputs[0]?.lovelace).toBe(2_000_000n);
+    expect(p.extraFields).toHaveLength(0);
+  });
+
+  it('multi-unit output: two byte-string units with printable tickers', () => {
+    const unitAdaName = unitBytes('b'.repeat(56), '414441');
+    const value = new Map<unknown, unknown>([
+      [0n, 1_000_000n],
+      [unitBytes(), 500n],        // MIN
+      [unitAdaName, 7n],          // token named "ADA"
+    ]);
+    const hex = cborHex(bareBody({ outs: [[ADDR, value]] }));
+    const p = parseCardanoTx(hex);
+    const assets = p.outputs[0]?.assets ?? [];
+    expect(assets).toHaveLength(2);
+    expect(assets[0]).toMatchObject({ unit: TOKEN_UNIT, quantity: 500n, name: 'MIN' });
+    expect(assets[1].name).toBe('ADA');
+    const out = explainTx(hex);
+    expect(out.parsed.outputsDetailed[0]?.tokens).toHaveLength(2);
+  });
+
+  it('explain surfaces validity start and reference inputs', () => {
+    const refHash = new Uint8Array(32);
+    refHash.fill(0x33);
+    const body: unknown[] = [
+      [[hash32(0x11), 0n]], [[ADDR, 1_000_000n]], 170_000n, null,
+      null, null, null, null, 555_000n, null, null, null, [[refHash, 0n]],
+    ];
+    const out = explainTx(cborHex(body));
+    expect(out.text).toContain('Validity start: slot 555000');
+    expect(out.text).toContain('Reference inputs: 1');
+    expect(out.parsed.validityStartSlot).toBe('555000');
+  });
+});

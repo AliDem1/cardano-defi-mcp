@@ -13,6 +13,7 @@ import type { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import type { AppDeps } from '../app.js';
 import { formatFromBaseUnits, isTokenId, normalizeTokenInput, parseToBaseUnits } from '../util/amounts.js';
+import { decodeCborHex } from '../util/cbor.js';
 import { TypedError, typedError } from '../util/errors.js';
 import { redact } from '../util/http.js';
 import { secretValues } from '../util/config.js';
@@ -114,7 +115,15 @@ function parseAmount(args: { amount?: string; decimals?: number }, tokenIn: stri
       throw new TypedError('VALIDATION', `decimals is required for native token ${tokenIn} — find it via token_search or token_price`, { token: tokenIn });
     }
   }
-  return { base: parseToBaseUnits(String(args.amount), decimals), decimals };
+  const base = parseToBaseUnits(String(args.amount), decimals);
+  if (base <= 0n) {
+    throw new TypedError(
+      'VALIDATION',
+      `amount must be positive — got "${args.amount}" (zero/negative rejected fail-closed, before any network call)`,
+      { amount: args.amount },
+    );
+  }
+  return { base, decimals };
 }
 
 function expiresFromPolicy(deps: AppDeps): string {
@@ -577,6 +586,9 @@ export function registerAllTools(server: McpServer, deps: AppDeps): void {
         if (market.delisting) warnings.push(`market ${market.id} is DELISTING — withdraw/repay only`);
         const decimals = market.asset?.decimals ?? args.decimals ?? 6;
         const amountBase = parseToBaseUnits(args.amount, decimals);
+        if (amountBase <= 0n) {
+          throw new TypedError('VALIDATION', `amount must be positive — got "${args.amount}" (fail-closed)`, { amount: args.amount });
+        }
         const assetKey =
           market.asset?.currencySymbol && /^[0-9a-f]{56}$/i.test(market.asset.currencySymbol)
             ? market.asset.currencySymbol
@@ -697,11 +709,21 @@ export function registerAllTools(server: McpServer, deps: AppDeps): void {
         if (!args.witnessSet) {
           throw new TypedError('VALIDATION', 'minswap-aggregator submission requires witnessSet (CIP-30 signTx output)', { hint: 'wallet.signTx(cbor) → witness set, merged or passed as-is' });
         }
+        try {
+          decodeCborHex(args.witnessSet); // structural check BEFORE hitting the network (fail-closed)
+        } catch {
+          throw new TypedError('VALIDATION', 'witnessSet is not valid CBOR hex — pass the wallet signTx() output unchanged', {});
+        }
         raw = await deps.agg.submitSigned({ cbor: args.cbor, witnessSet: args.witnessSet });
         txHash = (raw as { txHash: string }).txHash;
       } else if (adapterId === 'liqwid') {
         if (!args.signature) {
           throw new TypedError('VALIDATION', 'liqwid submission requires signature (CIP-30 signTx output) — their mutation takes {signature, transaction: <unsigned cbor>}');
+        }
+        try {
+          decodeCborHex(args.signature); // structural check BEFORE hitting the network (fail-closed)
+        } catch {
+          throw new TypedError('VALIDATION', 'signature is not valid CBOR hex — pass the wallet signTx() output unchanged', {});
         }
         raw = await deps.liqwid.submitTransaction(args.signature, args.cbor);
         txHash = JSON.stringify(raw).slice(0, 160);
@@ -805,6 +827,9 @@ export function registerAllTools(server: McpServer, deps: AppDeps): void {
       }
       if (args.action.type === 'lend_supply') {
         if (!args.action.marketId || !args.action.amount) throw new TypedError('VALIDATION', 'lend_supply requires marketId + amount');
+        if (parseToBaseUnits(args.action.amount, args.action.decimals ?? 6) <= 0n) {
+          throw new TypedError('VALIDATION', `trigger amount must be positive — got "${args.action.amount}" (fail-closed)`, { amount: args.action.amount });
+        }
         const markets = await deps.liqwid.allMarkets();
         if (!markets.find((m) => m.id.toLowerCase() === args.action.marketId!.toLowerCase())) {
           throw new TypedError('VALIDATION', `unknown Liqwid market "${args.action.marketId}"`, { available: markets.slice(0, 30).map((m) => m.id) });

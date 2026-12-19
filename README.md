@@ -79,10 +79,10 @@ Trigger daemon: `node dist/index.js --daemon` (or `npm run daemon`).
 | Command | What it proves |
 |---------|----------------|
 | `npm run verify` | typecheck + build + tests + MCP stdio smoke — **the gate** |
-| `npm test` | 191 unit/contract tests against recorded live fixtures |
-| `RUN_LIVE_TESTS=1 npm test` | + 9 polite live adapter smoke tests (read-only, one call each) — **200 total** |
+| `npm test` | 195 unit/contract tests against recorded live fixtures |
+| `RUN_LIVE_TESTS=1 npm test` | + 9 polite live adapter smoke tests (read-only, one call each) — **204 total** |
 | `npm run smoke` | MCP stdio E2E: handshake, 26 tools, annotations, config reflection, error shapes |
-| `npm run e2e` | **Full-feature audit (103 checks):** every tool through real MCP stdio + daemon ticks (single + resident) + multi-process freshness + policy/network guards + audit-chain verification |
+| `npm run e2e` | **Full-feature audit (111 checks, deterministic):** every tool through real MCP stdio + daemon ticks (single + resident) + multi-process freshness + policy/network guards + audit-chain verification |
 | `npm run fixtures:record` | re-record fixtures from live APIs (drift check) |
 
 Every integration follows the **V0–V8 verification gates** (one project at a time, evidence logged): [docs/09-integration-roster.md](docs/09-integration-roster.md) · [research/LOG.md](research/LOG.md).

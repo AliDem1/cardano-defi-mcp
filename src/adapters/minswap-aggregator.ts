@@ -205,6 +205,8 @@ export class MinswapAggregatorAdapter implements DeFiAdapter {
         hint: 'sign the cbor with your wallet, then call submit_signed_tx with { cbor, witnessSet }',
       });
     }
+    // Submission retries are safe by design: the same signed CBOR hashes to the same tx
+    // hash and the network deduplicates — at-most-once semantics hold even with retries.
     const res = await this.post<unknown>('/finalize-and-submit-tx', {
       cbor: signed.cbor,
       witness_set: signed.witnessSet,

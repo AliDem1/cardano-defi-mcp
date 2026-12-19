@@ -187,6 +187,7 @@ export class LiqwidAdapter implements DeFiAdapter {
     return { cbor };
   }
 
+  /** Submission retries are safe: same signature+tx = same tx hash; the network deduplicates. */
   async submitTransaction(signature: string, transaction: string): Promise<unknown> {
     const q = `mutation SubmitTransaction($input: SubmitTransactionInput!) { submitTransaction(input: $input) }`;
     return this.gql(q, { input: { signature, transaction } });

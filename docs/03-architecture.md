@@ -227,7 +227,7 @@ Rules:
 interface Policy {
   network: 'mainnet' | 'preprod' | 'preview';
   mode: 'read-only' | 'gated-writes' | 'pre-authorized';   // default: read-only
-  adapters: { [id: string]: 'allow' | 'deny' };             // default: reads allow, writes deny
+  adapters: { [id: string]: 'allow' | 'deny' };             // per-adapter override; 'deny' blocks WRITES via that adapter (v1 semantics)
   writeRules: {
     maxAmountPerTx?: { [asset: string]: string };            // e.g. { lovelace: '50000000' }
     maxAmountPerDay?: { [asset: string]: string };
@@ -246,6 +246,8 @@ interface Policy {
   can only `propose_policy_change` (writes a pending proposal; a human applies it out-of-band).
 - Every write tool call evaluates policy **before** building and **again before** submitting; denials are
   typed errors (`POLICY_DENIED{rule}`) and audited.
+- `adapters: {deny}` gates **write** paths in v1 (`assertWrite`); read tools remain available —
+  per-adapter read gating is backlog. `get_policy` exposes the map so agents can see it.
 - `pre-authorized` mode (the "Jarvis" mode) requires: M3/M4 signing mode + per-trigger caps + expiry +
   contract allowlist + `requireReauthOnFire:false` explicitly set. Everything else defaults to human-in-loop.
 

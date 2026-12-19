@@ -6,6 +6,7 @@ import type { ChainAdapter } from '../adapters/chain.js';
 import type { SurfAdapter } from '../adapters/surf.js';
 import type { PriceService } from '../adapters/prices.js';
 import type { Position } from '../adapters/types.js';
+import { formatFromBaseUnits } from '../util/amounts.js';
 import { nowIso } from '../adapters/types.js';
 
 export interface PortfolioSummary {
@@ -50,7 +51,7 @@ export async function portfolioSummary(deps: {
   const withValues = balances.map((b) => {
     const out: { unit: string; quantity: string; ada?: string; usdValue?: number } = { ...b };
     if (b.unit === 'lovelace') {
-      out.ada = (Number(b.quantity) / 1_000_000).toFixed(6);
+      out.ada = formatFromBaseUnits(b.quantity, 6); // BigInt-safe: no float precision loss on large balances
       if (adaUsd !== null) out.usdValue = Number((Number(b.quantity) / 1_000_000) * adaUsd);
     }
     return out;
@@ -81,7 +82,7 @@ export async function portfolioSummary(deps: {
     positions,
     positionSources,
     totals: {
-      adaBalance: lovelace !== undefined ? (Number(lovelace) / 1_000_000).toFixed(6) : null,
+      adaBalance: lovelace !== undefined ? formatFromBaseUnits(lovelace, 6) : null,
       adaUsdValue: lovelace !== undefined && adaUsd !== null ? Number(((Number(lovelace) / 1_000_000) * adaUsd).toFixed(2)) : null,
       positionCount: positions.length,
     },

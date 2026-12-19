@@ -172,6 +172,19 @@ Commands are reproducible with `curl`; artifacts saved under `research/`.
 | O6 | **Fixture drift re-check** | `record-fixtures` re-run: 49 files re-recorded clean, error-probe shapes stable | Suite green post-re-record |
 | O7 | **Honest boundaries unchanged** | Funded-wallet submit happy path, DexHunter/FluidTokens live (keys), C1/T1 (user approval), ledger-level simulation (Phase 2), file locking (Phase 5 — mtime+atomic covers realistic server+daemon sharing; true locking when contention appears) | Documented in README + roster §8 |
 
+## P. Third audit round — validation edges, red→green fix cycle (2026-12-19)
+
+| # | Item | Detail | Result |
+|---|------|--------|--------|
+| P1 | **Round focus** | Behavioral edges the first two rounds couldn't see: input-validation (zero/negative amounts), submission-input integrity (witness/signature), display precision (BigInt), Conway parser shapes | 6 new E2E checks + 4 unit vectors written FIRST |
+| P2 | **RED run recorded (proof the tests bite)** | 5 failures: amount `0`/`-5` reached the live API (400 InvalidOrderAmountError instead of local VALIDATION); malformed witnessSet `zzz-not-cbor` reached `/finalize-and-submit-tx`; zero-amount lending fell through to the no-UTxO error; **worst: zero-amount `lend_supply` trigger got ARMED** (would sit and fire at amount 0) | 74 PASS · 30 EXPECTED-FAIL · **5 FAIL** (as designed for the red run) |
+| P3 | **Fixes applied** | (1) positive-amount validation: `parseAmount` (→ best_swap_quote/build_swap_tx/create_trigger-swap), build_lending liqwid branch, create_trigger lend_supply; (2) pre-network CBOR structural check on witnessSet/signature → VALIDATION; (3) portfolio BigInt-safe ADA display (`formatFromBaseUnits`, no float precision loss >2^53 lovelace); (4) retry-idempotency comments on submit paths (same signed CBOR = same hash; network deduplicates) | tools.ts, portfolio.ts, minswap-aggregator.ts, liqwid.ts |
+| P4 | **GREEN re-run + bonus finding** | All 5 flipped. Bonus: `'deadbeef'` is *truncated CBOR* — the new structural check catches it locally (better than the old API round-trip). Tests updated to cover both layers: malformed → local VALIDATION; valid-CBOR-but-nonsense (`a0` empty map) → API rejection | E2E green |
+| P5 | **+4 Conway explain unit vectors** | positional validity-start + reference-inputs at documented indices; map-bodied tx (Conway ledger encoding) + byte-key mint burn; multi-unit byte-string outputs with tickers; explain text surfaces | **204/204 tests** (195 fixture + 9 live) |
+| P6 | **E2E de-flaked (deterministic)** | P3/P3b fire-path assertions made deterministic: samples-per-tick = guaranteed write path (guard-blocked ticks still record samples); fire terminal-state asserted only when live prices agreed (multi-source guard fail-closing on rate-limits is CORRECT behavior, documented in-check). This run: prices agreed → fire reached `error` with honest typed message (`HTTP 400 … build-tx`) | **E2E 111 checks: 76 PASS · 35 EXPECTED-FAIL · 0 FAIL** |
+| P7 | **Docs accuracy** | docs/03 §6: `adapters:{deny}` semantics clarified (v1 gates WRITES; reads stay available; per-adapter read gating = backlog) | updated |
+| P8 | **Final gate** | typecheck ✓ · build ✓ · 204/204 tests ✓ · smoke ✓ (26 tools) · e2e 111 checks 0 FAIL ✓ | committed |
+
 ## Saved artifacts index
 
 ```
