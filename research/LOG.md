@@ -292,6 +292,17 @@ Commands are reproducible with `curl`; artifacts saved under `research/`.
 | Y6 | **Hygiene sweeps** | tracked-file secret scan: clean · internal doc links: 46 checked, 0 broken · git state clean | ✓ |
 | Y7 | **Gauntlet** | verify ✓ · live **232/232** ✓ (+1 config regression test) · e2e **122×0 FAIL** ✓ · pack ✓ · clone ✓ | all green |
 
+## Z. Round 12 — notifier hardening, signing-boundary review, 60s soak (2026-12-20)
+
+| # | Item | Detail | Result |
+|---|------|--------|--------|
+| Z1 | **Baseline** | local==remote `99092a7`, CI green, verify ✓, live 232/232 (no upstream drift), audit 0 | ✓ |
+| Z2 | **Finding: notifier ignored non-2xx webhook responses (fixed, red→green)** | A webhook returning 500 passed silently — user assumes delivery, audit says nothing. Fix: `res.ok` check → `notify_failed` audit event (+ `res.body.cancel()` for connection release). Regression test with real local HTTP server (500 route) — failed before fix, passes after | fixed + tested |
+| Z3 | **Signing-handoff review (full read)** | BuildStore: atomic temp+rename, MAX_RECORDS=100 eviction, corrupt→fresh (audit is source of truth). verifyForSubmit: STALE_TX on expired record, structural simulation ALWAYS runs at submit, unknown-cbor → explicit blind-submit warning, explanation best-effort. No bugs | clean |
+| Z4 | **app.ts + prices.ts review** | DI wiring correct (preprod→preview Liqwid, preprod→mainnet aggregator mapping, cache TTLs, secrets injected once). Price service: allSettled isolation, 2%-spread agreement on median, single-source only when policy allows, stale-window (120s) > cache cap (30s). No bugs | clean |
+| Z5 | **60s soak, production-shaped load** | Resident daemon (12s interval) + 15 MCP server lifecycles (get_policy + list_triggers + create_trigger writes) on one dir: **chain intact 67 lines, 6 ticks, daemon exit 0, both locks released, 0 temp leaks, 0 pass errors** | SOAK PASS |
+| Z6 | **Gauntlet** | verify ✓ · live **233/233** ✓ (+1 notifier test) · e2e **122×0 FAIL** ✓ · pack ✓ · clone ✓ · audit 0 ✓ | all green |
+
 ## Saved artifacts index
 
 ```

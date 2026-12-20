@@ -55,6 +55,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 - Repo hygiene sweeps: tracked-file secret scan clean · 46 internal doc links, 0 broken ·
   trigger engine + http layer + config loader fresh-eyes reviewed (no further findings).
 
+### Fixed (round 12)
+
+- **Notifier: non-2xx webhook responses are now audited as `notify_failed`** instead of passing
+  silently (connection release added). Red→green: regression test with a real local HTTP server
+  returning 500. Handoff/build-store, app wiring and the multi-source price service were
+  fresh-eyes reviewed this round — clean.
+- **60s soak under production-shaped load**: resident daemon + 15 sequential MCP server lifecycles
+  (reads + `create_trigger` writes) on one dir → audit chain intact at 67 lines, 6 daemon ticks,
+  both locks released, zero temp leaks.
+
 ## [0.1.0] — 2026-12-20
 
 First production release. A universal, policy-gated MCP server for Cardano DeFi: reads, best-route swaps, lending actions — all as **unsigned transactions** ("the agent proposes, you sign").
