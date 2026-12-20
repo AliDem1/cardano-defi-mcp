@@ -255,6 +255,19 @@ Commands are reproducible with `curl`; artifacts saved under `research/`.
 | V8 | **Full gauntlet after fixes** | verify ✓ (integrity+typecheck+build+222 tests+smoke) · live **231/231** ✓ · e2e **116 checks × 0 FAIL** (79 PASS / 37 EXPECTED-FAIL) ✓ · pack-test ✓ · clone-test ✓ (115 checks on committed HEAD, 0 FAIL) · `npm audit` **0** ✓ · `git fsck --full` clean (only the popped-stash dangling commit) ✓ | all green |
 | V9 | **Repo hygiene** | Dependabot PRs #1–#5 (setup-node v7, checkout v7, @types/node, vitest, typescript) closed as superseded by the verified manual updates · vulnerability alerts confirmed enabled · README/CHANGELOG refreshed (231/231, 116 checks, 8 rounds) | done |
 
+## W. Round 9 — full re-verification, lock-hardening, shared-state proof (2026-12-20)
+
+| # | Item | Detail | Result |
+|---|------|--------|--------|
+| W1 | **Fresh full gauntlet (pre-changes)** | verify ✓ · live 231/231 ✓ · e2e 116×0 FAIL ✓ · pack ✓ · clone ✓ · audit 0 ✓ · CI green on `879a002` ✓ | all green |
+| W2 | **Write-path inventory (fresh eyes)** | All 6 disk-writing files reviewed: audit (locked), daemon lock, policy budget + handoff + triggers store (atomic temp+rename, mtime reload, documented LWW), tools.ts proposal files (unique names — no RMW race) | no new races beyond documented LWW |
+| W3 | **Finding: daemon.lock EISDIR crash (CONFIRMED, red)** | A directory-shaped `daemon.lock` (external corruption) → uncaught `ERR_FS_EISDIR` in the reclaim path → daemon permanently unable to start. Same bug class as V4 | repro'd |
+| W4 | **Fix: reclaim with `recursive:true`** | `claimDaemonLock` reclaim now removes files, garbage and directories alike. Verified: dir-lock → daemon starts, exit 0; garbage-content lock → takeover; **SIGKILL'd resident → stale lock → takeover exit 0**; two concurrent `--once` → both complete, chain intact (6 lines) | fixed + verified |
+| W5 | **Audit-lock pathological-input suite** | File-shaped `audit.jsonl.lock`: spins to 5s deadline → degrades to unlocked append, chain stays intact (documented availability trade-off); aged past 10s → reclaimed in 9ms, proper locking resumes | verified |
+| W6 | **Shared-state atomicity proof** | 4 concurrent TriggerStore writers (160 createJob) + reader hammer: **177,298 parses, 0 corrupt**; final state valid JSON (37 jobs — LWW losses as documented). Limitation now in README Known limitations; stale `(docs/04)` ref in store.ts header corrected | claim holds |
+| W7 | **Regression test** | +1 e2e P7 check: directory-shaped corrupt daemon.lock reclaimed by `--once` daemon (exit 0). Harness now **117 checks** | added |
+| W8 | **Post-fix gauntlet** | verify ✓ · live 231/231 ✓ · e2e **117×0 FAIL** ✓ · pack ✓ · clone ✓ · audit 0 ✓ | all green |
+
 ## Saved artifacts index
 
 ```

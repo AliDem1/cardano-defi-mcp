@@ -28,6 +28,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 - +1 E2E (P7): a second daemon on a live config dir is refused while the resident holds the lock.
 - Suite now 222 fixture/integration + 9 live = **231**; E2E harness **116 checks**.
 
+### Fixed (round 9)
+
+- **Daemon-lock EISDIR hardening**: a corrupted `daemon.lock` (directory-shaped or garbage
+  content) is now reclaimed on startup instead of crashing with an uncaught `ERR_FS_EISDIR`;
+  regression-covered in e2e P7 (117 checks). Adversarial suite also verified: SIGKILL stale-lock
+  takeover, concurrent `--once` runs, file-shaped audit lock degrading at the 5s deadline and
+  self-healing after the stale threshold.
+- **Shared-state concurrency claim verified empirically**: 4 writers + reader hammer on
+  `triggers.json` → 177,298 parses, **0 corruption** (atomic temp+rename holds); the documented
+  last-writer-wins limitation is now listed in README → Known limitations.
+
 ## [0.1.0] — 2026-12-20
 
 First production release. A universal, policy-gated MCP server for Cardano DeFi: reads, best-route swaps, lending actions — all as **unsigned transactions** ("the agent proposes, you sign").

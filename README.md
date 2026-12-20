@@ -9,7 +9,7 @@
 > **Project name:** Cardano DeFi MCP · **Folder / npm slug:** `cardano-defi-mcp` (lowercase kebab-case — the npm & git convention).
 > **Repository:** https://github.com/AliDem1/cardano-defi-mcp (public · Apache-2.0) · CI: GitHub Actions runs the full `verify` gate + nightly live smoke.
 >
-> Status: **v0.1.0 — implemented & audited (8 rounds).** 231/231 tests passing (222 fixture/integration + 9 live adapters), 116-check full-feature E2E green, MCP stdio smoke green (26 tools); repo-integrity, pack-test and fresh-clone gates included. Full evidence: [research/LOG.md](research/LOG.md).
+> Status: **v0.1.0 — implemented & audited (9 rounds).** 231/231 tests passing (222 fixture/integration + 9 live adapters), 117-check full-feature E2E green, MCP stdio smoke green (26 tools); repo-integrity, pack-test and fresh-clone gates included. Full evidence: [research/LOG.md](research/LOG.md).
 
 ## What it does
 
@@ -87,7 +87,7 @@ Trigger daemon: `node dist/index.js --daemon` (or `npm run daemon`).
 | `npm test` | 222 unit/contract/integration tests (fixtures, trigger engine, portfolio, official MCP client SDK) |
 | `RUN_LIVE_TESTS=1 npm test` | + 9 polite live adapter smoke tests (read-only, one call each) — **231 total** |
 | `npm run smoke` | MCP stdio E2E: handshake, 26 tools, annotations, config reflection, error shapes |
-| `npm run e2e` | **Full-feature audit (116 checks, deterministic):** every tool through real MCP stdio + daemon ticks (single + resident, double-start refusal) + multi-process freshness + policy/network guards + audit-chain verification |
+| `npm run e2e` | **Full-feature audit (117 checks, deterministic):** every tool through real MCP stdio + daemon ticks (single + resident, double-start refusal, corrupt-lock reclaim) + multi-process freshness + policy/network guards + audit-chain verification |
 | `npm run pack-test` | **Publishable-artifact proof:** `npm pack` → isolated install with fresh deps → installed server boots + handshakes (26 tools) |
 | `npm run fixtures:record` | re-record fixtures from live APIs (drift check) |
 
@@ -100,6 +100,7 @@ Every integration follows the **V0–V8 verification gates** (one project at a t
 - **Minswap aggregator fee-field units unverified** (OQ-1) — quote ranking uses `amountOut` only; fees surfaced raw with a warning.
 - DexHunter / FluidTokens adapters inert until partner key / API access (OQ-4/OQ-7).
 - Trigger firing E2E and funded-wallet submit E2E pending (Phase 5 / test-wallet decision).
+- **Shared state is last-writer-wins across processes** (server + daemon write `triggers.json`, budget and build files): writes are atomic (temp+rename — 0 corruption under a 4-writer / 177k-parse hammer), but concurrent *mutators* can drop each other's updates; true file locking is a Phase-5 item. Daemon double-start is refused via a single-instance lock, which removes the worst overlap.
 
 ## Document map
 
