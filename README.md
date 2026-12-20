@@ -3,6 +3,7 @@
 **A universal, policy-gated MCP server for Cardano DeFi** — gives AI agents (Claude, Cursor, any MCP client) safe access to Cardano's top DEXs, aggregators, lending platforms and Indigo: portfolio reads, best-route quotes, unsigned transaction building, and price/event triggers.
 
 > **Project name:** Cardano DeFi MCP · **Folder / npm slug:** `cardano-defi-mcp` (lowercase kebab-case — the npm & git convention).
+> **Repository:** https://github.com/AliDem1/cardano-defi-mcp (public · Apache-2.0) · CI: GitHub Actions runs the full `verify` gate + nightly live smoke.
 >
 > Status: **v0.1.0 — implemented & tested.** 190/190 tests passing (incl. 9 live adapter smoke tests), MCP stdio smoke green (26 tools). Research & planning verified live 2026-12-19 — full evidence in [research/LOG.md](research/LOG.md).
 
