@@ -38,7 +38,7 @@ function today(): string {
 export class PolicyEngine {
   private consumed = new Map<string, bigint>();
   private stateDate = '';
-  private stateMtimeMs = -1;
+  private stateFingerprint = '';
 
   constructor(
     private cfg: ResolvedConfig,
@@ -52,17 +52,19 @@ export class PolicyEngine {
     return join(this.dir, 'policy-state.json');
   }
 
-  private statStateMtime(): number {
+  /** Change fingerprint: inode + mtime (inode always changes on temp+rename save — see TriggerStore). */
+  private statStateFingerprint(): string {
     try {
-      return statSync(this.statePath).mtimeMs;
+      const s = statSync(this.statePath);
+      return `${s.ino}:${s.mtimeMs}`;
     } catch {
-      return -1;
+      return 'missing';
     }
   }
 
   /** Reload budget state when the file changed since our last read (server + daemon both consume). */
   private maybeReloadState(): void {
-    if (this.statStateMtime() !== this.stateMtimeMs) this.loadState();
+    if (this.statStateFingerprint() !== this.stateFingerprint) this.loadState();
   }
 
   private loadState(): void {
@@ -79,7 +81,7 @@ export class PolicyEngine {
     } catch {
       /* corrupt state → start fresh (fail-open on budget tracking only; write gates still apply) */
     }
-    this.stateMtimeMs = this.statStateMtime();
+    this.stateFingerprint = this.statStateFingerprint();
   }
 
   private saveState(): void {
@@ -90,7 +92,7 @@ export class PolicyEngine {
     const tmp = `${this.statePath}.tmp-${process.pid}`;
     writeFileSync(tmp, JSON.stringify({ date: this.stateDate, consumed: obj }, null, 2));
     renameSync(tmp, this.statePath);
-    this.stateMtimeMs = this.statStateMtime();
+    this.stateFingerprint = this.statStateFingerprint();
   }
 
   evaluateWrite(ctx: WriteContext): PolicyDecision {

@@ -3,9 +3,9 @@
  * Jobs hold the *intent*, never pre-built txs (balances/prices move — built at fire time,
  * docs/03 §8.3). Pending actions hold built unsigned CBOR awaiting human approval.
  *
- * Multi-process (server + daemon share one dir): reads reload when the file mtime
- * changes; writes are atomic (temp+rename) and last-writer-wins. True file locking
- * is a Phase-5 item (README → Known limitations).
+ * Multi-process (server + daemon share one dir): reads reload when the file changes
+ * (inode+mtime fingerprint — see statFingerprint); writes are atomic (temp+rename)
+ * and last-writer-wins. True file locking is a Phase-5 item (README → Known limitations).
  */
 import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -73,7 +73,7 @@ const MAX_SAMPLES = 10;
 export class TriggerStore {
   private data: StoreShape = { jobs: [], actions: [], history: [] };
   private loaded = false;
-  private lastMtimeMs = -1;
+  private lastFingerprint = '';
 
   constructor(private dir: string) {}
 
@@ -81,17 +81,24 @@ export class TriggerStore {
     return join(this.dir, 'triggers.json');
   }
 
-  private statMtime(): number {
+  /**
+   * Change fingerprint: inode + mtime. Every persist is a temp+rename, so the inode
+   * ALWAYS changes on POSIX — mtime alone can miss same-millisecond writes (round-12
+   * CI failure: two instances writing within one mtime tick). On non-POSIX filesystems
+   * ino is 0 and the mtime half carries the signal.
+   */
+  private statFingerprint(): string {
     try {
-      return statSync(this.path).mtimeMs;
+      const s = statSync(this.path);
+      return `${s.ino}:${s.mtimeMs}`;
     } catch {
-      return -1;
+      return 'missing';
     }
   }
 
   /** Reload from disk when the file changed since our last read (server + daemon share one dir). */
   private maybeReload(): void {
-    if (!this.loaded || this.statMtime() !== this.lastMtimeMs) this.load();
+    if (!this.loaded || this.statFingerprint() !== this.lastFingerprint) this.load();
   }
 
   private load(): void {
@@ -108,7 +115,7 @@ export class TriggerStore {
     } catch {
       /* corrupt → fresh; audit log remains source of truth */
     }
-    this.lastMtimeMs = this.statMtime();
+    this.lastFingerprint = this.statFingerprint();
   }
 
   private persist(): void {
@@ -118,7 +125,7 @@ export class TriggerStore {
     const tmp = `${this.path}.tmp-${process.pid}`;
     writeFileSync(tmp, JSON.stringify(this.data, null, 1));
     renameSync(tmp, this.path);
-    this.lastMtimeMs = this.statMtime();
+    this.lastFingerprint = this.statFingerprint();
   }
 
   createJob(input: Omit<TriggerJob, 'id' | 'createdAt' | 'status' | 'samples'>): TriggerJob {

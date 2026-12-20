@@ -125,6 +125,22 @@ describe('TriggerStore — multi-process freshness (server + daemon share one di
     expect(a.listJobs('fired').map((j) => j.id)).toContain(job.id);
   });
 
+  it('detects every external write even in a tight same-millisecond loop (round-12 inode fix)', () => {
+    // mtime-only change detection misses writes landing in the same millisecond tick
+    // (the round-12 CI failure). The inode fingerprint changes on every temp+rename
+    // persist, so visibility is deterministic on POSIX (CI + local targets).
+    const dir = tmpDir('cdmcp-trig-');
+    const a = new TriggerStore(dir);
+    const job = a.createJob(jobInput);
+    const b = new TriggerStore(dir);
+    let seen = 0;
+    for (let i = 0; i < 200; i++) {
+      b.updateJob(job.id, { status: i % 2 ? 'fired' : 'armed', lastError: `iter-${i}` });
+      if (a.getJob(job.id)?.lastError === `iter-${i}`) seen++;
+    }
+    expect(seen).toBe(200);
+  });
+
   it('writes from one instance do not clobber the other instance\u0027s updates', () => {
     const dir = tmpDir('cdmcp-trig-');
     const a = new TriggerStore(dir);

@@ -25,7 +25,7 @@ const MAX_RECORDS = 100;
 export class BuildStore {
   private records = new Map<string, BuildRecord>();
   private loaded = false;
-  private lastMtimeMs = -1;
+  private lastFingerprint = '';
 
   constructor(private dir: string) {}
 
@@ -33,17 +33,19 @@ export class BuildStore {
     return join(this.dir, 'builds.json');
   }
 
-  private statMtime(): number {
+  /** Change fingerprint: inode + mtime (inode always changes on temp+rename persist — see TriggerStore). */
+  private statFingerprint(): string {
     try {
-      return statSync(this.path).mtimeMs;
+      const s = statSync(this.path);
+      return `${s.ino}:${s.mtimeMs}`;
     } catch {
-      return -1;
+      return 'missing';
     }
   }
 
   /** Reload from disk when the file changed since our last read (server + daemon can both save builds). */
   private maybeReload(): void {
-    if (!this.loaded || this.statMtime() !== this.lastMtimeMs) this.load();
+    if (!this.loaded || this.statFingerprint() !== this.lastFingerprint) this.load();
   }
 
   private load(): void {
@@ -57,7 +59,7 @@ export class BuildStore {
     } catch {
       /* corrupt store → start fresh; audit log remains the source of truth */
     }
-    this.lastMtimeMs = this.statMtime();
+    this.lastFingerprint = this.statFingerprint();
   }
 
   private persist(): void {
@@ -67,7 +69,7 @@ export class BuildStore {
     const tmp = `${this.path}.tmp-${process.pid}`;
     writeFileSync(tmp, JSON.stringify(arr, null, 1));
     renameSync(tmp, this.path);
-    this.lastMtimeMs = this.statMtime();
+    this.lastFingerprint = this.statFingerprint();
   }
 
   save(built: BuiltTx, extra: Omit<Partial<BuildRecord>, 'id'> & { network: Network; expiresAt: string }): BuildRecord {
