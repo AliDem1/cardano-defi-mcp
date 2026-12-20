@@ -1,5 +1,9 @@
 # Cardano DeFi MCP
 
+[![CI](https://github.com/AliDem1/cardano-defi-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/AliDem1/cardano-defi-mcp/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Tests](https://img.shields.io/badge/tests-230%2F230-brightgreen)](CHANGELOG.md)
+
 **A universal, policy-gated MCP server for Cardano DeFi** — gives AI agents (Claude, Cursor, any MCP client) safe access to Cardano's top DEXs, aggregators, lending platforms and Indigo: portfolio reads, best-route quotes, unsigned transaction building, and price/event triggers.
 
 > **Project name:** Cardano DeFi MCP · **Folder / npm slug:** `cardano-defi-mcp` (lowercase kebab-case — the npm & git convention).
