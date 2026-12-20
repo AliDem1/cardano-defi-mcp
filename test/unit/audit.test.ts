@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { AuditLogger } from '../../src/audit/logger.js';
 import { cleanupTmpDirs, tmpDir } from '../helpers.js';
@@ -80,5 +80,13 @@ describe('AuditLogger', () => {
     const r = log.recent(2) as { event: string }[];
     expect(r).toHaveLength(2);
     expect(r[1].event).toBe('e4');
+  });
+
+  it('serializes appends under the cross-process lock and releases it (round-8 race fix)', () => {
+    const dir = tmpDir('cdmcp-audit-');
+    const log = new AuditLogger(dir);
+    for (let i = 0; i < 100; i++) log.log({ event: `e${i}`, i });
+    expect(log.verify()).toMatchObject({ ok: true, total: 100 });
+    expect(existsSync(join(dir, 'audit.jsonl.lock'))).toBe(false); // lock dir removed
   });
 });

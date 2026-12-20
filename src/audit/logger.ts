@@ -4,10 +4,20 @@
  * Each line: { ts, prev, ...event, hash } where hash = sha256(prev|payload).
  */
 import { createHash } from 'node:crypto';
-import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const GENESIS = '0'.repeat(64);
+
+// Concurrency guards for the read-prev → append critical section (round-8 audit race fix).
+// mkdir(2) is atomic across processes, so a lock *directory* is the only portable
+// cross-process mutex available without native deps.
+const LOCK_STALE_MS = 10_000; // holder presumed crashed after this
+const LOCK_DEADLINE_MS = 5_000; // never block the caller longer than this
+
+function sleepMs(ms: number): void {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
 
 function canonical(payload: Record<string, unknown>): string {
   return JSON.stringify(payload);
@@ -39,10 +49,49 @@ export class AuditLogger {
 
   log(event: Record<string, unknown>): void {
     if (!existsSync(this.dir)) mkdirSync(this.dir, { recursive: true });
-    const prev = this.lastHash();
     const payload = canonical({ ts: new Date().toISOString(), ...event });
-    const hash = hashLine(prev, payload);
-    appendFileSync(this.path, `${JSON.stringify({ ...JSON.parse(payload), prev, hash })}\n`);
+    // Serialize read-prev + append across processes: two concurrent writers would
+    // otherwise read the same prev and fork the chain (round-8 finding).
+    this.withAppendLock(() => {
+      const prev = this.lastHash();
+      const hash = hashLine(prev, payload);
+      appendFileSync(this.path, `${JSON.stringify({ ...JSON.parse(payload), prev, hash })}\n`);
+    });
+  }
+
+  /**
+   * mkdir-based spin lock around the append critical section. Stale locks (holder
+   * crashed) are reclaimed after LOCK_STALE_MS. If the lock cannot be claimed within
+   * LOCK_DEADLINE_MS the append degrades to unlocked rather than blocking forever —
+   * availability over strict serialization in a pathological wedge.
+   */
+  private withAppendLock(fn: () => void): void {
+    const lockPath = `${this.path}.lock`;
+    const deadline = Date.now() + LOCK_DEADLINE_MS;
+    for (;;) {
+      try {
+        mkdirSync(lockPath);
+        break;
+      } catch (e) {
+        if ((e as NodeJS.ErrnoException).code !== 'EEXIST') throw e;
+        try {
+          if (Date.now() - statSync(lockPath).mtimeMs > LOCK_STALE_MS) rmSync(lockPath, { recursive: true, force: true });
+        } catch {
+          /* lock vanished between check and stat — retry */
+        }
+        if (Date.now() > deadline) {
+          fn(); // degraded, unlocked append
+          return;
+        }
+        sleepMs(5);
+      }
+    }
+    try {
+      fn();
+    } finally {
+      // recursive: the lock is a directory — rmSync without recursive throws EISDIR
+      try { rmSync(lockPath, { recursive: true, force: true }); } catch { /* best effort */ }
+    }
   }
 
   /** Recompute the chain; returns the first broken line index (or 0 if intact). */

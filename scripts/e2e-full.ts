@@ -828,6 +828,18 @@ async function main(): Promise<void> {
     let dErr = '';
     dproc.stderr.on('data', (c: Buffer) => { dErr += c.toString(); });
     await new Promise((resolve) => setTimeout(resolve, 23_000)); // ticks at ~0s, ~10s, ~20s
+    // round-8 regression: a second daemon on the same config dir must be refused
+    // while the resident holds daemon.lock (protects the audit hash chain)
+    const second = spawnSync(process.execPath, [DIST_DAEMON, '--once'], {
+      env: { ...process.env, CARDANO_DEFI_MCP_DIR: dirRes },
+      encoding: 'utf8',
+      timeout: 30_000,
+    });
+    check(
+      'second daemon on same dir refused while resident holds the lock',
+      second.status !== 0 && /another daemon/i.test(second.stderr ?? ''),
+      `status=${second.status} stderr=${(second.stderr ?? '').slice(-90).replace(/\n/g, ' ')}`,
+    );
     dproc.kill('SIGTERM');
     const exitCode = await new Promise<number | null>((resolve) => {
       dproc.on('exit', (c) => resolve(c));

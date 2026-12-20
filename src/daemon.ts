@@ -8,13 +8,58 @@
  * Run directly:        node dist/daemon.js [--once]
  * Or via main entry:   cardano-defi-mcp --daemon [--once]
  */
+import { readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createApp } from './app.js';
 import { SERVER_NAME, SERVER_VERSION } from './server/server.js';
 
+function pidAlive(pid: number): boolean {
+  try {
+    process.kill(pid, 0); // signal 0 = liveness probe only
+    return true;
+  } catch (e) {
+    return (e as NodeJS.ErrnoException).code === 'EPERM'; // exists but not ours to signal
+  }
+}
+
+/**
+ * Single-instance guard (round-8 audit-chain race fix): two daemons on one config dir
+ * used to interleave audit writes and duplicate trigger evaluation. Claims
+ * `<dir>/daemon.lock` atomically ('wx'); refuses to start if a live pid holds it,
+ * reclaims the lock if the holder is dead. The lock is released on process exit
+ * (only if we still own it).
+ */
+function claimDaemonLock(dir: string): void {
+  const lockPath = join(dir, 'daemon.lock');
+  for (;;) {
+    try {
+      writeFileSync(lockPath, String(process.pid), { flag: 'wx' });
+      break;
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code !== 'EEXIST') throw e;
+      let holder: number | null = null;
+      try { holder = Number.parseInt(readFileSync(lockPath, 'utf8'), 10); } catch { /* vanished */ }
+      if (holder !== null && Number.isInteger(holder) && holder > 0 && pidAlive(holder)) {
+        process.stderr.write(
+          `fatal: another daemon (pid ${holder}) is already running for this config dir — refusing to start a second one\n`,
+        );
+        process.exit(1);
+      }
+      rmSync(lockPath, { force: true }); // stale or unreadable → reclaim and retry
+    }
+  }
+  process.on('exit', () => {
+    try {
+      if (readFileSync(lockPath, 'utf8') === String(process.pid)) rmSync(lockPath, { force: true });
+    } catch { /* lock already gone */ }
+  });
+}
+
 export async function runDaemon(): Promise<void> {
   const once = process.argv.includes('--once');
   const deps = createApp();
+  claimDaemonLock(deps.loaded.dir);
   deps.audit.log({
     event: 'daemon_start',
     version: SERVER_VERSION,
