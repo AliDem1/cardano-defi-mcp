@@ -16,12 +16,17 @@ export class Notifier {
     this.audit?.log({ event: 'notify', kind, ...payload });
     if (!this.webhookUrl) return;
     try {
-      await fetch(this.webhookUrl, {
+      const res = await fetch(this.webhookUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ kind, asOf: nowIso(), ...payload }),
         signal: AbortSignal.timeout(5_000),
       });
+      await res.body?.cancel().catch(() => undefined); // release the connection
+      if (!res.ok) {
+        // A non-2xx delivery must not pass silently — the audit log is the durable record.
+        this.audit?.log({ event: 'notify_failed', kind, error: `webhook responded HTTP ${res.status}` });
+      }
     } catch (e) {
       // Notification failure must never break the trigger pipeline.
       this.audit?.log({ event: 'notify_failed', kind, error: e instanceof Error ? e.message : String(e) });
