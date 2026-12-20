@@ -71,6 +71,15 @@ const SECRET_KEYS = [
   'NOTIFY_WEBHOOK_URL',
 ] as const;
 
+/** Read + parse a config file; JSON syntax errors get the same typed, friendly error as schema errors. */
+function readJsonConfig(path: string): Record<string, unknown> {
+  try {
+    return JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>;
+  } catch (e) {
+    throw new TypedError('CONFIG_MISSING', `Invalid config (${path}): ${(e as Error).message}`);
+  }
+}
+
 export function loadConfig(opts: { dir?: string } = {}): LoadedConfig {
   const dir = opts.dir ?? resolveConfigDir();
   const explicitPath = process.env.CARDANO_DEFI_MCP_CONFIG;
@@ -83,10 +92,10 @@ export function loadConfig(opts: { dir?: string } = {}): LoadedConfig {
       throw new TypedError('CONFIG_MISSING', `Config file not found: ${explicitPath}`);
     }
     usedPath = explicitPath;
-    raw = JSON.parse(readFileSync(explicitPath, 'utf8')) as Record<string, unknown>;
+    raw = readJsonConfig(explicitPath);
   } else if (existsSync(defaultPath)) {
     usedPath = defaultPath;
-    raw = JSON.parse(readFileSync(defaultPath, 'utf8')) as Record<string, unknown>;
+    raw = readJsonConfig(defaultPath);
   }
 
   let config: ResolvedConfig;

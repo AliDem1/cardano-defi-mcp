@@ -55,6 +55,19 @@ describe('loadConfig — defaults are safe (docs/04 §3)', () => {
     }
   });
 
+  it('JSON syntax error in config.json → CONFIG_MISSING (typed, not raw SyntaxError)', () => {
+    const dir = tmpDir('cdmcp-cfg-');
+    writeFileSync(join(dir, 'config.json'), '{invalid json');
+    try {
+      loadConfig({ dir });
+      expect.unreachable('syntax-error config should throw');
+    } catch (e) {
+      expect(e).toBeInstanceOf(TypedError);
+      expect((e as TypedError).code).toBe('CONFIG_MISSING');
+      expect((e as TypedError).message).toContain('Invalid config');
+    }
+  });
+
   it('explicit missing config path → CONFIG_MISSING', () => {
     process.env.CARDANO_DEFI_MCP_CONFIG = join(tmpDir('cdmcp-cfg-'), 'nope.json');
     expect(() => loadConfig()).toThrow(/Config file not found/);
