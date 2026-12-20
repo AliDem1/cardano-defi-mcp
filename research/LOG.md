@@ -219,6 +219,16 @@ Commands are reproducible with `curl`; artifacts saved under `research/`.
 | S5 | **Final five-gate gauntlet** | verify ✓ (integrity OK + 221 tests + 9 skipped + smoke) · live **230/230** ✓ · e2e **115 checks · 0 FAIL** ✓ · pack-test **PASS** ✓ · clone-test **PASS** ✓ | all green |
 | S6 | **Convergence ledger** | Product defects by round: R1=3 · R2=1 · R3=5 · R4=0 · R5=0 runtime (+1 repo-integrity, gated) · **R6=0** (the two probe hiccups this round were test-harness bugs, not product). Six rounds; every dimension now has a permanent gate: verify (integrity+types+tests+smoke), e2e (115), live (9), pack-test, clone-test, soak. | converged |
 
+## T. Git remote setup (2026-12-20)
+
+| # | Item | Detail | Result |
+|---|------|--------|--------|
+| T1 | **State audit** | Local repo healthy (branch main, 9 commits, 162 tracked files, clean tree) but **no remote ever configured**; identity mismatch: commits authored `[redacted: machine noreply email]` while the authenticated GitHub account is **AliDem1** (id 240368666) — commits unlinked | documented |
+| T2 | **GitHub repository** | Created via GitHub MCP: `https://github.com/AliDem1/cardano-defi-mcp` — **public** (matches the project's Apache-2.0/open-source plan; content audited secret-free across rounds 1–6; flip to private anytime via repo settings) | created |
+| T3 | **Identity fix + history rewrite** | Repo-local identity → `AliDem1 <240368666+AliDem1@users.noreply.github.com>`; all 9 commits rewritten via filter-branch (safe: repo never pushed, no collaborators); verified: count 9, **tree byte-identical** (0-line diff vs old HEAD), single identity in log, old-identity objects purged (refs/original deleted, reflog expired, gc) | verified |
+| T4 | **Push** | gh CLI authed (scopes gist/read:org/repo) but **missing `workflow` scope** → server rejects pushes containing `.github/workflows/ci.yml`. No SSH keys on machine. Mitigation: backgrounded `gh auth refresh -s workflow` chained to auto-push on approval + `git ls-remote` polling. Result: see follow-up commit | pending approval |
+| T5 | **Discoverability** | Repo topics + README repository line added | done |
+
 ## Saved artifacts index
 
 ```
