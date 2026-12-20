@@ -230,6 +230,17 @@ Commands are reproducible with `curl`; artifacts saved under `research/`.
 | T5 | **Discoverability** | Repo topics + README repository line added | done |
 | T6 | **First CI run on GitHub** | `verify` gate (integrity + typecheck + build + 230 tests + smoke) triggered by the push, ran on a fresh ubuntu-latest runner | **success in 26 s** — the repo is green on GitHub's infrastructure, independent of this machine |
 
+## U. Round 7 — production-standard repo & git (2026-12-20)
+
+| # | Item | Detail | Result |
+|---|------|--------|--------|
+| U1 | **Production-readiness audit** | Missing: CHANGELOG, dependabot, issue/PR templates, tags, branch protection. Present: LICENSE/README/SECURITY/CONTRIBUTING/ci.yml/topics | documented |
+| U2 | **Artifacts added** | CHANGELOG.md (Keep-a-Changelog, v0.1.0 entry incl. honest limitations), .github/dependabot.yml (npm + actions, weekly, grouped minor/patch), ISSUE_TEMPLATE (bug_report + feature_request), pull_request_template.md (gates-linked checklist), README badges (CI / Apache-2.0 / tests 230/230) | committed `f702d63` |
+| U3 | **Production gauntlet (6/6)** | verify ✓ (integrity + 221+9 tests + smoke) · live **230/230** ✓ · e2e **115 × 0 FAIL** ✓ · pack-test ✓ · clone-test ✓ · JSON sweep **57 files, 0 invalid** ✓ · project-internal link sweep **15 md files, 0 broken** ✓ (first sweep's 71 "breaks" were all node_modules READMEs — scoping bug in the sweep, not the repo) | all green |
+| U4 | **Release** | Annotated tag **v0.1.0** pushed; GitHub Release published: github.com/AliDem1/cardano-defi-mcp/releases/tag/v0.1.0 | done |
+| U5 | **Branch protection (main)** | Required status check: `Verify gate (repo integrity + typecheck + build + tests + smoke)` · force-pushes blocked · deletions blocked · `enforce_admins: false` (solo maintainer never locked out) · no PR-review requirement (direct-push workflow) | set + API-verified |
+| U6 | **GitHub-side verification** | CI `Verify gate`: **success** on pushed commits · Dependabot: active (2 success runs on the artifacts push) · nightly live job: correctly skipped (schedule-only) | green |
+
 ## Saved artifacts index
 
 ```
