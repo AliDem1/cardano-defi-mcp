@@ -5,6 +5,29 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+### Fixed
+
+- **Audit-chain concurrency race** (found by adversarial two-daemon stress on one config dir):
+  two processes could read the same chain tip and fork `audit.jsonl`. Two guards, both verified
+  red→green: `AuditLogger.log()` now serializes read-prev→append behind an atomic `mkdir(2)`
+  lock (`audit.jsonl.lock`, 10s stale reclaim, 5s degrade deadline), and the trigger daemon
+  refuses to start a second instance on the same config dir (`daemon.lock` with live-pid check,
+  stale-lock takeover, released on exit).
+
+### Changed
+
+- Dependencies: vitest 3.2.7→**5.1.2**, @types/node 22→**26.6.12**, typescript 5.9.3→**7.0.2**
+  (typecheck, build and full suite green on all three; `npm audit` now reports **0 vulnerabilities**,
+  previously 2 critical + 1 moderate via the vitest dev chain).
+- CI: `actions/checkout` v4→**v7**, `actions/setup-node` v4→**v7**, explicit
+  `permissions: contents: read` (least privilege) on both jobs.
+
+### Tests
+
+- +1 unit: 100 serialized appends keep the chain verifiable and release the lock dir.
+- +1 E2E (P7): a second daemon on a live config dir is refused while the resident holds the lock.
+- Suite now 222 fixture/integration + 9 live = **231**; E2E harness **116 checks**.
+
 ## [0.1.0] — 2026-12-20
 
 First production release. A universal, policy-gated MCP server for Cardano DeFi: reads, best-route swaps, lending actions — all as **unsigned transactions** ("the agent proposes, you sign").

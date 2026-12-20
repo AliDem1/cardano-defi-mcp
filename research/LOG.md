@@ -241,6 +241,20 @@ Commands are reproducible with `curl`; artifacts saved under `research/`.
 | U5 | **Branch protection (main)** | Required status check: `Verify gate (repo integrity + typecheck + build + tests + smoke)` · force-pushes blocked · deletions blocked · `enforce_admins: false` (solo maintainer never locked out) · no PR-review requirement (direct-push workflow) | set + API-verified |
 | U6 | **GitHub-side verification** | CI `Verify gate`: **success** on pushed commits · Dependabot: active (2 success runs on the artifacts push) · nightly live job: correctly skipped (schedule-only) | green |
 
+## V. Round 8 — audit-chain race found & fixed, dependency security refresh (2026-12-20)
+
+| # | Item | Detail | Result |
+|---|------|--------|--------|
+| V1 | **Adversarial finding: audit-chain race (CONFIRMED, red)** | Two resident daemons on one config dir: no crashes, triggers.json valid, but `audit.jsonl` hash chain BROKEN at line 1 — both processes read the same `prev` and appended, forking the chain. Repro: tmpdir config + armed unreachable-threshold job + 2 daemons + 25s + SIGTERM + chain recompute | repro'd |
+| V2 | **Fix 1 — daemon single-instance lock** | `runDaemon()` claims `<dir>/daemon.lock` atomically (`writeFileSync` `'wx'`); live-pid check via `process.kill(pid,0)` (EPERM=alive) → second daemon exits 1 with `fatal: another daemon (pid N)…`; stale locks reclaimed; released on exit (own-pid guard). Verified: refuse ✓, release-on-SIGTERM ✓, stale (dead pid 99999999) takeover ✓ | fixed + verified |
+| V3 | **Fix 2 — audit append lock** | `AuditLogger.log()` serializes read-prev→append behind mkdir(2) spin lock (`audit.jsonl.lock`; 10s stale reclaim; 5s degrade deadline so audit never blocks a caller forever). Reads stay lock-free (single small appends are atomic). Verified: 2-writer 300 lines and 3-writer 300 lines both `verify() ok, total 300` | fixed + verified |
+| V4 | **Bug caught by own test during fix (red→green)** | First cut used `rmSync(lock, {force:true})` — `force` only ignores ENOENT, so removing the lock *directory* threw EISDIR silently → every append after the first spun to the 5s deadline (100 logs ≈ 450s; found via iteration-trace: 4.5s/log). Fix: `recursive:true`. After fix: 100 logs in **17ms**, lock dir released | fixed + verified |
+| V5 | **Dependency security refresh** | `npm audit` before: **2 critical + 1 moderate** (tinypool RCE prototype-pollution, @vitest/mocker path-traversal/code-injection, vitest itself — all dev-chain). Upgrades: vitest 3.2.7→**5.1.2**, @types/node 22→**26.6.12**, typescript 5.9.3→**7.0.2**. All verified: typecheck ✓, build ✓, 222+9 tests ✓, `npm audit` → **0 vulnerabilities** | 0 vulns |
+| V6 | **CI hardening** | `actions/checkout` v4→v7 + `actions/setup-node` v4→v7 (both jobs; v7 tags confirmed against upstream) + explicit `permissions: contents: read` (least privilege); required-check job name kept byte-identical (branch protection depends on it) | done |
+| V7 | **New regression tests** | +1 unit (100 serialized appends → chain ok + lock released) · +1 E2E P7 (second daemon on live dir refused while resident holds lock) | added |
+| V8 | **Full gauntlet after fixes** | verify ✓ (integrity+typecheck+build+222 tests+smoke) · live **231/231** ✓ · e2e **116 checks × 0 FAIL** (79 PASS / 37 EXPECTED-FAIL) ✓ · pack-test ✓ · clone-test ✓ (115 checks on committed HEAD, 0 FAIL) · `npm audit` **0** ✓ · `git fsck --full` clean (only the popped-stash dangling commit) ✓ | all green |
+| V9 | **Repo hygiene** | Dependabot PRs #1–#5 (setup-node v7, checkout v7, @types/node, vitest, typescript) closed as superseded by the verified manual updates · vulnerability alerts confirmed enabled · README/CHANGELOG refreshed (231/231, 116 checks, 8 rounds) | done |
+
 ## Saved artifacts index
 
 ```
