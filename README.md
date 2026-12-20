@@ -9,7 +9,7 @@
 > **Project name:** Cardano DeFi MCP · **Folder / npm slug:** `cardano-defi-mcp` (lowercase kebab-case — the npm & git convention).
 > **Repository:** https://github.com/AliDem1/cardano-defi-mcp (public · Apache-2.0) · CI: GitHub Actions runs the full `verify` gate + nightly live smoke.
 >
-> Status: **v0.1.0 — implemented & audited (9 rounds).** 231/231 tests passing (222 fixture/integration + 9 live adapters), 117-check full-feature E2E green, MCP stdio smoke green (26 tools); repo-integrity, pack-test and fresh-clone gates included. Full evidence: [research/LOG.md](research/LOG.md).
+> Status: **v0.1.0 — implemented & audited (10 rounds).** 231/231 tests passing (222 fixture/integration + 9 live adapters), 122-check full-feature E2E green, MCP stdio smoke green (26 tools); repo-integrity, pack-test and fresh-clone gates included. Full evidence: [research/LOG.md](research/LOG.md).
 
 ## What it does
 
@@ -87,7 +87,7 @@ Trigger daemon: `node dist/index.js --daemon` (or `npm run daemon`).
 | `npm test` | 222 unit/contract/integration tests (fixtures, trigger engine, portfolio, official MCP client SDK) |
 | `RUN_LIVE_TESTS=1 npm test` | + 9 polite live adapter smoke tests (read-only, one call each) — **231 total** |
 | `npm run smoke` | MCP stdio E2E: handshake, 26 tools, annotations, config reflection, error shapes |
-| `npm run e2e` | **Full-feature audit (117 checks, deterministic):** every tool through real MCP stdio + daemon ticks (single + resident, double-start refusal, corrupt-lock reclaim) + multi-process freshness + policy/network guards + audit-chain verification |
+| `npm run e2e` | **Full-feature audit (122 checks, deterministic):** every tool through real MCP stdio + daemon ticks (single + resident, double-start refusal, corrupt-lock reclaim) + **production workload: server + resident daemon on one dir** + multi-process freshness + policy/network guards + audit-chain verification |
 | `npm run pack-test` | **Publishable-artifact proof:** `npm pack` → isolated install with fresh deps → installed server boots + handshakes (26 tools) |
 | `npm run fixtures:record` | re-record fixtures from live APIs (drift check) |
 

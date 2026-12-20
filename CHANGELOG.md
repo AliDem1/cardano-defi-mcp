@@ -39,6 +39,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   `triggers.json` → 177,298 parses, **0 corruption** (atomic temp+rename holds); the documented
   last-writer-wins limitation is now listed in README → Known limitations.
 
+### Added (round 10)
+
+- **E2E phase P8 — production workload**: MCP server + resident daemon live on one config dir
+  (official-client-SDK-proven scenario made permanent): server healthy, `create_trigger` through
+  the policy-gated write path while the daemon ticks, shared-state reload visible both ways,
+  daemon SIGTERM exit 0, cross-process audit chain intact. Harness now **122 checks**.
+
 ## [0.1.0] — 2026-12-20
 
 First production release. A universal, policy-gated MCP server for Cardano DeFi: reads, best-route swaps, lending actions — all as **unsigned transactions** ("the agent proposes, you sign").

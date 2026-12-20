@@ -268,6 +268,18 @@ Commands are reproducible with `curl`; artifacts saved under `research/`.
 | W7 | **Regression test** | +1 e2e P7 check: directory-shaped corrupt daemon.lock reclaimed by `--once` daemon (exit 0). Harness now **117 checks** | added |
 | W8 | **Post-fix gauntlet** | verify ✓ · live 231/231 ✓ · e2e **117×0 FAIL** ✓ · pack ✓ · clone ✓ · audit 0 ✓ | all green |
 
+## X. Round 10 — production-workload proof (server + daemon live), policy engine review (2026-12-20)
+
+| # | Item | Detail | Result |
+|---|------|--------|--------|
+| X1 | **State + audit** | local==remote `67b508e`, tree clean, CI green, `npm audit` 0 | ✓ |
+| X2 | **Live integration proof (one-off script, official client SDK)** | MCP server + resident daemon on one dir: handshake + reads while daemon resident ✓ · `create_trigger` via gated-writes path ✓ (validation correctly rejected missing sender, invalid tokenOut first — product working as designed) · daemon picks up server-created trigger · **cross-process audit chain intact (12 lines, both writers)** · daemon.lock released · no temp leaks → **8/8 PASS** | ✓ |
+| X3 | **Config gate re-confirmed** | `daemonIntervalSeconds: 5` rejected (min 10) with a typed CONFIG_MISSING — server refuses to start on invalid config | ✓ |
+| X4 | **`index.js --daemon` main-entry path** | `node dist/index.js --daemon --once` boots via main entry, ticks, exits 0, lock released (second run acquires cleanly) | ✓ |
+| X5 | **Policy engine fresh-eyes review** | Full read of `src/policy/engine.ts`: fail-closed missing-cap/decimals, daily-budget BigInt math with day-keyed state, atomic temp+rename saves, audit-then-throw assertWrite — no bugs; LWW caveat is the documented shared-state class | clean |
+| X6 | **Gap closed: permanent P8 e2e phase** | The server+daemon-together scenario (the production deployment model, previously only proven by throwaway script) is now harness phase P8: 5 checks, +17s runtime. Harness **122 checks × 0 FAIL** (85 PASS / 37 EXPECTED-FAIL) | added + green |
+| X7 | **Post-change gauntlet** | verify ✓ · live 231/231 ✓ · e2e 122×0 FAIL ✓ · pack ✓ · clone ✓ · publish dry-run ✓ | all green |
+
 ## Saved artifacts index
 
 ```
