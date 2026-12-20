@@ -64,6 +64,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 - **60s soak under production-shaped load**: resident daemon + 15 sequential MCP server lifecycles
   (reads + `create_trigger` writes) on one dir → audit chain intact at 67 lines, 6 daemon ticks,
   both locks released, zero temp leaks.
+- **Shared-store change detection: mtime-only → inode+mtime fingerprint** (found by a real CI
+  failure): writes landing in the same clock tick were invisible to other instances' reloads.
+  All three stores (triggers, builds, policy budget) now fingerprint `ino:mtimeMs` — the inode
+  changes on every temp+rename persist, so cross-instance visibility is deterministic on POSIX.
+  +1 regression test (200-iteration tight-loop visibility).
 
 ## [0.1.0] — 2026-12-20
 
