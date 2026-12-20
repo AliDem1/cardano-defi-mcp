@@ -5,70 +5,58 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+## [0.1.1] — 2026-12-20
+
+Hardening release from audit rounds 8–12: two concurrency races closed (one caught by CI),
+lock and error paths hardened, dev dependencies refreshed to clear every `npm audit`
+advisory. Suite: 225 fixture/integration + 9 live = **234**; E2E harness **122 checks**.
+Full evidence: [research/LOG.md](research/LOG.md) §V–§Z.
+
 ### Fixed
 
-- **Audit-chain concurrency race** (found by adversarial two-daemon stress on one config dir):
-  two processes could read the same chain tip and fork `audit.jsonl`. Two guards, both verified
-  red→green: `AuditLogger.log()` now serializes read-prev→append behind an atomic `mkdir(2)`
-  lock (`audit.jsonl.lock`, 10s stale reclaim, 5s degrade deadline), and the trigger daemon
-  refuses to start a second instance on the same config dir (`daemon.lock` with live-pid check,
-  stale-lock takeover, released on exit).
+- **Audit-chain concurrency race** (round 8, adversarial two-daemon stress): two processes could
+  read the same chain tip and fork `audit.jsonl`. `AuditLogger.log()` now serializes
+  read-prev→append behind an atomic `mkdir(2)` lock (10s stale reclaim, 5s degrade deadline),
+  and the daemon refuses a second instance on the same config dir (`daemon.lock`, live-pid
+  check, stale takeover, released on exit).
+- **Daemon-lock EISDIR hardening** (round 9): a corrupted `daemon.lock` (directory-shaped or
+  garbage) is reclaimed on startup instead of crashing with an uncaught `ERR_FS_EISDIR`.
+- **Shared-store change detection: mtime-only → inode+mtime fingerprint** (round 12, caught by
+  a real CI failure): writes landing in the same clock tick were invisible to other instances'
+  reloads. All three stores (triggers, builds, policy budget) fingerprint `ino:mtimeMs` — the
+  inode changes on every temp+rename persist, so cross-instance visibility is deterministic
+  on POSIX (mtime half covers non-POSIX).
+- **Notifier: non-2xx webhook responses are audited as `notify_failed`** (round 12) instead of
+  passing silently; connection release added.
+- **Config JSON syntax errors surface as typed `CONFIG_MISSING`** (round 11) instead of a raw
+  `SyntaxError` stack — same friendly, path-naming error as schema violations.
 
 ### Changed
 
-- Dependencies: vitest 3.2.7→**5.1.2**, @types/node 22→**26.6.12**, typescript 5.9.3→**7.0.2**
-  (typecheck, build and full suite green on all three; `npm audit` now reports **0 vulnerabilities**,
-  previously 2 critical + 1 moderate via the vitest dev chain).
-- CI: `actions/checkout` v4→**v7**, `actions/setup-node` v4→**v7**, explicit
+- Dependencies: vitest 3.2.7→**5.1.2**, @types/node 22→**26.6.12**, typescript 5.9.3→**7.1.2**
+  (all verified: typecheck, build, full suite; `npm audit` **0 vulnerabilities** — previously
+  2 critical + 1 moderate via the vitest dev chain).
+- CI: `actions/checkout` + `actions/setup-node` v4→**v7**, explicit
   `permissions: contents: read` (least privilege) on both jobs.
+- Shared-state last-writer-wins limitation documented in README → Known limitations, with the
+  atomicity claim proven empirically (4-writer hammer: 177,298 parses, 0 corruption).
+
+### Added
+
+- **E2E phase P8 — production workload** (round 10): MCP server + resident daemon live on one
+  config dir — server healthy, `create_trigger` through the gated write path while the daemon
+  ticks, shared-state reload visible both ways, cross-process audit chain intact.
+- Adversarial + soak verification: SIGKILL stale-lock takeover, concurrent `--once` runs,
+  file-shaped audit-lock degradation and self-heal, 60s soak (daemon + 15 MCP server
+  lifecycles → chain intact at 67 lines, zero leaks).
+- Hygiene sweeps: tracked-file secret scan clean · 46 internal doc links, 0 broken ·
+  fresh-eyes reviews of trigger engine, http layer, config loader, signing handoff, app
+  wiring and the price service.
 
 ### Tests
 
-- +1 unit: 100 serialized appends keep the chain verifiable and release the lock dir.
-- +1 E2E (P7): a second daemon on a live config dir is refused while the resident holds the lock.
-- Suite now 222 fixture/integration + 9 live = **231**; E2E harness **116 checks**.
-
-### Fixed (round 9)
-
-- **Daemon-lock EISDIR hardening**: a corrupted `daemon.lock` (directory-shaped or garbage
-  content) is now reclaimed on startup instead of crashing with an uncaught `ERR_FS_EISDIR`;
-  regression-covered in e2e P7 (117 checks). Adversarial suite also verified: SIGKILL stale-lock
-  takeover, concurrent `--once` runs, file-shaped audit lock degrading at the 5s deadline and
-  self-healing after the stale threshold.
-- **Shared-state concurrency claim verified empirically**: 4 writers + reader hammer on
-  `triggers.json` → 177,298 parses, **0 corruption** (atomic temp+rename holds); the documented
-  last-writer-wins limitation is now listed in README → Known limitations.
-
-### Added (round 10)
-
-- **E2E phase P8 — production workload**: MCP server + resident daemon live on one config dir
-  (official-client-SDK-proven scenario made permanent): server healthy, `create_trigger` through
-  the policy-gated write path while the daemon ticks, shared-state reload visible both ways,
-  daemon SIGTERM exit 0, cross-process audit chain intact. Harness now **122 checks**.
-
-### Fixed (round 11)
-
-- **Config JSON syntax errors now surface as typed `CONFIG_MISSING`** instead of a raw
-  `SyntaxError` stack — the most common hand-written-config failure gets the same friendly,
-  path-naming error as schema violations. Regression-tested.
-- Dependencies: typescript 7.0.2 → **7.1.2** (typecheck, build, full suite green; `npm audit` 0).
-- Repo hygiene sweeps: tracked-file secret scan clean · 46 internal doc links, 0 broken ·
-  trigger engine + http layer + config loader fresh-eyes reviewed (no further findings).
-
-### Fixed (round 12)
-
-- **Notifier: non-2xx webhook responses are now audited as `notify_failed`** instead of passing
-  silently (connection release added). Red→green: regression test with a real local HTTP server
-  returning 500. Handoff/build-store, app wiring and the multi-source price service were
-  fresh-eyes reviewed this round — clean.
-- **60s soak under production-shaped load**: resident daemon + 15 sequential MCP server lifecycles
-  (reads + `create_trigger` writes) on one dir → audit chain intact at 67 lines, 6 daemon ticks,
-  both locks released, zero temp leaks.
-- **Shared-store change detection: mtime-only → inode+mtime fingerprint** (found by a real CI
-  failure): writes landing in the same clock tick were invisible to other instances' reloads.
-  All three stores (triggers, builds, policy budget) now fingerprint `ino:mtimeMs` — the inode
-  changes on every temp+rename persist, so cross-instance visibility is deterministic on POSIX.
-  +1 regression test (200-iteration tight-loop visibility).
+- +3 unit (serialized appends under the lock, 200-iteration same-ms visibility, webhook 500)
+- +6 E2E (double-start refusal, corrupt-lock reclaim, P8 phase ×5) — harness 116 → **122**
 
 ## [0.1.0] — 2026-12-20
 
@@ -115,4 +103,6 @@ First production release. A universal, policy-gated MCP server for Cardano DeFi:
 - Minswap aggregator fee-field units unverified (OQ-1) — ranking uses amountOut only, fees surfaced raw.
 - DexHunter/FluidTokens inert until keys; trigger fire-with-real-builds needs a funded sender.
 
+[Unreleased]: https://github.com/AliDem1/cardano-defi-mcp/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/AliDem1/cardano-defi-mcp/releases/tag/v0.1.1
 [0.1.0]: https://github.com/AliDem1/cardano-defi-mcp/releases/tag/v0.1.0

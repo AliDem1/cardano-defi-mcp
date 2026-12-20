@@ -1,6 +1,6 @@
 {
   "name": "cardano-defi-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Universal, policy-gated MCP server for Cardano DeFi — portfolio reads, cross-DEX best-route swaps, lending actions, price triggers. Unsigned transactions by default; the agent proposes, you sign.",
   "keywords": [
     "cardano",
