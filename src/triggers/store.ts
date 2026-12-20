@@ -5,7 +5,7 @@
  *
  * Multi-process (server + daemon share one dir): reads reload when the file mtime
  * changes; writes are atomic (temp+rename) and last-writer-wins. True file locking
- * is a Phase-5 item (docs/04).
+ * is a Phase-5 item (README → Known limitations).
  */
 import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

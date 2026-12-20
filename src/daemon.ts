@@ -46,7 +46,9 @@ function claimDaemonLock(dir: string): void {
         );
         process.exit(1);
       }
-      rmSync(lockPath, { force: true }); // stale or unreadable → reclaim and retry
+      // recursive+force: a corrupted lock (stale file, garbage, or even a directory
+      // left by an external actor) must be reclaimable — force alone throws EISDIR on dirs.
+      rmSync(lockPath, { recursive: true, force: true });
     }
   }
   process.on('exit', () => {

@@ -13,7 +13,7 @@
  */
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { bech32 } from 'bech32';
@@ -839,6 +839,20 @@ async function main(): Promise<void> {
       'second daemon on same dir refused while resident holds the lock',
       second.status !== 0 && /another daemon/i.test(second.stderr ?? ''),
       `status=${second.status} stderr=${(second.stderr ?? '').slice(-90).replace(/\n/g, ' ')}`,
+    );
+    // round-9 regression: a corrupted daemon.lock (e.g. a directory left by an external
+    // actor) must be reclaimed on startup, not crash with an uncaught EISDIR
+    const dirCorrupt = mkDir({ daemonIntervalSeconds: 30 });
+    mkdirSync(join(dirCorrupt, 'daemon.lock'), { recursive: true });
+    const corrupt = spawnSync(process.execPath, [DIST_DAEMON, '--once'], {
+      env: { ...process.env, CARDANO_DEFI_MCP_DIR: dirCorrupt },
+      encoding: 'utf8',
+      timeout: 30_000,
+    });
+    check(
+      'daemon reclaims a directory-shaped corrupt daemon.lock (round-9 EISDIR fix)',
+      corrupt.status === 0 && /daemon v/.test(corrupt.stderr ?? ''),
+      `status=${corrupt.status} stderr=${(corrupt.stderr ?? '').slice(-90).replace(/\n/g, ' ')}`,
     );
     dproc.kill('SIGTERM');
     const exitCode = await new Promise<number | null>((resolve) => {
