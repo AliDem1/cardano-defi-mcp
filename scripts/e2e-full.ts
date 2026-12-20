@@ -866,6 +866,35 @@ async function main(): Promise<void> {
     check('resident audit chain intact', chainRes.ok, `${chainRes.total} lines`);
   }
 
+  // ═════════════════════════════ PHASE 8 — production workload: MCP server + resident daemon on ONE dir
+  phase('P8 production workload: MCP server + resident daemon on one dir');
+  {
+    const dirBoth = mkDir({ mode: 'gated-writes', daemonIntervalSeconds: 12 });
+    const dproc = spawn(process.execPath, [DIST_DAEMON], {
+      env: { ...process.env, CARDANO_DEFI_MCP_DIR: dirBoth },
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    dproc.stderr.resume();
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    const both = await Rpc.start(dirBoth);
+    const rPolicy = await tool(both, 'get_policy');
+    check('server healthy while daemon resident on same dir', rPolicy.ok, `code=${rPolicy.code ?? '-'}`);
+    const rCreate = await tool(both, 'create_trigger', {
+      symbol: 'ADA', direction: 'above', threshold: '999999', sender: ADDR_MAIN,
+      action: { type: 'swap', tokenOut: MIN_TOKEN, amount: '1' },
+    });
+    check('create_trigger via server while daemon resident', rCreate.ok, `code=${rCreate.code ?? '-'}`);
+    await new Promise((resolve) => setTimeout(resolve, 14_000)); // ≥1 daemon tick at 12s interval
+    const rList = await tool(both, 'list_triggers');
+    check('server sees trigger while daemon ticks (shared-state reload)', rList.ok && JSON.stringify(rList.data).includes('999999'), `code=${rList.code ?? '-'}`);
+    dproc.kill('SIGTERM');
+    const dCode = await new Promise<number | null>((resolve) => { dproc.on('exit', (c) => resolve(c)); });
+    check('daemon exits 0 on SIGTERM with server still up', dCode === 0, `exit=${dCode}`);
+    await both.close();
+    const chainBoth = verifyAuditChain(join(dirBoth, 'audit.jsonl'));
+    check('cross-process audit chain intact (server + daemon writers)', chainBoth.ok && chainBoth.total >= 6, `${chainBoth.total} lines, brokenAt=${chainBoth.brokenAt}`);
+  }
+
   // ═════════════════════════════ SUMMARY
   const counts = { PASS: 0, FAIL: 0, 'EXPECTED-FAIL': 0 } as Record<Verdict, number>;
   for (const x of results) counts[x.verdict] += 1;
