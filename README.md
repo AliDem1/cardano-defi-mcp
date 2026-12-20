@@ -2,14 +2,14 @@
 
 [![CI](https://github.com/AliDem1/cardano-defi-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/AliDem1/cardano-defi-mcp/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-231%2F231-brightgreen)](CHANGELOG.md)
+[![Tests](https://img.shields.io/badge/tests-232%2F232-brightgreen)](CHANGELOG.md)
 
 **A universal, policy-gated MCP server for Cardano DeFi** — gives AI agents (Claude, Cursor, any MCP client) safe access to Cardano's top DEXs, aggregators, lending platforms and Indigo: portfolio reads, best-route quotes, unsigned transaction building, and price/event triggers.
 
 > **Project name:** Cardano DeFi MCP · **Folder / npm slug:** `cardano-defi-mcp` (lowercase kebab-case — the npm & git convention).
 > **Repository:** https://github.com/AliDem1/cardano-defi-mcp (public · Apache-2.0) · CI: GitHub Actions runs the full `verify` gate + nightly live smoke.
 >
-> Status: **v0.1.0 — implemented & audited (10 rounds).** 231/231 tests passing (222 fixture/integration + 9 live adapters), 122-check full-feature E2E green, MCP stdio smoke green (26 tools); repo-integrity, pack-test and fresh-clone gates included. Full evidence: [research/LOG.md](research/LOG.md).
+> Status: **v0.1.0 — implemented & audited (11 rounds).** 232/232 tests passing (223 fixture/integration + 9 live adapters), 122-check full-feature E2E green, MCP stdio smoke green (26 tools); repo-integrity, pack-test and fresh-clone gates included. Full evidence: [research/LOG.md](research/LOG.md).
 
 ## What it does
 
@@ -84,8 +84,8 @@ Trigger daemon: `node dist/index.js --daemon` (or `npm run daemon`).
 | Command | What it proves |
 |---------|----------------|
 | `npm run verify` | typecheck + build + tests + MCP stdio smoke — **the gate** |
-| `npm test` | 222 unit/contract/integration tests (fixtures, trigger engine, portfolio, official MCP client SDK) |
-| `RUN_LIVE_TESTS=1 npm test` | + 9 polite live adapter smoke tests (read-only, one call each) — **231 total** |
+| `npm test` | 223 unit/contract/integration tests (fixtures, trigger engine, portfolio, official MCP client SDK) |
+| `RUN_LIVE_TESTS=1 npm test` | + 9 polite live adapter smoke tests (read-only, one call each) — **232 total** |
 | `npm run smoke` | MCP stdio E2E: handshake, 26 tools, annotations, config reflection, error shapes |
 | `npm run e2e` | **Full-feature audit (122 checks, deterministic):** every tool through real MCP stdio + daemon ticks (single + resident, double-start refusal, corrupt-lock reclaim) + **production workload: server + resident daemon on one dir** + multi-process freshness + policy/network guards + audit-chain verification |
 | `npm run pack-test` | **Publishable-artifact proof:** `npm pack` → isolated install with fresh deps → installed server boots + handshakes (26 tools) |

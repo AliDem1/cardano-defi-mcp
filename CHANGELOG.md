@@ -46,6 +46,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   the policy-gated write path while the daemon ticks, shared-state reload visible both ways,
   daemon SIGTERM exit 0, cross-process audit chain intact. Harness now **122 checks**.
 
+### Fixed (round 11)
+
+- **Config JSON syntax errors now surface as typed `CONFIG_MISSING`** instead of a raw
+  `SyntaxError` stack — the most common hand-written-config failure gets the same friendly,
+  path-naming error as schema violations. Regression-tested.
+- Dependencies: typescript 7.0.2 → **7.1.2** (typecheck, build, full suite green; `npm audit` 0).
+- Repo hygiene sweeps: tracked-file secret scan clean · 46 internal doc links, 0 broken ·
+  trigger engine + http layer + config loader fresh-eyes reviewed (no further findings).
+
 ## [0.1.0] — 2026-12-20
 
 First production release. A universal, policy-gated MCP server for Cardano DeFi: reads, best-route swaps, lending actions — all as **unsigned transactions** ("the agent proposes, you sign").

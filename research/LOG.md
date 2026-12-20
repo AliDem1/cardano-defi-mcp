@@ -280,6 +280,18 @@ Commands are reproducible with `curl`; artifacts saved under `research/`.
 | X6 | **Gap closed: permanent P8 e2e phase** | The server+daemon-together scenario (the production deployment model, previously only proven by throwaway script) is now harness phase P8: 5 checks, +17s runtime. Harness **122 checks × 0 FAIL** (85 PASS / 37 EXPECTED-FAIL) | added + green |
 | X7 | **Post-change gauntlet** | verify ✓ · live 231/231 ✓ · e2e 122×0 FAIL ✓ · pack ✓ · clone ✓ · publish dry-run ✓ | all green |
 
+## Y. Round 11 — engine/http/config review, config-error hardening, hygiene sweeps (2026-12-20)
+
+| # | Item | Detail | Result |
+|---|------|--------|--------|
+| Y1 | **Baseline** | local==remote `935f40e`, CI green, verify ✓, live 231/231 ✓, audit 0 ✓ | ✓ |
+| Y2 | **Trigger engine fresh-eyes review (full read)** | tick: per-symbol price dedup with error containment · wick guard re-fetches fresh job before evaluating · guard-fail samples reset the consecutive count · fire: policy re-check → build → persist → notify ordering, failure → job `error` + audit, never auto-signs. fireLendSupply: case-insensitive market lookup, UTxO precheck, preprod→preview policy mapping. No bugs. Noted (theoretical, no surgical fix): `Number(amountBase)` in the lend path is exact only below 2^53 base units (~9M ADA) — the JSON API boundary has the same limit and policy caps bound it in practice | clean |
+| Y3 | **http.ts fresh-eyes review** | timer hygiene (cleared on all paths) · 429/5xx retry semantics incl. retry5xx:false (Surf) · Retry-After honored, capped · redaction · GET-only cache — no bugs | clean |
+| Y4 | **Finding: config JSON syntax error → raw SyntaxError (fixed)** | `loadConfig` wrapped only schema errors; a syntax error escaped as an untyped `SyntaxError` (server: `fatal: SyntaxError…`). Fix: `readJsonConfig()` helper → typed `CONFIG_MISSING` naming the path, same treatment as schema errors. Red→green verified (unit test + live repro: `fatal: TypedError: Invalid config (<path>): …`) | fixed + tested |
+| Y5 | **typescript 7.0.2 → 7.1.2** | only outdated dep; typecheck + build + suite green, audit 0 | kept |
+| Y6 | **Hygiene sweeps** | tracked-file secret scan: clean · internal doc links: 46 checked, 0 broken · git state clean | ✓ |
+| Y7 | **Gauntlet** | verify ✓ · live **232/232** ✓ (+1 config regression test) · e2e **122×0 FAIL** ✓ · pack ✓ · clone ✓ | all green |
+
 ## Saved artifacts index
 
 ```
