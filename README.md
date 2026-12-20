@@ -45,8 +45,12 @@
 
 ## Quickstart
 
+**Requires Node 22+.** This repo *is* the distribution — clone, install, build:
+
 ```bash
-npm install
+git clone https://github.com/AliDem1/cardano-defi-mcp.git
+cd cardano-defi-mcp
+npm ci               # reproducible install from the lockfile
 npm run build        # or the full gate: npm run verify
 ```
 
@@ -63,7 +67,7 @@ cat > ~/.cardano-defi-mcp/config.json <<'JSON'
 JSON
 ```
 
-Add to your MCP client (Claude Desktop / Cursor / Claude Code):
+Add to your MCP client (Claude Desktop / Cursor / Claude Code) — replace `/ABSOLUTE/PATH/TO/cardano-defi-mcp` with the folder you just cloned:
 
 ```json
 {
