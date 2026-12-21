@@ -5,6 +5,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+### Fixed
+
+- **Runtime version drift**: `SERVER_VERSION` was still hardcoded `0.1.0` after the 0.1.1
+  release, so `--version`/`--help` and the MCP handshake reported the old version. Now `0.1.1`
+  everywhere (e2e assertion updated to match).
+
 ## [0.1.1] — 2026-12-20
 
 Hardening release from audit rounds 8–12: two concurrency races closed (one caught by CI),

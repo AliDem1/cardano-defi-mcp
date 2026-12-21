@@ -176,7 +176,7 @@ class Rpc {
     const rpc = new Rpc(child);
     const init = await rpc.call(
       'initialize',
-      { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'e2e-full', version: '0.1.0' } },
+      { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'e2e-full', version: '0.1.1' } },
       30_000,
     );
     if (init.error) throw new Error(`initialize failed: ${init.error.message}; stderr: ${rpc.stderr.slice(-400)}`);
@@ -792,7 +792,7 @@ async function main(): Promise<void> {
   check('--help exits 0 with usage incl. --daemon', help.status === 0 && help.stdout.includes('Usage:') && help.stdout.includes('--daemon'));
 
   const ver = runProc(process.execPath, [DIST_INDEX, '--version'], dirRead, 20_000);
-  check('--version prints 0.1.0', ver.status === 0 && ver.stdout.trim() === '0.1.0', ver.stdout.trim());
+  check('--version prints 0.1.1', ver.status === 0 && ver.stdout.trim() === '0.1.1', ver.stdout.trim());
 
   const dmon = runProc(process.execPath, [DIST_INDEX, '--daemon', '--once'], dirRead, 90_000);
   check('index.js --daemon --once routes to DAEMON (exits, stderr says daemon)',

@@ -32,7 +32,7 @@
 3. **Fail closed.** Unknown errors, stale prices, missing caps, ambiguous states → typed errors, never guesses.
 4. **Provenance on every number** (`source`/`convention`/`asOf`; derived values labeled). Full threat model: [docs/04-security.md](docs/04-security.md).
 
-## What ships in v0.1.0 (26 tools)
+## What ships (26 tools)
 
 | Group | Tools |
 |-------|-------|
