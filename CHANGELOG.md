@@ -5,6 +5,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+### Fixed (round 15 — per-project verification)
+
+- **Surf positions were invisible**: `getAllPositions` returned `[]` for the live grouped
+  shape (`{positions: [{poolId, positions: [...]}]}`). Flattened correctly — real holders'
+  positions now surface in `protocol_positions` / `portfolio_summary` (verified live: 6
+  positions for a real borrower).
+
 ### Verified (round 14 — preview/preprod, policy caps, Surf builders, lend_supply fire)
 
 No code changes. Live-verified: Surf's 10 builders with spec-correct requests (CBOR or correct

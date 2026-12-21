@@ -88,7 +88,18 @@ export class SurfAdapter implements DeFiAdapter {
       ...(address ? { address } : {}),
       ...(isLeverage !== undefined ? { isLeverage } : {}),
     });
-    return Array.isArray(res) ? (res as Array<Record<string, unknown>>) : [];
+    if (Array.isArray(res)) return res as Array<Record<string, unknown>>;
+    // Live shape (round 15): { positions: [{ poolId, positions: [...] }, ...] } grouped by pool.
+    // The bare-array assumption made this always return [] — real Surf positions were invisible.
+    if (res && typeof res === 'object' && Array.isArray((res as { positions?: unknown }).positions)) {
+      const out: Array<Record<string, unknown>> = [];
+      for (const group of (res as { positions: Array<Record<string, unknown>> }).positions) {
+        const inner = Array.isArray(group?.positions) ? (group.positions as Array<Record<string, unknown>>) : [];
+        for (const p of inner) out.push({ ...p, poolId: p.poolId ?? group.poolId });
+      }
+      return out;
+    }
+    return [];
   }
 
   async getOrders(poolId: string, address?: string): Promise<unknown> {

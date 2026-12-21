@@ -339,6 +339,26 @@ Direct/edge checks, both against live mainnet/preview APIs.
 | AB6 | **Config edge cases** | read-only: writes → POLICY_DENIED, reads work ✓; adapter deny (liqwid) → POLICY_DENIED ✓; expired build → STALE_TX ✓ | verified |
 | AB7 | **Gauntlet** | verify ✓ · live **249/249** ✓ · e2e **122×0 FAIL** ✓ · pack ✓ · clone ✓ · audit 0 ✓ | all green |
 
+## AC. Round 15 — per-project verification (working checklist used, then retired)
+
+Went project by project with a tracking document (`research/round-15-checklist.md`, deleted
+at round end — findings below). **1 defect found & fixed** (plus a cosmetic dead-ternary cleanup):
+
+| # | Project | Verification | Result |
+|---|---------|--------------|--------|
+| AC1 | **Surf — `getAllPositions` shape (fixed)** | Live shape is `{positions: [{poolId, positions: [...]}]}` grouped by pool; the adapter only handled bare arrays → **always returned []**, so Surf positions were invisible in `protocol_positions`/`portfolio_summary`. Fix: flatten grouped form. Verified live with a real holder (6 positions surface, normalized correctly: kind/asset/apy/LTV/outRef) | fixed + live-proven |
+| AC2 | Minswap Aggregator | quote (ADA→MIN, reverse, include/exclude), estimate, tokens (verified/unverified), wallet, pendingOrders, adaPrice, health | ✓ |
+| AC3 | Minswap Metrics | assetMetrics (ADA/MIN/DJED), poolsMetrics, poolMetrics, assetCandlestick, assetTimeseries (periods `1d`/`1w`/`1y`/`all`), poolSeries (price/volume/tvl/fees), poolCandlestick, listAssets, assetsMetrics; `trading_fee_apr` confirmed percent (28.68 → 0.2868 decimal) | ✓ |
+| AC4 | Liqwid | markets pagination, rates (percent → decimal, ADA 0.578%), supply/withdraw/borrow builders live, swap passthrough + analytics (raw forwarders, not tool-exposed) | ✓ |
+| AC5 | Surf | getPoolIds (38), getAllPoolInfos, rates, all 10 builders (CBOR or correct business errors), getPositions/getOrders/getAllPositions, health | ✓ |
+| AC6 | Indigo | assets/asset/loans/liquidations/analyticsTvl live; `interest.rate` confirmed percent (raw 5 → 0.05); rates → lending_rates ✓; writes deliberately delegated to official indigo-mcp | ✓ |
+| AC7 | Chain/Koios | mainnet/preprod/preview tip + health; balances, utxoCborHex, wrong-network rejection ✓ | ✓ |
+| AC8 | DefiLlama | cardanoProtocols (66), protocol, tvl, historicalChainTvl, health ✓ | ✓ |
+| AC9 | Prices | ADA 2-source agreement; native token via metrics ✓ | ✓ |
+| AC10 | DexHunter / FluidTokens | inert by design: health `ok:false` + blockedReason; all methods typed `ADAPTER_UNAVAILABLE` (no crash). Cosmetic: removed dead ternary in DexHunter docsUrl | ✓ |
+| AC11 | Triggers / handoff / audit / config | swap + lend_supply fires ✓ (R13/R14); BuildStore persists across restart, markSubmitted, findByCbor ✓; audit tamper detection + recent() ✓; invalid network → CONFIG_MISSING; secrets.env + env override precedence ✓ | ✓ |
+| AC12 | **Gauntlet** | verify ✓ · live **249/249** ✓ · e2e **122×0 FAIL** ✓ · pack ✓ · clone ✓ · audit 0 ✓ | all green |
+
 ## Saved artifacts index
 
 ```

@@ -46,6 +46,6 @@ export class DexHunterAdapter implements DeFiAdapter {
 
   /** Once keyed (OQ-4 resolved): POST /swap/estimate, /swap/build, /swap/limit/*, /dca/create, /swap/sign. */
   get docsUrl(): string {
-    return `https://api-us.dexhunterv3.app (base), partner signup: https://app.dexhunter.io/partners${BASE ? '' : ''}`;
+    return `${BASE} (base), partner signup: https://app.dexhunter.io/partners`;
   }
 }
