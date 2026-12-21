@@ -5,6 +5,23 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+### Fixed (round 13 — live feature verification against every protocol)
+
+- **Real wallets were rejected**: `bech32.decode/encode`'s 90-char default rejected all
+  103-char base addresses — address validation, UTxO builds, and `explain_transaction`
+  (hex fallback) all broke for real users. Cardano-safe 120-char ceiling everywhere.
+- **`wallet_balances` / `portfolio_summary` always returned empty**: `ChainAdapter.balances()`
+  read Koios field names that don't exist (`asset`, `total_balance`); now reads the real
+  `policy_id`/`asset_name` and `balance` shapes.
+- **Liqwid supply/withdraw/borrow builders always failed**: they received `txHash#index`
+  strings where hex-encoded UTxO CBOR is required. New CBOR encoder + `utxoCborHex()`;
+  verified live — supply builds a real unsigned CBOR.
+- **CBOR decoder integer overflow**: uint32/uint64 values ≥ 2³¹ decoded as negative;
+  float branches were dead code. Reworked head parsing (separate `ai`/`arg`, BigInt path).
+- **`simulate_transaction` false-failed on real protocol CBOR**: Conway map-form outputs
+  (`{0: address, 1: value, …}`) weren't parsed — now handled (fixture: real Liqwid supply).
+- **`list_pending_orders`** returned the raw nested upstream object instead of the orders array.
+
 ### Fixed
 
 - **Runtime version drift**: `SERVER_VERSION` was still hardcoded `0.1.0` after the 0.1.1

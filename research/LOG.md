@@ -306,6 +306,24 @@ Commands are reproducible with `curl`; artifacts saved under `research/`.
 | Z8 | **Release v0.1.1** | Rounds 8–12 hardening promoted from [Unreleased]: CHANGELOG reorganised into clean Keep-a-Changelog groups, package/lock bumped 0.1.0→0.1.1, README status refreshed, annotated tag + GitHub Release published; verify gate green on the release commit, CI green ×3 on the fix commits | released |
 | Z9 | **Final go-live verification (post-release)** | Full gauntlet re-run from scratch: verify ✓ · live **234/234** ✓ · e2e **122×0 FAIL** ✓ · pack ✓ · clone (fresh-clone user simulation) ✓ · audit 0 ✓ · PII re-scan (working tree + history, both identifiers) clean · external-link sweep: 135 URLs checked — all 403/404 flags resolved as bot-blocking, bare API roots, or already-annotated 404s (flow-lending; `mcp.openmm.io` confirmed alive at `/mcp`, 200). **Found & fixed: `SERVER_VERSION` still hardcoded `0.1.0`** while package.json/tag/CHANGELOG said 0.1.1 (`--version`/`--help` lied) — bumped server + e2e assertions, README heading neutralised. GitHub-side: protection, security, 19 topics, releases verified. Git: 31 commits, single identity, clean tree, tags pushed | go-live verified |
 
+## AA. Round 13 — every feature, live against every protocol (2026-12-21)
+
+Live-feature verification, not just unit tests: 65-check harness over all 26 MCP tools against
+live mainnet with a real 42-UTxO address, plus a daemon fire test end-to-end. **7 defects found
+and fixed (red→green each):**
+
+| # | Item | Detail | Result |
+|---|------|--------|--------|
+| AA1 | **bech32 90-char limit rejects real wallets (fixed)** | `ChainAdapter.validateAddress` used `bech32.decode`'s default 90-char cap; real base addresses are 103 chars → every real address was rejected. Tests only used a 59-char dummy. Fix: explicit 120-char ceiling + regression test with a real address | fixed + tested |
+| AA2 | **ChainAdapter.balances() always returned [] (fixed)** | Read wrong Koios field names: `asset`/`total_balance` don't exist — Koios returns `policy_id`+`asset_name` and `balance`. All native tokens + lovelace were dropped (e2e asserted only `Array.isArray`). Fix: real field names + fallbacks + contract tests rewritten to real Koios shapes | fixed + tested |
+| AA3 | **Liqwid builders always failed (fixed)** | Passed `txHash#index` strings where Liqwid expects hex-encoded `TransactionUnspentOutput` CBOR (walletApi.getUtxos format). New `src/util/cbor-encode.ts` (Koios UTxo → CBOR hex: `[input, [address, Value, datum, script_ref]]`, PlutusData integer-keyed Value), `ChainAdapter.utxoCborHex()`, both call sites (tool + trigger fire) switched. Verified live: supply 100 ADA → real CBOR (1508 chars) | fixed + live-proven |
+| AA4 | **CBOR decoder int overflow (fixed)** | `readHead` used signed `<< 24` for uint32/uint64 → values ≥ 2³¹ decoded negative; hi-word shifts also wrong; float branches dead (ai conflated with arg). Refactor: separate `ai`/`arg`, pure-BigInt 64-bit path, floats read from `pos+1`. Tests: uint32/uint64 boundaries, float32/64 | fixed + tested |
+| AA5 | **bech32.encode 90-char limit (fixed)** | `addressFromBytes` fell back to hex for real addresses — explain_transaction showed hex instead of bech32. Same 120 ceiling | fixed + tested |
+| AA6 | **parseOutput missed Conway map-form outputs (fixed)** | Real Liqwid CBOR outputs are `{0: address, 1: value, ...}` maps, not arrays → parsed as 0 outputs → simulate false-fail. Added map-form handling + real-CBOR fixture regression test | fixed + live-proven |
+| AA7 | **list_pending_orders nested shape (fixed)** | Returned the raw upstream `{orders, amount_in_decimal}` object as `orders`; now unwraps to the array | fixed |
+| AA8 | **Live feature results (65/65 harness)** | Reads: health (10 adapters), prices (2-source agreement), token/pool stats, lending_rates (Liqwid 70 / Surf 75 / Indigo 18, no failures; Liqwid ADA supply confirmed DECIMAL 0.00578), quotes, balances (238.75 ADA), portfolio, overview (66 protocols). Writes: swap build 990-char CBOR + explain/simulate round-trip, Liqwid supply/withdraw/borrow error paths, Surf 10 actions (2 CBOR, 8 typed errors — Surf spec omits action fields, OQ-6), submit error paths, trigger lifecycle + policy caps, propose_policy_change. **Daemon fire test: threshold crossed → real pending action built (3 inputs/3 outputs), explain/simulate ok, audit chain intact** | 65/65 + fire PASS |
+| AA9 | **Gauntlet** | verify ✓ · live **249/249** ✓ · e2e **122×0 FAIL** ✓ · pack ✓ · clone ✓ · audit 0 ✓ | all green |
+
 ## Saved artifacts index
 
 ```

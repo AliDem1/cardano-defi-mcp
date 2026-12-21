@@ -26,36 +26,40 @@ export type CborValue =
 const MAX_DEPTH = 24;
 const MAX_BYTES = 32 * 1024 * 1024;
 
-function readHead(buf: Uint8Array, pos: number): { major: number; info: number; next: number; indefinite: boolean } {
+// `ai` = additional-info indicator (dispatch); `arg` = the argument value itself
+// (length / integer / float bit pattern). Keeping them separate fixes uint64
+// precision (>2^53 needs BigInt) and makes float branches reachable (round 13).
+function readHead(buf: Uint8Array, pos: number): { major: number; ai: number; arg: number | bigint; next: number; indefinite: boolean } {
   if (pos >= buf.length) throw new TypedError('VALIDATION', 'CBOR: unexpected end of input');
   const ib = buf[pos]!;
   const major = ib >> 5;
   const ai = ib & 0x1f;
-  let info = ai;
+  let arg: number | bigint = ai;
   let next = pos + 1;
   let indefinite = false;
-  if (ai < 24) info = ai;
-  else if (ai === 24) { info = buf[next]!; next += 1; }
-  else if (ai === 25) { info = (buf[next]! << 8) | buf[next + 1]!; next += 2; }
-  else if (ai === 26) { info = (buf[next]! << 24) | (buf[next + 1]! << 16) | (buf[next + 2]! << 8) | buf[next + 3]!; next += 4; }
+  if (ai < 24) arg = ai;
+  else if (ai === 24) { arg = buf[next]!; next += 1; }
+  else if (ai === 25) { arg = (buf[next]! << 8) | buf[next + 1]!; next += 2; }
+  else if (ai === 26) { arg = buf[next]! * 16777216 + (buf[next + 1]! << 16) + (buf[next + 2]! << 8) + buf[next + 3]!; next += 4; } // unsigned: `<< 24` overflows signed for >= 2^31 (round 13)
   else if (ai === 27) {
-    const hi = Number(BigInt(buf[next]!) << 56n | BigInt(buf[next + 1]!) << 48n | BigInt(buf[next + 2]!) << 40n | BigInt(buf[next + 3]!) << 32n);
-    const lo = (buf[next + 4]! << 24) | (buf[next + 5]! << 16) | (buf[next + 6]! << 8) | buf[next + 7]!;
-    info = hi * 4294967296 + lo;
+    arg = (BigInt(buf[next]!) << 56n) | (BigInt(buf[next + 1]!) << 48n) | (BigInt(buf[next + 2]!) << 40n)
+      | (BigInt(buf[next + 3]!) << 32n) | (BigInt(buf[next + 4]!) << 24n) | (BigInt(buf[next + 5]!) << 16n)
+      | (BigInt(buf[next + 6]!) << 8n) | BigInt(buf[next + 7]!);
     next += 8;
-  } else if (ai === 31) { indefinite = true; info = -1; }
+  } else if (ai === 31) { indefinite = true; arg = -1; }
   else throw new TypedError('VALIDATION', `CBOR: unsupported additional info ${ai}`);
-  return { major, info, next, indefinite };
+  return { major, ai, arg, next, indefinite };
 }
 
 function decodeAt(buf: Uint8Array, pos: number, depth: number): { value: CborValue; next: number } {
   if (depth > MAX_DEPTH) throw new TypedError('VALIDATION', 'CBOR: max depth exceeded');
-  const { major, info, next, indefinite } = readHead(buf, pos);
+  const { major, ai, arg, next, indefinite } = readHead(buf, pos);
+  const len = typeof arg === 'bigint' ? Number(arg) : arg; // lengths/counts are never ai=27 in practice
   switch (major) {
     case 0:
-      return { value: BigInt(info), next };
+      return { value: typeof arg === 'bigint' ? arg : BigInt(arg), next };
     case 1:
-      return { value: -1n - BigInt(info), next };
+      return { value: -1n - (typeof arg === 'bigint' ? arg : BigInt(arg)), next };
     case 2:
     case 3: {
       if (indefinite) {
@@ -67,7 +71,7 @@ function decodeAt(buf: Uint8Array, pos: number, depth: number): { value: CborVal
           const head = readHead(buf, scan);
           if (head.major !== major) throw new TypedError('VALIDATION', 'CBOR: mixed chunk types in indefinite string');
           if (head.indefinite) throw new TypedError('VALIDATION', 'CBOR: nested indefinite length not allowed');
-          const chunkEnd = head.next + head.info;
+          const chunkEnd = head.next + Number(head.arg);
           if (chunkEnd > buf.length) throw new TypedError('VALIDATION', 'CBOR: truncated chunk');
           parts.push(buf.slice(head.next, chunkEnd));
           scan = chunkEnd;
@@ -80,10 +84,10 @@ function decodeAt(buf: Uint8Array, pos: number, depth: number): { value: CborVal
         if (major === 2) return { value: merged, next: scan };
         return { value: new TextDecoder().decode(merged), next: scan };
       }
-      if (info > MAX_BYTES) throw new TypedError('VALIDATION', 'CBOR: length too large');
-      if (next + info > buf.length) throw new TypedError('VALIDATION', 'CBOR: truncated');
-      if (major === 2) return { value: buf.slice(next, next + info), next: next + info };
-      return { value: new TextDecoder().decode(buf.slice(next, next + info)), next: next + info };
+      if (len > MAX_BYTES) throw new TypedError('VALIDATION', 'CBOR: length too large');
+      if (next + len > buf.length) throw new TypedError('VALIDATION', 'CBOR: truncated');
+      if (major === 2) return { value: buf.slice(next, next + len), next: next + len };
+      return { value: new TextDecoder().decode(buf.slice(next, next + len)), next: next + len };
     }
     case 4: {
       const arr: CborValue[] = [];
@@ -92,7 +96,7 @@ function decodeAt(buf: Uint8Array, pos: number, depth: number): { value: CborVal
         while (buf[p] !== 0xff) { const r = decodeAt(buf, p, depth + 1); arr.push(r.value); p = r.next; }
         return { value: arr, next: p + 1 };
       }
-      for (let i = 0; i < info; i++) { const r = decodeAt(buf, p, depth + 1); arr.push(r.value); p = r.next; }
+      for (let i = 0; i < len; i++) { const r = decodeAt(buf, p, depth + 1); arr.push(r.value); p = r.next; }
       return { value: arr, next: p };
     }
     case 5: {
@@ -106,7 +110,7 @@ function decodeAt(buf: Uint8Array, pos: number, depth: number): { value: CborVal
         }
         return { value: map, next: p + 1 };
       }
-      for (let i = 0; i < info; i++) {
+      for (let i = 0; i < len; i++) {
         const k = decodeAt(buf, p, depth + 1); p = k.next;
         const v = decodeAt(buf, p, depth + 1); p = v.next;
         map.set(k.value, v.value);
@@ -124,12 +128,12 @@ function decodeAt(buf: Uint8Array, pos: number, depth: number): { value: CborVal
         const nn = buf[next] === 0xff ? next + 1 : next;
         return { value: null, next: nn };
       }
-      if (info === 20) return { value: false, next };
-      if (info === 21) return { value: true, next };
-      if (info === 22 || info === 23) return { value: null, next }; // null / undefined
-      if (info === 25) {
-        // float16
-        const bits = (buf[next]! << 8) | buf[next + 1]!;
+      if (ai === 20) return { value: false, next };
+      if (ai === 21) return { value: true, next };
+      if (ai === 22 || ai === 23) return { value: null, next }; // null / undefined
+      if (ai === 25) {
+        // float16 (bits are the argument bytes at pos+1)
+        const bits = (buf[pos + 1]! << 8) | buf[pos + 2]!;
         const sign = bits & 0x8000 ? -1 : 1;
         const exp = (bits >> 10) & 0x1f;
         const frac = bits & 0x3ff;
@@ -137,17 +141,17 @@ function decodeAt(buf: Uint8Array, pos: number, depth: number): { value: CborVal
         if (exp === 0) val = sign * frac * 2 ** -24;
         else if (exp === 0x1f) val = frac !== 0 ? NaN : sign * Infinity;
         else val = sign * (frac + 1024) * 2 ** (exp - 25);
-        return { value: val, next: next + 2 };
+        return { value: val, next };
       }
-      if (info === 26) {
-        const dv = new DataView(buf.buffer, buf.byteOffset + next, 4);
-        return { value: dv.getFloat32(0), next: next + 4 };
+      if (ai === 26) {
+        const dv = new DataView(buf.buffer, buf.byteOffset + pos + 1, 4);
+        return { value: dv.getFloat32(0), next };
       }
-      if (info === 27) {
-        const dv = new DataView(buf.buffer, buf.byteOffset + next, 8);
-        return { value: dv.getFloat64(0), next: next + 8 };
+      if (ai === 27) {
+        const dv = new DataView(buf.buffer, buf.byteOffset + pos + 1, 8);
+        return { value: dv.getFloat64(0), next };
       }
-      return { value: `simple(${info})`, next };
+      return { value: `simple(${ai})`, next };
     }
     default:
       throw new TypedError('VALIDATION', `CBOR: unknown major type ${major}`);
@@ -218,7 +222,9 @@ function addressFromBytes(b: Uint8Array): string {
   else return bytesToHex(b);
   try {
     const words = bech32.toWords(b);
-    return bech32.encode(hrp, words);
+    // bech32's default 90-char limit rejects real base addresses (103 chars) — same
+    // round-13 finding as ChainAdapter.validateAddress.
+    return bech32.encode(hrp, words, 120);
   } catch {
     return bytesToHex(b);
   }
@@ -279,6 +285,13 @@ function parseValue(v: CborValue, warnings: string[]): { lovelace: bigint | null
 }
 
 function parseOutput(v: CborValue, warnings: string[]): TxOutput | null {
+  // Conway map-form output: {0: address, 1: value, 2?: datum, 3?: script_ref} (round 13: Liqwid builders emit this)
+  if (v instanceof Map) {
+    const addrB = toBytes(v.get(0n) as CborValue) ?? (typeof v.get(0) === 'string' ? hexToBytesSafe(v.get(0) as string) : null);
+    if (!addrB) { warnings.push('unrecognized tx output shape (map form, no address)'); return null; }
+    const { lovelace, assets } = parseValue(v.get(1n) as CborValue, warnings);
+    return { address: addressFromBytes(addrB), addressHex: bytesToHex(addrB), lovelace, assets };
+  }
   if (Array.isArray(v) && v.length >= 2) {
     const addrB = toBytes(v[0] as CborValue) ?? (typeof v[0] === 'string' ? hexToBytesSafe(v[0]) : null);
     const { lovelace, assets } = parseValue(v[1] as CborValue, warnings);

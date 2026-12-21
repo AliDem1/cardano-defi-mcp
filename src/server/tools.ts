@@ -535,7 +535,7 @@ export function registerAllTools(server: McpServer, deps: AppDeps): void {
 
   reg(
     'build_lending_tx',
-    'Build an UNSIGNED lending tx. Liqwid: supply/withdraw (marketId + decimal amount; UTxOs fetched from chain if not given). Surf: passthrough request{poolId,address,...} for all 8 builders. Policy-gated; user signs.',
+    'Build an UNSIGNED lending tx. Liqwid: supply/withdraw (marketId + decimal amount; UTxOs fetched from chain as hex CBOR if not given — pass utxos as hex strings in walletApi.getUtxos() format). Surf: passthrough request{poolId,address,...} for all 8 builders. Policy-gated; user signs.',
     WRITE,
     z.object({
       protocol: z.enum(['liqwid', 'surf']),
@@ -602,8 +602,7 @@ export function registerAllTools(server: McpServer, deps: AppDeps): void {
         });
         let utxos = args.utxos;
         if (!utxos || utxos.length === 0) {
-          const r = await deps.chain.utxoRefs(address);
-          utxos = r.refs;
+          utxos = await deps.chain.utxoCborHex(address); // hex CBOR (walletApi.getUtxos format)
         }
         if (utxos.length === 0) {
           throw new TypedError('VALIDATION', `no UTxOs at ${address.slice(0, 16)}… on ${network} — nothing to ${args.action}`);
@@ -757,12 +756,15 @@ export function registerAllTools(server: McpServer, deps: AppDeps): void {
     'Pending swap orders for an address (Minswap aggregator order flow).',
     READ_NET,
     z.object({ address: z.string().min(1) }),
-    async (args: { address: string }) => ({
-      address: args.address,
-      orders: await deps.agg.pendingOrders(args.address),
-      asOf: nowIso(),
-      source: 'minswap-aggregator /pending-orders',
-    }),
+    async (args: { address: string }) => {
+      const res = (await deps.agg.pendingOrders(args.address)) as { orders?: unknown[] };
+      return {
+        address: args.address,
+        orders: Array.isArray(res?.orders) ? res.orders : [],
+        asOf: nowIso(),
+        source: 'minswap-aggregator /pending-orders',
+      };
+    },
   );
 
   reg(

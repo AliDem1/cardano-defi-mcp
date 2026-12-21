@@ -81,7 +81,7 @@ function setup(opts: EngineOpts = {}) {
       if (!a.startsWith('addr1')) throw new TypedError('VALIDATION', `Invalid address for network mainnet: ${a}`);
       return a;
     },
-    utxoRefs: async (): Promise<{ refs: string[]; raw: unknown[] }> => ({ refs: opts.utxos ?? [], raw: [] }),
+    utxoCborHex: async (): Promise<string[]> => opts.utxos ?? [],
   } as unknown as ChainAdapter;
 
   const liqwid = {

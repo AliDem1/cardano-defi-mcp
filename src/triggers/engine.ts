@@ -226,8 +226,8 @@ export class TriggerEngine {
       decimals,
     });
 
-    const { refs } = await chain.utxoRefs(sender);
-    if (refs.length === 0) {
+    const utxos = await chain.utxoCborHex(sender); // hex CBOR (walletApi.getUtxos format)
+    if (utxos.length === 0) {
       throw new TypedError('VALIDATION', `no UTxOs at sender ${sender.slice(0, 16)}… — cannot supply`);
     }
     const { cbor } = await liqwid.buildSupplyTx({
@@ -236,7 +236,7 @@ export class TriggerEngine {
       address: sender,
       changeAddress: sender,
       otherAddresses: [sender],
-      utxos: refs,
+      utxos,
     });
     const built = {
       id: randomUUID(),

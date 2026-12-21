@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ChainAdapter } from '../../src/adapters/chain.js';
 import { TypedError } from '../../src/util/errors.js';
+import type { CborValue } from '../../src/util/cbor.js';
 import {
   dummyAddress,
   installFetchMock,
@@ -62,7 +63,7 @@ describe('tip()', () => {
   });
 });
 
-describe('utxoRefs() — the shape Liqwid builders expect', () => {
+describe('utxoRefs() — display refs only (builders use utxoCborHex)', () => {
   it('maps tx_hash#tx_index (snake_case + camelCase)', async () => {
     installFetchMock((url) => {
       if (url.includes('address_utxos')) {
@@ -75,17 +76,35 @@ describe('utxoRefs() — the shape Liqwid builders expect', () => {
   });
 });
 
-describe('balances()', () => {
-  it('merges native assets with lovelace from address_info', async () => {
-    const token = 'c'.repeat(56);
+describe('utxoCborHex() — hex TransactionUnspentOutput (Liqwid builder format)', () => {
+  it('encodes a real Koios address_utxos record', async () => {
+    const { decodeCborHex } = await import('../../src/util/cbor.js');
+    const utxo = {
+      tx_hash: 'a6aced9163b0eda8cf94a1c66a5474075d5a650b8a5c688acf22ca1c415d605b',
+      tx_index: 2, address: dummyAddress(), value: '110355448',
+      datum_hash: null, inline_datum: null, reference_script: null, asset_list: null,
+    };
+    installFetchMock((url) => url.includes('address_utxos') ? { body: [utxo] } : { body: [] });
+    const hexes = await new ChainAdapter().utxoCborHex(dummyAddress());
+    expect(hexes).toHaveLength(1);
+    const decoded = decodeCborHex(hexes[0]!) as CborValue[];
+    const [input, output] = decoded;
+    expect((input as CborValue[])[1]).toBe(2n);
+    expect((output as CborValue[])[1]).toBe(110355448n); // lovelace-only → bare uint
+  });
+});
+
+describe('balances() — real Koios shapes (round 13)', () => {
+  it('merges native assets (policy_id+asset_name) with lovelace from address_info.balance', async () => {
+    const policy = 'c'.repeat(56);
     installFetchMock((url) => {
-      if (url.includes('address_assets')) return { body: [{ asset: token, quantity: '5000' }] };
-      if (url.includes('address_info')) return { body: [{ total_balance: '5000000' }] };
+      if (url.includes('address_assets')) return { body: [{ policy_id: policy, asset_name: '4e49474854', quantity: '5000' }] };
+      if (url.includes('address_info')) return { body: [{ balance: '5000000' }] };
       return { body: [] };
     });
     const b = await new ChainAdapter().balances(dummyAddress());
     expect(b).toContainEqual({ unit: 'lovelace', quantity: '5000000' });
-    expect(b).toContainEqual({ unit: token, quantity: '5000' });
+    expect(b).toContainEqual({ unit: policy + '4e49474854', quantity: '5000' });
   });
 
   it('rejects wrong-network addresses BEFORE any network call', async () => {

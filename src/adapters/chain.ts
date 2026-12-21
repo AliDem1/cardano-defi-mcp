@@ -7,6 +7,7 @@
 import { httpJson } from '../util/http.js';
 import { bech32 } from 'bech32';
 import { TypedError } from '../util/errors.js';
+import { koiosUtxoToCborHex, type KoiosUtxoLike } from '../util/cbor-encode.js';
 import type { AdapterHealth, DeFiAdapter, Network } from './types.js';
 import { nowIso } from './types.js';
 
@@ -76,7 +77,9 @@ export class ChainAdapter implements DeFiAdapter {
   /** Validate bech32 address format + network prefix (docs/04 §6: wrong-network is a hard error). */
   validateAddress(address: string, network: Network = this.network): { ok: boolean; reason?: string } {
     try {
-      const { prefix } = bech32.decode(address);
+      // bech32's default 90-char limit rejects real base addresses with a stake
+      // credential (103 chars) — most real wallets. Use a Cardano-safe ceiling.
+      const { prefix } = bech32.decode(address, 120);
       const allowed = HRP[network];
       if (!allowed.includes(prefix)) {
         return { ok: false, reason: `address prefix "${prefix}" does not match network "${network}" (expected ${allowed.join(' or ')})` };
@@ -108,22 +111,25 @@ export class ChainAdapter implements DeFiAdapter {
     return this.post('/address_utxos', { _addresses: [address] });
   }
 
-  /** Balances as [{unit, quantity}] — lovelace + native tokens. */
+  /** Balances as [{unit, quantity}] — lovelace + native tokens.
+   *  Koios address_assets returns {policy_id, asset_name, quantity} (no `asset` field);
+   *  address_info carries lovelace under `balance`. Both shapes verified live round 13 —
+   *  reading the wrong field names made this return [] for every address. */
   async balances(address: string): Promise<Balance[]> {
     this.assertAddress(address);
     const assets = await this.addressAssets(address);
     const out: Balance[] = [];
     for (const a of assets) {
-      const unit = typeof a.asset === 'string' ? a.asset : undefined;
       const qty = a.quantity;
-      if (unit && (typeof qty === 'string' || typeof qty === 'number')) {
-        out.push({ unit, quantity: String(qty) });
-      }
+      if (typeof qty !== 'string' && typeof qty !== 'number') continue;
+      const policyId = typeof a.policy_id === 'string' ? a.policy_id : undefined;
+      const assetName = typeof a.asset_name === 'string' ? a.asset_name : '';
+      const unit = policyId ? policyId + assetName : typeof a.asset === 'string' ? a.asset : undefined;
+      if (unit) out.push({ unit, quantity: String(qty) });
     }
-    // Koios address_assets includes policy+name units; lovelace comes from address_info or utxos sum.
     const info = await this.addressInfo(address).catch(() => []);
     const lovelace = Array.isArray(info) && info.length > 0
-      ? (info[0] as Record<string, unknown>).total_balance ?? (info[0] as Record<string, unknown>).amount
+      ? (info[0] as Record<string, unknown>).balance ?? (info[0] as Record<string, unknown>).total_balance ?? (info[0] as Record<string, unknown>).amount
       : undefined;
     if (lovelace !== undefined) {
       const existing = out.find((b) => b.unit === 'lovelace');
@@ -133,7 +139,7 @@ export class ChainAdapter implements DeFiAdapter {
     return out;
   }
 
-  /** UTxOs in the shape Liqwid's builders expect: ["txhash#index", ...] plus raw. */
+  /** UTxOs as "txhash#index" refs (display/lookup only — NOT a builder input). */
   async utxoRefs(address: string): Promise<{ refs: string[]; raw: Array<Record<string, unknown>> }> {
     this.assertAddress(address);
     const utxos = await this.addressUtxos(address);
@@ -144,5 +150,14 @@ export class ChainAdapter implements DeFiAdapter {
       if (txHash !== undefined && idx !== undefined) refs.push(`${txHash}#${idx}`);
     }
     return { refs, raw: utxos };
+  }
+
+  /** UTxOs as hex-encoded TransactionUnspentOutput CBOR — the `walletApi.getUtxos()` format
+   *  Liqwid's builders expect (round 13: passing "txHash#index" strings always failed). */
+  async utxoCborHex(address: string): Promise<string[]> {
+    this.assertAddress(address);
+    const utxos = (await this.addressUtxos(address)) as unknown as KoiosUtxoLike[];
+    const addressBytes = Buffer.from(bech32.fromWords(bech32.decode(address, 120).words));
+    return utxos.map((u) => koiosUtxoToCborHex(u, addressBytes));
   }
 }
