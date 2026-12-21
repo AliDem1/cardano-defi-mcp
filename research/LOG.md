@@ -324,6 +324,21 @@ and fixed (red→green each):**
 | AA8 | **Live feature results (65/65 harness)** | Reads: health (10 adapters), prices (2-source agreement), token/pool stats, lending_rates (Liqwid 70 / Surf 75 / Indigo 18, no failures; Liqwid ADA supply confirmed DECIMAL 0.00578), quotes, balances (238.75 ADA), portfolio, overview (66 protocols). Writes: swap build 990-char CBOR + explain/simulate round-trip, Liqwid supply/withdraw/borrow error paths, Surf 10 actions (2 CBOR, 8 typed errors — Surf spec omits action fields, OQ-6), submit error paths, trigger lifecycle + policy caps, propose_policy_change. **Daemon fire test: threshold crossed → real pending action built (3 inputs/3 outputs), explain/simulate ok, audit chain intact** | 65/65 + fire PASS |
 | AA9 | **Gauntlet** | verify ✓ · live **249/249** ✓ · e2e **122×0 FAIL** ✓ · pack ✓ · clone ✓ · audit 0 ✓ | all green |
 
+## AB. Round 14 — Surf builders, preview/preprod, policy caps, lend_supply fire (2026-12-21)
+
+Verification-only round (no product code changed). 15/15 preview/policy/fire checks + 19/19
+Direct/edge checks, both against live mainnet/preview APIs.
+
+| # | Item | Detail | Result |
+|---|------|--------|--------|
+| AB1 | **Surf builders (all 10 action names)** | Spec-correct requests: depositLiquidity → CBOR (1514 chars); borrow/withdraw → correct business errors (min 20 ADA, insufficient collateral funds); repay/addCollateral/cancelOrder → accept valid outRef shape, server-side lookup errors; oneClickBorrowLeverage → integer `aggregatorFee` accepted, min-value rule enforced. Passthrough design sound; action-specific fields are the caller's (OQ-6) | verified |
+| AB2 | **Preview/preprod network** | `network: preprod`: Koios preprod + Liqwid **preview** markets (42 rates) + Surf all healthy; `build_swap_tx` → UNSUPPORTED_NETWORK (aggregator mainnet-only) | verified |
+| AB3 | **Policy caps enforced** | per-tx cap, daily cap (recordConsumption persistence), slippage floor, maxConcurrent triggers — all → POLICY_DENIED as designed | verified |
+| AB4 | **Lend_supply daemon fire** | Trigger (Ada, 100 ADA, threshold 0.01) fired → real Liqwid supply pending action (2 outputs), explain + simulate ok, audit chain intact | FIRE PASS |
+| AB5 | **Direct adapter probes** | metrics assetMetrics/poolsMetrics/poolMetrics/candlestick/poolSeries ✓; agg wallet + quote ✓; Liqwid swap passthrough + analytics (raw forwarders, not tool-exposed) ✓; Indigo rates 18 ✓; DefiLlama 66 protocols ✓; DexHunter/FluidTokens: graceful health + typed `ADAPTER_UNAVAILABLE` without keys ✓ | verified |
+| AB6 | **Config edge cases** | read-only: writes → POLICY_DENIED, reads work ✓; adapter deny (liqwid) → POLICY_DENIED ✓; expired build → STALE_TX ✓ | verified |
+| AB7 | **Gauntlet** | verify ✓ · live **249/249** ✓ · e2e **122×0 FAIL** ✓ · pack ✓ · clone ✓ · audit 0 ✓ | all green |
+
 ## Saved artifacts index
 
 ```

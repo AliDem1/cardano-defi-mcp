@@ -5,6 +5,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+### Verified (round 14 — preview/preprod, policy caps, Surf builders, lend_supply fire)
+
+No code changes. Live-verified: Surf's 10 builders with spec-correct requests (CBOR or correct
+business errors), preprod network mapping (Koios preprod + Liqwid preview, aggregator correctly
+mainnet-only), every policy cap (per-tx, daily, slippage floor, maxConcurrent), read-only and
+adapter-deny gates, stale-build rejection (STALE_TX), and a daemon lend_supply fire building a
+real pending action. Full evidence: [research/LOG.md](research/LOG.md) §AB.
+
 ### Fixed (round 13 — live feature verification against every protocol)
 
 - **Real wallets were rejected**: `bech32.decode/encode`'s 90-char default rejected all
